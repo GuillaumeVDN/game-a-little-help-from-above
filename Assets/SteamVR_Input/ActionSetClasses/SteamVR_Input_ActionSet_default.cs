@@ -105,6 +105,22 @@ namespace Valve.VR
             }
         }
         
+        public virtual SteamVR_Action_Boolean LockRightHand
+        {
+            get
+            {
+                return SteamVR_Actions.default_LockRightHand;
+            }
+        }
+        
+        public virtual SteamVR_Action_Boolean LockLeftHand
+        {
+            get
+            {
+                return SteamVR_Actions.default_LockLeftHand;
+            }
+        }
+        
         public virtual SteamVR_Action_Vibration Haptic
         {
             get
