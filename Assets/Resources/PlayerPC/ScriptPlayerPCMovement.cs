@@ -3,6 +3,7 @@ using UnityEngine;
 public class ScriptPlayerPCMovement : MonoBehaviour {
 
     public CharacterController Controller;
+    public Animator Animator;
 
     private readonly float MoveSpeedXZ = 0.25f;
     private readonly float MoveAccelerationXZ = 0.05f;
@@ -77,6 +78,27 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
         mov.y = Gravity;
 
         Controller.Move(mov);
+
+        // animate
+        var animation = "Idle";
+        if (mov.magnitude <= 0.01f) {
+            var look = Quaternion.AngleAxis(Yaw, Vector3.up) * Vector3.forward;
+            var angle = Vector3.Angle(look, mov);
+
+            if ((angle >= 315f && angle <= 360f) || (angle >= 0f && angle < 45f)) {
+                animation = "MovingForward";
+            } else if (angle >= 45f && angle < 135f) {
+                animation = "MovingRight";
+            } else if (angle >= 135f && angle < 225f) {
+                animation = "MovingBackward";
+            } else if (angle >= 225f && angle < 315f) {
+                animation = "MovingLeft";
+            }
+        }
+
+        if (!Animator.GetCurrentAnimatorStateInfo(0).IsName(animation)) {
+            Animator.Play(animation);
+        }
     }
 
 }

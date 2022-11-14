@@ -132,11 +132,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Controller: {fileID: 8045117016780103307}
-  MoveSpeedX: 10
-  MoveSpeedY: 0.05
-  LookSensX: 400
-  LookSensY: 400
-  JumpHeight: 0.75
+  Animator: {fileID: 1043771622083892410}
 --- !u!143 &8045117016780103307
 CharacterController:
   m_ObjectHideFlags: 0
@@ -248,6 +244,11 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: 951f2138b79c0174694158bdf2e0a5bd, type: 2}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8f1656d59e296cb43a438e8cca16345d, type: 3}
+--- !u!95 &1043771622083892410 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 8f1656d59e296cb43a438e8cca16345d, type: 3}
+  m_PrefabInstance: {fileID: 6851854559828060459}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &4613804389013704383 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2238618657661773716, guid: 8f1656d59e296cb43a438e8cca16345d, type: 3}
