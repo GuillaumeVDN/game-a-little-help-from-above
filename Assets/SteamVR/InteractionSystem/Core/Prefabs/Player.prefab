@@ -895,7 +895,8 @@ GameObject:
   - component: {fileID: 114000011273627542}
   - component: {fileID: 114000011734077242}
   - component: {fileID: 6409462357659961380}
-  m_Layer: 26
+  - component: {fileID: 2208040409512881883}
+  m_Layer: 11
   m_Name: LeftHand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1037,9 +1038,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   LockedHand: {fileID: 0}
   LockInput:
-    actionPath: /actions/default/in/LockLeftHand
+    actionPath: /actions/ALittleHelpFromAbove/in/LockLeftHand
     needsReinit: 0
   LockedHandPrefab: {fileID: 7431177948328091672, guid: 1143daa9423dd5e48beb0ac17071e3a9, type: 3}
+--- !u!114 &2208040409512881883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 144230}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27991c206a5e66147bb8ee3ef31c8bac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  actionSet:
+    actionSetPath: /actions/ALittleHelpFromAbove
+  forSources: 0
+  disableAllOtherActionSets: 0
+  activateOnStart: 1
+  deactivateOnDestroy: 1
+  initialPriority: 0
 --- !u!1 &160596
 GameObject:
   m_ObjectHideFlags: 0
@@ -1053,6 +1073,7 @@ GameObject:
   - component: {fileID: 114000011957598740}
   - component: {fileID: 114000010591715100}
   - component: {fileID: 4923715649296596261}
+  - component: {fileID: 7505631464120826613}
   m_Layer: 26
   m_Name: RightHand
   m_TagString: Untagged
@@ -1195,9 +1216,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   LockedHand: {fileID: 0}
   LockInput:
-    actionPath: /actions/default/in/LockRightHand
+    actionPath: /actions/ALittleHelpFromAbove/in/LockRightHand
     needsReinit: 0
   LockedHandPrefab: {fileID: 7431177948328091672, guid: 83b45fd48b6629740806c3dcdbc28a3c, type: 3}
+--- !u!114 &7505631464120826613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 160596}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27991c206a5e66147bb8ee3ef31c8bac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  actionSet:
+    actionSetPath: /actions/ALittleHelpFromAbove
+  forSources: 0
+  disableAllOtherActionSets: 0
+  activateOnStart: 1
+  deactivateOnDestroy: 1
+  initialPriority: 0
 --- !u!1 &165334
 GameObject:
   m_ObjectHideFlags: 0
@@ -1239,7 +1279,7 @@ GameObject:
   m_Component:
   - component: {fileID: 451882}
   - component: {fileID: 11461284}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: ControllerHoverHighlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1420,7 +1460,7 @@ GameObject:
   m_Component:
   - component: {fileID: 413580}
   - component: {fileID: 11494192}
-  m_Layer: 26
+  m_Layer: 11
   m_Name: ControllerButtonHints
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2607,7 +2647,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4000012325712216}
-  m_Layer: 26
+  m_Layer: 11
   m_Name: HoverPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2734,7 +2774,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4000011474053580}
-  m_Layer: 26
+  m_Layer: 11
   m_Name: ObjectAttachmentPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
