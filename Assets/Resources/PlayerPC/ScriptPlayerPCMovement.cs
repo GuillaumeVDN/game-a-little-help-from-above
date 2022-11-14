@@ -31,14 +31,6 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
         _cameraYaw += Input.GetAxisRaw("Mouse X") * CameraSensX * Time.deltaTime;
         transform.rotation = Quaternion.Euler(0f, _cameraYaw, 0f);
 
-        // calculate XZ velocity
-        float translationZ = Input.GetAxis("Vertical") * MoveSpeedXZ * Time.deltaTime;  // get values for movement on axes
-        float translationX = Input.GetAxis("Horizontal") * MoveSpeedXZ * Time.deltaTime;  // strafe speed is lower than back and forth
-
-        _velocityXZ = new Vector3(translationX, 0, translationZ);
-        _velocityXZ = Vector3.ClampMagnitude(_velocityXZ, MoveSpeedXZ);  // clamp speed to max speed
-        _velocityXZ = Quaternion.AngleAxis(_cameraYaw, Vector3.up) * _velocityXZ;  // rotate the whole thing to match camera
-
         // calculate Y velocity
         if (Controller.isGrounded) {
             if (Input.GetKey(KeyCode.Space)) {
@@ -49,6 +41,14 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
         } else {
             _velocityY += GravityAcceleration * MoveSpeedY * Time.deltaTime;
         }
+
+        // calculate XZ velocity
+        float translationZ = Input.GetAxis("Vertical") * MoveSpeedXZ * Time.deltaTime;  // get values for movement on axes
+        float translationX = Input.GetAxis("Horizontal") * MoveSpeedXZ * Time.deltaTime;  // strafe speed is lower than back and forth
+
+        _velocityXZ = new Vector3(translationX, 0, translationZ);
+        _velocityXZ = Vector3.ClampMagnitude(_velocityXZ, MoveSpeedXZ);  // clamp speed to max speed
+        _velocityXZ = Quaternion.AngleAxis(_cameraYaw, Vector3.up) * _velocityXZ;  // rotate the whole thing to match camera
 
         // move player and rotate model to moving direction
         Controller.Move(new Vector3(_velocityXZ.x, _velocityY, _velocityXZ.z));
@@ -63,7 +63,7 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
             if (_velocityY > 0f) {
                 animation = "Jumping";
             } else if (_velocityY < 0f) {
-                animation = "Falling";
+                animation = "Jumping";  // "Falling";
             }
         } else if (_velocityXZ != Vector3.zero) {
             animation = "MovingForward";
