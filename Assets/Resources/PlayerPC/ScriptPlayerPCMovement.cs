@@ -6,13 +6,15 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
     public Animator Animator;
     public GameObject PlayerModel;
 
-    private readonly float MoveSpeedXZ = 0.15f;
+    private readonly float MoveSpeedXZ = 10f;
     private readonly float MoveSpeedY = 0.05f;
 
     private readonly float CameraSensX = 400f;
     private readonly float CameraSensY = 400f;
 
-    private readonly float JumpHeight = 0.75f;
+    private readonly float JumpHeight = 0.15f;
+    private readonly float JumpAcceleration = 10f;
+    private readonly float GravityAcceleration = -5f;
     private readonly float GroundedVelocity = -0.5f;  // not zero, otherwise "Controller.isGrounded" will switch between true and false
 
     private Vector3 _velocityXZ;
@@ -26,12 +28,12 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
 
     void Update() {
         // rotate view
-        _cameraYaw += Input.GetAxisRaw("Mouse X") * Time.deltaTime * CameraSensX;
+        _cameraYaw += Input.GetAxisRaw("Mouse X") * CameraSensX * Time.deltaTime;
         transform.rotation = Quaternion.Euler(0f, _cameraYaw, 0f);
 
         // calculate XZ velocity
-        float translationZ = Input.GetAxis("Vertical") * MoveSpeedXZ;  // get values for movement on axes
-        float translationX = Input.GetAxis("Horizontal") * MoveSpeedXZ;  // strafe speed is lower than back and forth
+        float translationZ = Input.GetAxis("Vertical") * MoveSpeedXZ * Time.deltaTime;  // get values for movement on axes
+        float translationX = Input.GetAxis("Horizontal") * MoveSpeedXZ * Time.deltaTime;  // strafe speed is lower than back and forth
 
         _velocityXZ = new Vector3(translationX, 0, translationZ);
         _velocityXZ = Vector3.ClampMagnitude(_velocityXZ, MoveSpeedXZ);  // clamp speed to max speed
@@ -40,12 +42,12 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
         // calculate Y velocity
         if (Controller.isGrounded) {
             if (Input.GetKey(KeyCode.Space)) {
-                _velocityY = Mathf.Sqrt(JumpHeight * 9.81f) * MoveSpeedY;
+                _velocityY = Mathf.Sqrt(JumpHeight * JumpAcceleration) * MoveSpeedY;
             } else {
                 _velocityY = GroundedVelocity;
             }
         } else {
-            _velocityY -= 9.81f * Time.deltaTime * MoveSpeedY;
+            _velocityY += GravityAcceleration * MoveSpeedY * Time.deltaTime;
         }
 
         // move player and rotate model to moving direction
