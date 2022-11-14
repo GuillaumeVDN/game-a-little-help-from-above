@@ -48,15 +48,18 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
 
         // move player and rotate model to moving direction
         Controller.Move(new Vector3(_velocityXZ.x, _velocityY, _velocityXZ.z));
-        PlayerModel.transform.rotation = Quaternion.LookRotation(_velocityXZ, Vector3.up);
-        
+
+        if (_velocityXZ != Vector3.zero) {
+            PlayerModel.transform.rotation = Quaternion.LookRotation(_velocityXZ, Vector3.up);
+        }
+
         // animate player
         var animation = "Idle";
         if (_velocityY > 0f) {
             animation = "Jumping";
         } else if (_velocityY < 0f) {
             animation = "Falling";
-        } else if (_velocityXZ.magnitude > 0f) {
+        } else if (_velocityXZ != Vector3.zero) {
             animation = "MovingForward";
         }
 
