@@ -3,12 +3,17 @@ using UnityEngine;
 public class ScriptPlayerPCMovement : MonoBehaviour {
 
     public CharacterController Controller;
-    public float MoveSpeedX;
-    public float MoveSpeedY;
-    public float LookSensX;
-    public float LookSensY;
-    public float JumpHeight;
-    
+
+    private readonly float MoveSpeedXZ = 0.25f;
+    private readonly float MoveAccelerationXZ = 0.05f;
+    private readonly float MoveSpeedY = 0.05f;
+
+    private readonly float LookSensX = 400f;
+    private readonly float LookSensY = 400f;
+
+    private readonly float JumpHeight = 0.75f;
+
+    private Vector3 Velocity;
     private float Yaw;
     private float Gravity;
 
@@ -19,7 +24,7 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
 
     void Update() {
         // rotate view
-        Yaw += Input.GetAxisRaw("Mouse X") * Time.deltaTime * LookSensY;
+        Yaw += Input.GetAxisRaw("Mouse X") * Time.deltaTime * LookSensX;
         transform.rotation = Quaternion.Euler(0f, Yaw, 0f);
 
         // calculate gravity and/or jump
@@ -30,13 +35,44 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
             }
         } else {
             Gravity -= 9.81f * Time.deltaTime * MoveSpeedY;
-            Debug.Log("Gravity : " + Gravity + ", player Y " + Controller.transform.position.y + ", grav " + (9.81f * Time.deltaTime));
         }
 
         // move player
-        var x = (Input.GetKey(KeyCode.D) ? 1 : Input.GetKey(KeyCode.Q) ? -1 : 0) * Time.deltaTime * MoveSpeedX;
+        /*var x = (Input.GetKey(KeyCode.D) ? 1 : Input.GetKey(KeyCode.Q) ? -1 : 0) * Time.deltaTime * MoveSpeedX;
         var z = (Input.GetKey(KeyCode.Z) ? 1 : Input.GetKey(KeyCode.S) ? -1 : 0) * Time.deltaTime * MoveSpeedX;
         var mov = new Vector3(x, 0f, z);
+        mov = Quaternion.AngleAxis(Yaw, Vector3.up) * mov;
+        mov.y = Gravity;*/
+
+        var up = Input.GetKey(KeyCode.D);
+        if (up && Velocity.magnitude <= MoveSpeedXZ) {
+            Velocity.x += MoveAccelerationXZ;
+        } else if (!up && Velocity.x > 0f) {
+            Velocity.x -= MoveAccelerationXZ;
+        }
+
+        var down = Input.GetKey(KeyCode.Q);
+        if (down && Velocity.magnitude <= MoveSpeedXZ) {
+            Velocity.x -= MoveAccelerationXZ;
+        } else if (!down && Velocity.x < 0f) {
+            Velocity.x += MoveAccelerationXZ;
+        }
+
+        var right = Input.GetKey(KeyCode.Z);
+        if (right && Velocity.magnitude <= MoveSpeedXZ) {
+            Velocity.z += MoveAccelerationXZ;
+        } else if (!right && Velocity.z > 0f) {
+            Velocity.z -= MoveAccelerationXZ;
+        }
+
+        var left = Input.GetKey(KeyCode.S);
+        if (left && Velocity.magnitude <= MoveSpeedXZ) {
+            Velocity.z -= MoveAccelerationXZ;
+        } else if (!left && Velocity.z < 0f) {
+            Velocity.z += MoveAccelerationXZ;
+        }
+
+        var mov = Velocity * 1f;
         mov = Quaternion.AngleAxis(Yaw, Vector3.up) * mov;
         mov.y = Gravity;
 
