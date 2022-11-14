@@ -4,6 +4,7 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
 
     public CharacterController Controller;
     public Animator Animator;
+    public GameObject PlayerModel;
 
     private readonly float SpeedZ = 0.15f;
     private readonly float SpeedX = 0.08f;
@@ -43,7 +44,6 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
         float translationX = Input.GetAxis("Horizontal") * SpeedX; //strafe speed is lower than back and forth
 
         Velocity = new Vector3(translationX, 0, translationZ);
-
         Velocity = Vector3.ClampMagnitude(Velocity, SpeedZ); //clamp speed to max speed
 
         var mov = Velocity * 1f;
@@ -54,19 +54,36 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
 
         // animate
         var animation = "Idle";
-        if (mov.magnitude <= 0.01f) {
-            var look = Quaternion.AngleAxis(Yaw, Vector3.up) * Vector3.forward;
+        /*if (Gravity > 0f) {
+            animation = "Jumping";
+        } else if (Gravity < 0f) {
+            animation = "Falling";
+        } else*/ if (Velocity.magnitude > 0f) {
+
+            PlayerModel.transform.rotation = Quaternion.LookRotation(mov, Vector3.up);
+
+            animation = "MovingForward";
+
+            /*var look = Quaternion.AngleAxis(Yaw, Vector3.up) * Vector3.forward;
             var angle = Vector3.Angle(look, mov);
 
-            if ((angle >= 315f && angle <= 360f) || (angle >= 0f && angle < 45f)) {
+            if ((337.5f <= angle && angle < 359f) || (0f <= angle && angle < 22.5f)) {
                 animation = "MovingForward";
-            } else if (angle >= 45f && angle < 135f) {
+            } else if (22.5f <= angle && angle < 67.5f) {
+                animation = "MovingForwardRight";
+            } else if (67.5f <= angle && angle < 112.5f) {
                 animation = "MovingRight";
-            } else if (angle >= 135f && angle < 225f) {
+            } else if (112.5f <= angle && angle < 157.5f) {
+                animation = "MovingBackwardRight";
+            } else if (157.5f <= angle && angle < 202.5f) {
                 animation = "MovingBackward";
-            } else if (angle >= 225f && angle < 315f) {
+            } else if (202.5f <= angle && angle < 247.5f) {
+                animation = "MovingBackwardLeft";
+            } else if (247.5f <= angle && angle < 292.5f) {
                 animation = "MovingLeft";
-            }
+            } else if (292.5f <= angle && angle < 337.5f) {
+                animation = "MovingForwardLeft";
+            }*/
         }
 
         if (!Animator.GetCurrentAnimatorStateInfo(0).IsName(animation)) {
