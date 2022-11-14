@@ -4,8 +4,8 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
 
     public CharacterController Controller;
 
-    private readonly float MoveSpeedXZ = 0.25f;
-    private readonly float MoveAccelerationXZ = 0.05f;
+    private readonly float SpeedZ = 0.15f;
+    private readonly float SpeedX = 0.08f;
     private readonly float MoveSpeedY = 0.05f;
 
     private readonly float LookSensX = 400f;
@@ -38,39 +38,12 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
         }
 
         // move player
-        /*var x = (Input.GetKey(KeyCode.D) ? 1 : Input.GetKey(KeyCode.Q) ? -1 : 0) * Time.deltaTime * MoveSpeedX;
-        var z = (Input.GetKey(KeyCode.Z) ? 1 : Input.GetKey(KeyCode.S) ? -1 : 0) * Time.deltaTime * MoveSpeedX;
-        var mov = new Vector3(x, 0f, z);
-        mov = Quaternion.AngleAxis(Yaw, Vector3.up) * mov;
-        mov.y = Gravity;*/
+        float translationZ = Input.GetAxis("Vertical") * SpeedZ; //get values for movement on axes
+        float translationX = Input.GetAxis("Horizontal") * SpeedX; //strafe speed is lower than back and forth
 
-        var up = Input.GetKey(KeyCode.D);
-        if (up && Velocity.magnitude <= MoveSpeedXZ) {
-            Velocity.x += MoveAccelerationXZ;
-        } else if (!up && Velocity.x > 0f) {
-            Velocity.x -= MoveAccelerationXZ;
-        }
+        Velocity = new Vector3(translationX, 0, translationZ);
 
-        var down = Input.GetKey(KeyCode.Q);
-        if (down && Velocity.magnitude <= MoveSpeedXZ) {
-            Velocity.x -= MoveAccelerationXZ;
-        } else if (!down && Velocity.x < 0f) {
-            Velocity.x += MoveAccelerationXZ;
-        }
-
-        var right = Input.GetKey(KeyCode.Z);
-        if (right && Velocity.magnitude <= MoveSpeedXZ) {
-            Velocity.z += MoveAccelerationXZ;
-        } else if (!right && Velocity.z > 0f) {
-            Velocity.z -= MoveAccelerationXZ;
-        }
-
-        var left = Input.GetKey(KeyCode.S);
-        if (left && Velocity.magnitude <= MoveSpeedXZ) {
-            Velocity.z -= MoveAccelerationXZ;
-        } else if (!left && Velocity.z < 0f) {
-            Velocity.z += MoveAccelerationXZ;
-        }
+        Velocity = Vector3.ClampMagnitude(Velocity, SpeedZ); //clamp speed to max speed
 
         var mov = Velocity * 1f;
         mov = Quaternion.AngleAxis(Yaw, Vector3.up) * mov;
