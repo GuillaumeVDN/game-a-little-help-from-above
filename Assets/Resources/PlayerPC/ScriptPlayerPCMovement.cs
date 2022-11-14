@@ -13,6 +13,7 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
     private readonly float CameraSensY = 400f;
 
     private readonly float JumpHeight = 0.75f;
+    private readonly float GroundedVelocity = -0.5f;  // not zero, otherwise "Controller.isGrounded" will switch between true and false
 
     private Vector3 _velocityXZ;
     private float _velocityY;
@@ -38,9 +39,10 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
 
         // calculate Y velocity
         if (Controller.isGrounded) {
-            _velocityY = 0;
             if (Input.GetKey(KeyCode.Space)) {
-                _velocityY += Mathf.Sqrt(JumpHeight * 9.81f) * MoveSpeedY;
+                _velocityY = Mathf.Sqrt(JumpHeight * 9.81f) * MoveSpeedY;
+            } else {
+                _velocityY = GroundedVelocity;
             }
         } else {
             _velocityY -= 9.81f * Time.deltaTime * MoveSpeedY;
@@ -55,10 +57,12 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
 
         // animate player
         var animation = "Idle";
-        if (_velocityY > 0f) {
-            animation = "Jumping";
-        } else if (_velocityY < 0f) {
-            animation = "Falling";
+        if (_velocityY != GroundedVelocity) {
+            if (_velocityY > 0f) {
+                animation = "Jumping";
+            } else if (_velocityY < 0f) {
+                animation = "Falling";
+            }
         } else if (_velocityXZ != Vector3.zero) {
             animation = "MovingForward";
         }
