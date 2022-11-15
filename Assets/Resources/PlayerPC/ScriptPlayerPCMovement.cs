@@ -2,26 +2,25 @@ using UnityEngine;
 
 public class ScriptPlayerPCMovement : MonoBehaviour {
 
+    private const float CameraSensX = 400f;
+    private const float CameraSensY = 400f;
+    private const float CameraDistanceToModel = 3.5f;
+    private const float MoveSpeedXZ = 4f;
+    private const float Gravity = -9.81f;
+    private const float JumpSpeed = 4f;
+
     public CharacterController Controller;
     public Animator Animator;
     public GameObject PlayerModel;
-
-    private readonly float MoveSpeedXZ = 4f;
-    private readonly float MoveSpeedY = 0.05f;
-
-    private readonly float CameraSensX = 400f;
-    private readonly float CameraSensY = 400f;
-
-    private readonly float JumpHeight = 0.15f;
-    private readonly float JumpAcceleration = 10f;
-    private readonly float GravityAcceleration = -5f;
-
-    private readonly float g = -9.81f;
-    private readonly float JumpSpeed = 4f;
+    public GameObject CameraHolder;
+    public GameObject CameraFocusPoint;
 
     private Vector3 _velocityXZ;
     private float _velocityY;
+
+    private Vector3 _initialCameraLocalPosition = Vector3.back * CameraDistanceToModel;
     private float _cameraYaw;
+    private float _cameraPitch;
 
     void Start() {
         Cursor.lockState = CursorLockMode.Locked;
@@ -29,23 +28,23 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
     }
 
     void Update() {
-        Debug.Log(Controller.isGrounded);
-
-        // rotate view
+        // rotate camera
         _cameraYaw += Input.GetAxisRaw("Mouse X") * CameraSensX * Time.deltaTime;
         transform.rotation = Quaternion.Euler(0f, _cameraYaw, 0f);
-        
+
+        _cameraPitch += -Input.GetAxisRaw("Mouse Y") * CameraSensY * Time.deltaTime;
+        _cameraPitch = Mathf.Clamp(_cameraPitch, -89f, 89f);
+        CameraHolder.transform.localPosition = Quaternion.AngleAxis(_cameraPitch, Vector3.right) * _initialCameraLocalPosition;
+        CameraHolder.transform.localRotation = Quaternion.LookRotation(CameraFocusPoint.transform.localPosition - CameraHolder.transform.localPosition);
+
         // calculate Y velocity
         if (Controller.isGrounded) {
-            //_velocityY = 0;
             if (Input.GetKeyDown(KeyCode.Space)) {
                 _velocityY = JumpSpeed;
             }
         } else {
-            _velocityY += g * Time.deltaTime;
+            _velocityY += Gravity * Time.deltaTime;
         }
-
-        
 
         // calculate XZ velocity
         float translationZ = Input.GetAxis("Vertical") * MoveSpeedXZ;  // get values for movement on axes
@@ -57,12 +56,11 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
 
         // move player and rotate model to moving direction
         Controller.Move(new Vector3(_velocityXZ.x, _velocityY, _velocityXZ.z) * Time.deltaTime);
-
         if (_velocityXZ != Vector3.zero) {
             PlayerModel.transform.rotation = Quaternion.LookRotation(_velocityXZ, Vector3.up);
         }
 
-        // animate player
+        // play correct animation
         var animation = "Idle";
         if (!Controller.isGrounded) {
             if (_velocityY > 0f) {
@@ -73,12 +71,9 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
         } else if (_velocityXZ != Vector3.zero) {
             animation = "MovingForward";
         }
-
         if (!Animator.GetCurrentAnimatorStateInfo(0).IsName(animation)) {
             Animator.Play(animation);
         }
-
-        Debug.Log(Controller.transform.position);
     }
 
 }
