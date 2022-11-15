@@ -15,7 +15,6 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
     private readonly float JumpHeight = 0.15f;
     private readonly float JumpAcceleration = 10f;
     private readonly float GravityAcceleration = -5f;
-    private readonly float GroundedVelocity = -0.5f;  // not zero, otherwise "Controller.isGrounded" will switch between true and false
 
     private Vector3 _velocityXZ;
     private float _velocityY;
@@ -30,13 +29,11 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
         // rotate view
         _cameraYaw += Input.GetAxisRaw("Mouse X") * CameraSensX * Time.deltaTime;
         transform.rotation = Quaternion.Euler(0f, _cameraYaw, 0f);
-
+        
         // calculate Y velocity
         if (Controller.isGrounded) {
-            if (Input.GetKey(KeyCode.Space)) {
+            if (Input.GetKeyDown(KeyCode.Space)) {
                 _velocityY = Mathf.Sqrt(JumpHeight * JumpAcceleration) * MoveSpeedY;
-            } else {
-                _velocityY = GroundedVelocity;
             }
         } else {
             _velocityY += GravityAcceleration * MoveSpeedY * Time.deltaTime;
@@ -59,7 +56,7 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
 
         // animate player
         var animation = "Idle";
-        if (_velocityY != GroundedVelocity) {
+        if (!Controller.isGrounded) {
             if (_velocityY > 0f) {
                 animation = "Jumping";
             } else if (_velocityY < 0f) {
