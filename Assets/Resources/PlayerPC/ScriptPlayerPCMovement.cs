@@ -44,7 +44,6 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
         // calculate Y velocity
         if (Controller.isGrounded) {
             if (Input.GetKeyDown(KeyCode.Space)) {
-                Debug.Log("jump");
                 _velocityY = JumpSpeed;
             }
         } else {
