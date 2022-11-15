@@ -7,7 +7,7 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
     private const float CameraDistanceToModel = 3.5f;
     private const float MoveSpeedXZ = 4f;
     private const float Gravity = -9.81f;
-    private const float JumpSpeed = 4f;
+    private const float JumpSpeed = 4.5f;
 
     public CharacterController Controller;
     public Animator Animator;
@@ -21,6 +21,10 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
     private Vector3 _initialCameraLocalPosition = Vector3.back * CameraDistanceToModel;
     private float _cameraYaw;
     private float _cameraPitch;
+
+    private Vector3 JumpDampenVelocity = Vector3.zero;
+    private readonly float SmoothTime = 0.7f;
+    private readonly float MaxDampenSpeed = 3f;
 
     void Start() {
         Cursor.lockState = CursorLockMode.Locked;
@@ -40,6 +44,7 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
         // calculate Y velocity
         if (Controller.isGrounded) {
             if (Input.GetKeyDown(KeyCode.Space)) {
+                Debug.Log("jump");
                 _velocityY = JumpSpeed;
             }
         } else {
@@ -47,12 +52,23 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
         }
 
         // calculate XZ velocity
-        float translationZ = Input.GetAxis("Vertical") * MoveSpeedXZ;  // get values for movement on axes
-        float translationX = Input.GetAxis("Horizontal") * MoveSpeedXZ;  // strafe speed is lower than back and forth
+        float translationMultiplier = 1f;
+
+        if (Controller.isGrounded) {
+            JumpDampenVelocity = Vector3.zero; //reset dampening
+        } else {
+            _velocityXZ = Vector3.SmoothDamp(_velocityXZ, Vector3.zero, ref JumpDampenVelocity, SmoothTime, MaxDampenSpeed);
+            translationMultiplier = 0.5f;
+        }
+
+        float translationZ = Input.GetAxis("Vertical") * MoveSpeedXZ * translationMultiplier;  // get values for movement on axes
+        float translationX = Input.GetAxis("Horizontal") * MoveSpeedXZ * translationMultiplier;  // strafe speed is lower than back and forth
 
         _velocityXZ = new Vector3(translationX, 0, translationZ);
         _velocityXZ = Vector3.ClampMagnitude(_velocityXZ, MoveSpeedXZ);  // clamp speed to max speed
         _velocityXZ = Quaternion.AngleAxis(_cameraYaw, Vector3.up) * _velocityXZ;  // rotate the whole thing to match camera
+
+        //Debug.Log(_velocityXZ);
 
         // move player and rotate model to moving direction
         Controller.Move(new Vector3(_velocityXZ.x, _velocityY, _velocityXZ.z) * Time.deltaTime);
