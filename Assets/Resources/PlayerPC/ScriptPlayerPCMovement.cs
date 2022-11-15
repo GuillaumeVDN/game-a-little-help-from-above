@@ -29,6 +29,8 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
     }
 
     void Update() {
+        Debug.Log(Controller.isGrounded);
+
         // rotate view
         _cameraYaw += Input.GetAxisRaw("Mouse X") * CameraSensX * Time.deltaTime;
         transform.rotation = Quaternion.Euler(0f, _cameraYaw, 0f);
@@ -75,6 +77,8 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
         if (!Animator.GetCurrentAnimatorStateInfo(0).IsName(animation)) {
             Animator.Play(animation);
         }
+
+        Debug.Log(Controller.transform.position);
     }
 
 }
