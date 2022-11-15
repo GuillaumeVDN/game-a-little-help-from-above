@@ -5,7 +5,7 @@
       "app_key": "application.generated.unity.alittlehelpfromabove.exe",
       "launch_type": "url",
       "url": "steam://launch/",
-      "action_manifest_path": "C:\\Users\\clovi\\Documents\\GitHub\\a-little-help-from-above\\Assets\\StreamingAssets\\SteamVR\\actions.json",
+      "action_manifest_path": "C:\\Users\\vande\\Desktop\\Dropbox\\Cours\\2022-2023 EFREI\\S7.5 stage\\a-little-help-from-above\\Assets\\StreamingAssets\\SteamVR\\actions.json",
       "strings": {
         "en_us": {
           "name": "A Little Help From Above [Testing]"
