@@ -5,12 +5,15 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
     public CharacterController Controller;
     public Animator Animator;
     public GameObject PlayerModel;
+    public GameObject CameraHolder;
+    public GameObject CameraFocusPoint;
 
     private readonly float MoveSpeedXZ = 10f;
     private readonly float MoveSpeedY = 0.05f;
 
     private readonly float CameraSensX = 400f;
     private readonly float CameraSensY = 400f;
+    private readonly float CameraDistanceToModel = 3.5f;
 
     private readonly float JumpHeight = 0.15f;
     private readonly float JumpAcceleration = 10f;
@@ -19,17 +22,30 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
 
     private Vector3 _velocityXZ;
     private float _velocityY;
+    
+    private Vector3 _initialCameraLocalPosition;
     private float _cameraYaw;
+    private float _cameraPitch;
 
     void Start() {
+        //_initialCameraLocalPosition = CameraHolder.transform.localPosition * 1f;
+        _initialCameraLocalPosition = PlayerModel.transform.localPosition + (Vector3.back * CameraDistanceToModel);  // from player feet
+
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
 
     void Update() {
-        // rotate view
+        // rotate camera
         _cameraYaw += Input.GetAxisRaw("Mouse X") * CameraSensX * Time.deltaTime;
         transform.rotation = Quaternion.Euler(0f, _cameraYaw, 0f);
+
+        _cameraPitch += -Input.GetAxisRaw("Mouse Y") * CameraSensY * Time.deltaTime;
+        _cameraPitch = Mathf.Clamp(_cameraPitch, 0f, 89f);
+        CameraHolder.transform.localPosition = Quaternion.AngleAxis(_cameraPitch, Vector3.right) * _initialCameraLocalPosition;
+        CameraHolder.transform.localRotation = Quaternion.LookRotation(CameraFocusPoint.transform.localPosition - CameraHolder.transform.localPosition);
+
+        Debug.Log("_pitch " + _cameraPitch);
 
         // calculate Y velocity
         if (Controller.isGrounded) {
