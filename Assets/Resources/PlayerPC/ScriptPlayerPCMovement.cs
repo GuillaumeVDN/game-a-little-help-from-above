@@ -8,7 +8,7 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
     public GameObject CameraHolder;
     public GameObject CameraFocusPoint;
 
-    private readonly float MoveSpeedXZ = 10f;
+    private readonly float MoveSpeedXZ = 4f;
     private readonly float MoveSpeedY = 0.05f;
 
     private readonly float CameraSensX = 400f;
@@ -18,7 +18,9 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
     private readonly float JumpHeight = 0.15f;
     private readonly float JumpAcceleration = 10f;
     private readonly float GravityAcceleration = -5f;
-    private readonly float GroundedVelocity = -0.5f;  // not zero, otherwise "Controller.isGrounded" will switch between true and false
+
+    private readonly float g = -9.81f;
+    private readonly float JumpSpeed = 4f;
 
     private Vector3 _velocityXZ;
     private float _velocityY;
@@ -45,29 +47,28 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
         CameraHolder.transform.localPosition = Quaternion.AngleAxis(_cameraPitch, Vector3.right) * _initialCameraLocalPosition;
         CameraHolder.transform.localRotation = Quaternion.LookRotation(CameraFocusPoint.transform.localPosition - CameraHolder.transform.localPosition);
 
-        Debug.Log("_pitch " + _cameraPitch);
-
         // calculate Y velocity
         if (Controller.isGrounded) {
-            if (Input.GetKey(KeyCode.Space)) {
-                _velocityY = Mathf.Sqrt(JumpHeight * JumpAcceleration) * MoveSpeedY;
-            } else {
-                _velocityY = GroundedVelocity;
+            //_velocityY = 0;
+            if (Input.GetKeyDown(KeyCode.Space)) {
+                _velocityY = JumpSpeed;
             }
         } else {
-            _velocityY += GravityAcceleration * MoveSpeedY * Time.deltaTime;
+            _velocityY += g * Time.deltaTime;
         }
 
+        
+
         // calculate XZ velocity
-        float translationZ = Input.GetAxis("Vertical") * MoveSpeedXZ * Time.deltaTime;  // get values for movement on axes
-        float translationX = Input.GetAxis("Horizontal") * MoveSpeedXZ * Time.deltaTime;  // strafe speed is lower than back and forth
+        float translationZ = Input.GetAxis("Vertical") * MoveSpeedXZ;  // get values for movement on axes
+        float translationX = Input.GetAxis("Horizontal") * MoveSpeedXZ;  // strafe speed is lower than back and forth
 
         _velocityXZ = new Vector3(translationX, 0, translationZ);
         _velocityXZ = Vector3.ClampMagnitude(_velocityXZ, MoveSpeedXZ);  // clamp speed to max speed
         _velocityXZ = Quaternion.AngleAxis(_cameraYaw, Vector3.up) * _velocityXZ;  // rotate the whole thing to match camera
 
         // move player and rotate model to moving direction
-        Controller.Move(new Vector3(_velocityXZ.x, _velocityY, _velocityXZ.z));
+        Controller.Move(new Vector3(_velocityXZ.x, _velocityY, _velocityXZ.z) * Time.deltaTime);
 
         if (_velocityXZ != Vector3.zero) {
             PlayerModel.transform.rotation = Quaternion.LookRotation(_velocityXZ, Vector3.up);
@@ -75,7 +76,7 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
 
         // animate player
         var animation = "Idle";
-        if (_velocityY != GroundedVelocity) {
+        if (!Controller.isGrounded) {
             if (_velocityY > 0f) {
                 animation = "Jumping";
             } else if (_velocityY < 0f) {
