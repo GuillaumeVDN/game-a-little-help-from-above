@@ -12,9 +12,7 @@ namespace Valve.VR.InteractionSystem
 
         public LayerMask collisionMask;
 
-        Collider[] colliders;
-
-
+        public Collider[] colliders;
         public FingerColliders fingerColliders;
 
         [System.Serializable]
@@ -255,16 +253,8 @@ namespace Valve.VR.InteractionSystem
         const float minCollisionHapticsTime = 0.2f;
         private float lastCollisionHapticsTime;
 
-        public readonly List<Collision> CollidingObjects = new();
-
-        private void OnCollisionExit(Collision collision) {
-            CollidingObjects.Remove(collision);
-        }
-
         private void OnCollisionEnter(Collision collision)
         {
-            CollidingObjects.Add(collision);
-
             bool touchingDynamic = false;
             if (collision.rigidbody != null)
             {
