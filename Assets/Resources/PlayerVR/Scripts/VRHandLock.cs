@@ -15,9 +15,18 @@ public class VRHandLock : MonoBehaviour {
     public bool IsRight;
 
     public GameObject LockedHand { get; private set; } = null;
+    private HandCollider _handCollider;
+
+    void Start() {
+        _handCollider = gameObject.GetComponent<HandPhysics>().handCollider;
+    }
 
     void Update() {
         if (LockInput.stateDown) {
+            if (_handCollider.CollidingObjects.Count > 0) {
+                return;  // TODO : notify player with sound and color change or something
+            }
+
             // create locked hand at wrist position
             var wrist = transform.Find(IsRight ? PATH_WRIST_RIGHT : PATH_WRIST_LEFT);
             LockedHand = Instantiate(LockedHandPrefab, wrist.position, wrist.rotation);
@@ -36,8 +45,7 @@ public class VRHandLock : MonoBehaviour {
     }
 
     private void SetHandColliderEnabled(bool enabled) {
-        var collider = gameObject.GetComponent<HandPhysics>().handCollider;
-        collider.SetCollisionDetectionEnabled(false);
+        _handCollider.SetCollisionDetectionEnabled(false);
 
         /* TODO : si ceci ne marche pas, essayer de mettre le layer à chaque collider de "collider" (array de collider + fingerscollider)
             LayerMask.NameToLayer("Intangible" ou "Pink")
