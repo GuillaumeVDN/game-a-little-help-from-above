@@ -1036,11 +1036,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff4230d21fdba1a4e8457efbe6c0176b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LockedHand: {fileID: 0}
+  LockedHandPrefab: {fileID: 7431177948328091672, guid: 1143daa9423dd5e48beb0ac17071e3a9, type: 3}
   LockInput:
     actionPath: /actions/ALittleHelpFromAbove/in/LockLeftHand
     needsReinit: 0
-  LockedHandPrefab: {fileID: 7431177948328091672, guid: 1143daa9423dd5e48beb0ac17071e3a9, type: 3}
+  IsRight: 0
 --- !u!114 &2208040409512881883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1214,11 +1214,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff4230d21fdba1a4e8457efbe6c0176b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LockedHand: {fileID: 0}
+  LockedHandPrefab: {fileID: 7431177948328091672, guid: 83b45fd48b6629740806c3dcdbc28a3c, type: 3}
   LockInput:
     actionPath: /actions/ALittleHelpFromAbove/in/LockRightHand
     needsReinit: 0
-  LockedHandPrefab: {fileID: 7431177948328091672, guid: 83b45fd48b6629740806c3dcdbc28a3c, type: 3}
+  IsRight: 1
 --- !u!114 &7505631464120826613
 MonoBehaviour:
   m_ObjectHideFlags: 0
