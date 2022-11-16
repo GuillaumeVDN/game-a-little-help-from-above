@@ -4,8 +4,8 @@ public class ScriptPlayerPCMovement : MonoBehaviour {
 
     private const float CameraSensX = 400f;
     private const float CameraSensY = 400f;
-    private const float CameraDistanceToModel = 3.5f;
-    private const float MoveSpeedXZ = 1.5f;
+    private const float CameraDistanceToModel = 10f;
+    private const float MoveSpeedXZ = 1.75f;
     private const float Gravity = -5f;
     private const float JumpSpeed = 1.8f;
 
