@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1145465534757614952}
   - component: {fileID: 2363211060403302478}
   m_Layer: 10
-  m_Name: PrefabPlayerVRRightHandWhite
+  m_Name: PrefabPlayerVRRightHandLocked
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
