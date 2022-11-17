@@ -1,11 +1,9 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 using Valve.VR;
 using Valve.VR.InteractionSystem;
 
-public class VRHandLock : MonoBehaviour {
+public class VRHandLocker : MonoBehaviour {
 
     private const string PATH_WRIST_RIGHT = "RightRenderModel Slim(Clone)/vr_glove_right_model_slim(Clone)/slim_r/Root/wrist_r";
     private const string PATH_WRIST_LEFT = "LeftRenderModel Slim(Clone)/vr_glove_left_model_slim(Clone)/slim_l/Root/wrist_r";
@@ -15,19 +13,18 @@ public class VRHandLock : MonoBehaviour {
     public bool IsRight;
 
     public GameObject LockedHand { get; private set; } = null;
-
-    void Awake() {
-    }
+    public bool IsAllowed = true;
 
     void Update() {
         if (LockInput.stateDown) {
-            // create locked hand at wrist position
-            var wrist = transform.Find(IsRight ? PATH_WRIST_RIGHT : PATH_WRIST_LEFT);
-            LockedHand = Instantiate(LockedHandPrefab, wrist.position, wrist.rotation);
+            if (IsAllowed) {
+                // create locked hand at wrist position
+                var wrist = transform.Find(IsRight ? PATH_WRIST_RIGHT : PATH_WRIST_LEFT);
+                LockedHand = Instantiate(LockedHandPrefab, wrist.position, wrist.rotation);
 
-            // disable hand collider while locked hand exists
-            SetHandColliderEnabled(false);
-            
+                // disable hand collider while locked hand exists
+                SetHandColliderEnabled(false);
+            }
         } else if (LockInput.stateUp) {
             // destroy locked hand
             Destroy(LockedHand);

@@ -204,8 +204,6 @@ namespace Valve.VR.InteractionSystem
             }
         }
 
-
-
         protected bool GetTargetVelocities(out Vector3 velocityTarget, out Vector3 angularTarget)
         {
             bool realNumbers = false;

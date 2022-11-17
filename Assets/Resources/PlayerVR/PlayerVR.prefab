@@ -227,7 +227,7 @@ GameObject:
   - component: {fileID: 447954}
   - component: {fileID: 11465950}
   m_Layer: 0
-  m_Name: Player
+  m_Name: PlayerVR
   m_TagString: Untagged
   m_Icon: {fileID: 3936346786652291628, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -1041,6 +1041,7 @@ MonoBehaviour:
     actionPath: /actions/ALittleHelpFromAbove/in/LockLeftHand
     needsReinit: 0
   IsRight: 0
+  IsAllowed: 1
 --- !u!114 &2208040409512881883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1219,6 +1220,7 @@ MonoBehaviour:
     actionPath: /actions/ALittleHelpFromAbove/in/LockRightHand
     needsReinit: 0
   IsRight: 1
+  IsAllowed: 1
 --- !u!114 &7505631464120826613
 MonoBehaviour:
   m_ObjectHideFlags: 0
