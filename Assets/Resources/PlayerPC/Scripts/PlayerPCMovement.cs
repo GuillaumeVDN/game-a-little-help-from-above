@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class ScriptPlayerPCMovement : MonoBehaviour {
+public class PlayerPCMovement : MonoBehaviour {
 
     private const float CameraSensX = 400f;
     private const float CameraSensY = 400f;

@@ -2,20 +2,24 @@ using UnityEngine;
 
 public class LockedHandPCCollider : MonoBehaviour {
 
-    private VRHandLocker Locker;
+    private VRHandLocker LockerLeft;
+    private VRHandLocker LockerRight;
 
     void Start() {
-        Locker = gameObject.GetComponent<VRHandLocker>();
+        LockerLeft = GameObject.Find("LeftHand").GetComponent<VRHandLocker>();
+        LockerRight = GameObject.Find("RightHand").GetComponent<VRHandLocker>();
     }
 
     void OnControllerColliderHit(ControllerColliderHit hit) {
         Debug.Log("player collider hit " + hit.gameObject.name);
 
         if (hit.gameObject.name.Contains("HandCollider")) {
-            Locker.IsAllowed = false;
+            LockerLeft.IsAllowed = false;
+            LockerRight.IsAllowed = false;
         }
         else if (hit.gameObject.GetComponent<LockedHandPCColliderReset>() != null) {
-            Locker.IsAllowed = true;
+            LockerLeft.IsAllowed = true;
+            LockerRight.IsAllowed = true;
         }
     }
 
