@@ -5,13 +5,14 @@ public class PlayerPCCamera : MonoBehaviour {
     private const float CameraSensX = 400f;
     private const float CameraSensY = 400f;
     private const float CameraClampY = 60f;
+    private const float InvisibleBelowDistance = 3f;
 
     public GameObject PlayerModel;
     public GameObject CameraHolder;
     public GameObject CameraObject;
     public GameObject CameraRaycastTarget;
 
-    private float CameraDistanceToModel;
+    private float InitialCameraZ;
     private float _cameraYaw;
     private float _cameraPitch;
     private RaycastHit _raycastHit;
@@ -20,7 +21,7 @@ public class PlayerPCCamera : MonoBehaviour {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
-        CameraDistanceToModel = CameraObject.transform.localPosition.magnitude;
+        InitialCameraZ = CameraObject.transform.localPosition.z;
     }
 
     void Update() {
@@ -41,15 +42,20 @@ public class PlayerPCCamera : MonoBehaviour {
         }
 
         // maybe bring closer to player to avoid clipping
-        /*float dist;
-        if (Physics.Linecast(CameraHolder.transform.position, CameraRaycastTarget.transform.position, out _raycastHit)) {
-            dist = Vector3.Distance(CameraHolder.transform.position, _raycastHit.point);
-        } else {
-            dist = CameraDistanceToModel;
-        }
-        CameraObject.transform.localPosition = new Vector3(0f, 0f, dist);
+        var initialLayer = gameObject.layer;
+        gameObject.layer = 2;  // ignore raycast
+        var hit = Physics.Linecast(CameraHolder.transform.position, CameraRaycastTarget.transform.position, out _raycastHit);
+        gameObject.layer = initialLayer;
 
-        Debug.Log("dist " + dist + ", CameraObject.transform.localPosition " + CameraObject.transform.localPosition + ", CameraObject.transform.position " + CameraObject.transform.position);*/
+        if (hit) {
+            var dist = _raycastHit.distance * Mathf.Sign(InitialCameraZ) * (1 / transform.localScale.z);
+            CameraObject.transform.localPosition = new Vector3(0f, 0f, dist);
+            if (dist < InvisibleBelowDistance) {
+                // TODO : make player model invisible
+            }
+        } else {
+            CameraObject.transform.localPosition = new Vector3(0f, 0f, InitialCameraZ);
+        }
     }
 
 }
