@@ -33,8 +33,12 @@ public class PlayerPCMovement : MonoBehaviour {
 
     void Update() {
         // rotate camera
-        _cameraYaw += Input.GetAxisRaw("Mouse X") * CameraSensX * Time.deltaTime;
-        transform.rotation = Quaternion.Euler(0f, _cameraYaw, 0f);
+        var cameraYawDelta = Input.GetAxisRaw("Mouse X") * CameraSensX * Time.deltaTime;
+        if (cameraYawDelta != 0f) {
+            _cameraYaw += cameraYawDelta;
+            transform.rotation = Quaternion.Euler(0f, _cameraYaw, 0f);
+            PlayerModel.transform.rotation *= Quaternion.Euler(0f, -cameraYawDelta, 0f);  // keep model rotation so they can look at it from angles
+        }
 
         _cameraPitch += -Input.GetAxisRaw("Mouse Y") * CameraSensY * Time.deltaTime;
         _cameraPitch = Mathf.Clamp(_cameraPitch, -89f, 89f);
@@ -66,8 +70,6 @@ public class PlayerPCMovement : MonoBehaviour {
         _velocityXZ = new Vector3(translationX, 0, translationZ);
         _velocityXZ = Vector3.ClampMagnitude(_velocityXZ, MoveSpeedXZ);  // clamp speed to max speed
         _velocityXZ = Quaternion.AngleAxis(_cameraYaw, Vector3.up) * _velocityXZ;  // rotate the whole thing to match camera
-
-        //Debug.Log(_velocityXZ);
 
         // move player and rotate model to moving direction
         Controller.Move(new Vector3(_velocityXZ.x, _velocityY, _velocityXZ.z) * Time.deltaTime);
