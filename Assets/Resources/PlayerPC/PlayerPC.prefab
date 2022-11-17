@@ -127,7 +127,7 @@ GameObject:
   - component: {fileID: 8045117016780103307}
   - component: {fileID: 4352894526551928622}
   m_Layer: 8
-  m_Name: PrefabPlayerPC
+  m_Name: PlayerPC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

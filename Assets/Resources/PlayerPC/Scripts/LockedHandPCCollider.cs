@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PlayerPCLockedHandCollider : MonoBehaviour {
+public class LockedHandPCCollider : MonoBehaviour {
 
     private VRHandLocker Locker;
 
@@ -10,9 +10,11 @@ public class PlayerPCLockedHandCollider : MonoBehaviour {
 
     void OnControllerColliderHit(ControllerColliderHit hit) {
         Debug.Log("player collider hit " + hit.gameObject.name);
+
         if (hit.gameObject.name.Contains("HandCollider")) {
             Locker.IsAllowed = false;
-        } else if (hit.gameObject.GetComponent<PlayerPCLockedHandColliderReset>() != null) {
+        }
+        else if (hit.gameObject.GetComponent<LockedHandPCColliderReset>() != null) {
             Locker.IsAllowed = true;
         }
     }

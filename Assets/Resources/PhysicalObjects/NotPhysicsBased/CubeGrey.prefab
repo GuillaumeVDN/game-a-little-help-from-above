@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 3108765717397369483}
   - component: {fileID: 344612052103293838}
   - component: {fileID: 7614216686700487592}
-  m_Layer: 11
-  m_Name: PrefabCubePink
+  m_Layer: 9
+  m_Name: CubeGrey
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -62,7 +62,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a1d5c6a36efa9034ba6d05210f58e4b1, type: 2}
+  - {fileID: 2100000, guid: b34c6f52070a43546a6bf2e3c662e2d3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
