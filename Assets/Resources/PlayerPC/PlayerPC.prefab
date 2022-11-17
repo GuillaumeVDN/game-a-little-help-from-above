@@ -42,6 +42,7 @@ GameObject:
   - component: {fileID: 1605568070850975793}
   - component: {fileID: 8475765442408279180}
   - component: {fileID: 4370025749893213553}
+  - component: {fileID: 4090615447909733079}
   m_Layer: 8
   m_Name: Camera
   m_TagString: Untagged
@@ -115,6 +116,15 @@ AudioListener:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2351191064433371951}
   m_Enabled: 0
+--- !u!45 &4090615447909733079
+Skybox:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2351191064433371951}
+  m_Enabled: 1
+  m_CustomSkybox: {fileID: 2100000, guid: efd1c33efd2d58340b88804268e6833f, type: 2}
 --- !u!1 &7709257181168753790
 GameObject:
   m_ObjectHideFlags: 0
