@@ -126,7 +126,8 @@ GameObject:
   - component: {fileID: 8466382414503706668}
   - component: {fileID: 8045117016780103307}
   - component: {fileID: 4352894526551928622}
-  - component: {fileID: 3219368875819574409}
+  - component: {fileID: 2457793191578722265}
+  - component: {fileID: 5617809211882401312}
   m_Layer: 8
   m_Name: PlayerPC
   m_TagString: Untagged
@@ -182,7 +183,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27d416c57526cac4da84f0490d908dac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &3219368875819574409
+--- !u!114 &2457793191578722265
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -196,6 +197,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Controller: {fileID: 8045117016780103307}
   Animator: {fileID: 1043771622083892410}
+  PlayerModel: {fileID: 6041513730552632442}
+--- !u!114 &5617809211882401312
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7709257181168753790}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29eb44ca4d6690a45a63a5a4f467cde9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
   PlayerModel: {fileID: 6041513730552632442}
   CameraHolder: {fileID: 9035825149523979264}
   CameraFocusPoint: {fileID: 162966197807688885}
