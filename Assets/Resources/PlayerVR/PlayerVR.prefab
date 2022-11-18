@@ -896,6 +896,7 @@ GameObject:
   - component: {fileID: 114000011734077242}
   - component: {fileID: 6409462357659961380}
   - component: {fileID: 2208040409512881883}
+  - component: {fileID: 7210467849249878315}
   m_Layer: 11
   m_Name: LeftHand
   m_TagString: Untagged
@@ -1061,6 +1062,19 @@ MonoBehaviour:
   activateOnStart: 1
   deactivateOnDestroy: 1
   initialPriority: 0
+--- !u!114 &7210467849249878315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 144230}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32d23c156948d8442996a76b642a8662, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Hand: {fileID: 11450312}
 --- !u!1 &160596
 GameObject:
   m_ObjectHideFlags: 0
@@ -1075,6 +1089,7 @@ GameObject:
   - component: {fileID: 114000010591715100}
   - component: {fileID: 4923715649296596261}
   - component: {fileID: 7505631464120826613}
+  - component: {fileID: 5282394516677365326}
   m_Layer: 26
   m_Name: RightHand
   m_TagString: Untagged
@@ -1240,6 +1255,19 @@ MonoBehaviour:
   activateOnStart: 1
   deactivateOnDestroy: 1
   initialPriority: 0
+--- !u!114 &5282394516677365326
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 160596}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32d23c156948d8442996a76b642a8662, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Hand: {fileID: 11401046}
 --- !u!1 &165334
 GameObject:
   m_ObjectHideFlags: 0
