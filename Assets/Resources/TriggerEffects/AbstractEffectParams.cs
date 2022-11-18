@@ -3,21 +3,26 @@ using UnityEngine;
 
 public struct AbstractEffectParams {
 
+    public delegate void DoneCallback();
+
     public readonly Vector3? TargetPosition;
     public readonly Quaternion? TargetRotation;
     public readonly GameObject TargetObject;
     public readonly GameObject TargetPrefab;
+    public readonly DoneCallback Callback;
 
     public AbstractEffectParams(
         Vector3? targetPosition = null,
         Quaternion? targetRotation = null,
         GameObject targetObject = null,
-        GameObject targetPrefab = null
+        GameObject targetPrefab = null,
+        DoneCallback callback = null
         ) : this() {
         TargetPosition = targetPosition;
         TargetRotation = targetRotation;
         TargetObject = targetObject;
         TargetPrefab = targetPrefab;
+        Callback = callback;
     }
 
     public Vector3 GetTargetPositionOr(Vector3? def = null) {
@@ -48,6 +53,10 @@ public struct AbstractEffectParams {
         if (TargetPrefab != null) return TargetPrefab;
         if (def != null) return def;
         throw new ArgumentException("Missing parameter TargetPrefab");
+    }
+
+    public void CallDoneCallback() {
+        Callback?.Invoke();
     }
 
 }
