@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerPCCamera : MonoBehaviour {
@@ -5,9 +6,10 @@ public class PlayerPCCamera : MonoBehaviour {
     private const float CameraSensX = 400f;
     private const float CameraSensY = 400f;
     private const float CameraClampY = 60f;
-    private const float InvisibleBelowDistance = 3f;
+    private const float InvisibleBelowDistance = 2.5f;
 
     public GameObject PlayerModel;
+    private List<Renderer> PlayerModelRenderers = new();
     public GameObject CameraHolder;
     public GameObject CameraObject;
     public GameObject CameraRaycastTarget;
@@ -16,12 +18,14 @@ public class PlayerPCCamera : MonoBehaviour {
     private float _cameraYaw;
     private float _cameraPitch;
     private RaycastHit _raycastHit;
+    private bool _isModelVisible = true;
 
     void Start() {
+        InitialCameraZ = CameraObject.transform.localPosition.z;
+        PlayerModelRenderers.AddRange(PlayerModel.GetComponentsInChildren<Renderer>());
+
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-
-        InitialCameraZ = CameraObject.transform.localPosition.z;
     }
 
     void Update() {
@@ -50,11 +54,17 @@ public class PlayerPCCamera : MonoBehaviour {
         if (hit) {
             var dist = _raycastHit.distance * Mathf.Sign(InitialCameraZ) * (1 / transform.localScale.z);
             CameraObject.transform.localPosition = new Vector3(0f, 0f, dist);
-            if (dist < InvisibleBelowDistance) {
-                // TODO : make player model invisible
-            }
+            UpdateModelVisibility(Mathf.Abs(dist) >= InvisibleBelowDistance);
         } else {
             CameraObject.transform.localPosition = new Vector3(0f, 0f, InitialCameraZ);
+            UpdateModelVisibility(true);
+        }
+    }
+
+    private void UpdateModelVisibility(bool shouldBeVisible) {
+        if (_isModelVisible != shouldBeVisible) {
+            PlayerModelRenderers.ForEach(r => r.enabled = shouldBeVisible);
+            _isModelVisible = shouldBeVisible;
         }
     }
 
