@@ -18,8 +18,7 @@ public class TriggerButtonPC : MonoBehaviour {
         if (Input.GetKeyDown(KeyCode.Mouse0)) {
             var colliders = Physics.OverlapSphere(Press.position, TriggerRadius);
             if (colliders.FirstOrDefault(c => c.gameObject == PlayerPC) != null) {
-                Debug.Log("Clicked on button");
-                Effect.Apply(AbstractEffectParams.Empty);
+                Effect.Apply();
             }
         }
     }
