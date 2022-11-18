@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1605568070850975793}
   - component: {fileID: 8475765442408279180}
   - component: {fileID: 4370025749893213553}
+  - component: {fileID: 4090615447909733079}
   m_Layer: 8
   m_Name: Camera
   m_TagString: Untagged
