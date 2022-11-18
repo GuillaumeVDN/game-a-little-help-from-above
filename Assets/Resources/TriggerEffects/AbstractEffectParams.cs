@@ -3,6 +3,8 @@ using UnityEngine;
 
 public struct AbstractEffectParams {
 
+    public static readonly AbstractEffectParams Empty = new AbstractEffectParams();
+
     public delegate void DoneCallback();
 
     public readonly Vector3? TargetPosition;
