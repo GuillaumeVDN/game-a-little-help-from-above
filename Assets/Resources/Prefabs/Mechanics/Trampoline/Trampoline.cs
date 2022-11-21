@@ -9,7 +9,8 @@ public class Trampoline : MonoBehaviour {
         var obj = other.gameObject;
         if (obj.name == "PlayerPC") {
             var mov = obj.GetComponent<PlayerPCMovement>();
-            if (mov.VelocityY < 0f && mov.VelocityY != PlayerPCMovement.GravityReset) {
+            Debug.Log("trampoline hit " + mov.VelocityY);
+            if (mov.VelocityY < 0f && !obj.GetComponent<CharacterController>().isGrounded) {
                 mov.VelocityY = Mathf.Max(-mov.VelocityY * Multiplier, MinVelocity);
             }
         }
