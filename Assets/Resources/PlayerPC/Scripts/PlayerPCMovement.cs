@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PlayerPCMovement : MonoBehaviour {
 
-    private const float MoveSpeedXZ = 1.75f;
+    private const float MoveSpeedXZ = 1f;
     private const float Gravity = -5f;
     private const float JumpSpeed = 1.8f;
     private const float SmoothTime = 0.7f;
