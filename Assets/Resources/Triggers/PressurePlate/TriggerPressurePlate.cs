@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class TriggerPressurePlatePC : MonoBehaviour {
+public class TriggerPressurePlate : MonoBehaviour {
 
     private const float PRESS_Y_MAX = 0.0065f;
     private const float PRESS_Y_MIN = 0f;

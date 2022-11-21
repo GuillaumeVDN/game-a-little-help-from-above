@@ -875,6 +875,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 3189970759038490386, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
+      propertyPath: Effect
+      value: 
+      objectReference: {fileID: 1071694134}
     - target: {fileID: 3487236297074273816, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
       propertyPath: Effect
       value: 

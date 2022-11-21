@@ -449,7 +449,7 @@ GameObject:
   - component: {fileID: 308601446820644740}
   - component: {fileID: 308601446820644739}
   m_Layer: 0
-  m_Name: TriggerCrank
+  m_Name: TriggerCrankVR
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

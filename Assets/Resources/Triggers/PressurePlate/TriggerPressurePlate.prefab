@@ -239,9 +239,9 @@ GameObject:
   m_Component:
   - component: {fileID: 3508372339267538263}
   - component: {fileID: 7778393141966054397}
-  - component: {fileID: 3487236297074273816}
+  - component: {fileID: 3189970759038490386}
   m_Layer: 0
-  m_Name: TriggerPressurePlatePC
+  m_Name: TriggerPressurePlate
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -277,7 +277,7 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 0.10509382, y: 0.028257392, z: 0.100164145}
   m_Center: {x: 0.00005800277, y: 0.016512167, z: -0.000087313354}
---- !u!114 &3487236297074273816
+--- !u!114 &3189970759038490386
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
