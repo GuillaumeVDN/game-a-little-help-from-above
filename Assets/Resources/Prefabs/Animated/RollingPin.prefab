@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 6995903567447085332}
   - component: {fileID: 6995903567447085331}
   - component: {fileID: 6995903567447085335}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: RollingPart
   m_TagString: Untagged
   m_Icon: {fileID: 0}
