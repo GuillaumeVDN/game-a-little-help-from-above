@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class TriggerPressurePlatePC : MonoBehaviour {
@@ -11,30 +12,30 @@ public class TriggerPressurePlatePC : MonoBehaviour {
     public bool OnlyOnEnter = false;
 
     private Transform Press;
-    private GameObject PlayerPC;
+    private List<GameObject> _objects = new();
 
     void Start() {
         Press = transform.Find("Press");
-        PlayerPC = GameObject.Find("PlayerPC");
     }
 
     void OnTriggerEnter(Collider other) {
-        if (other.gameObject == PlayerPC) {
+        _objects.Add(other.gameObject);
+        if (_objects.Count == 1) {  // only apply on enter for first object
             Effect.Apply();
-
             StopAllCoroutines();
             StartCoroutine(AnimatePressDown());
         }
     }
 
     void OnTriggerStay(Collider other) {
-        if (!OnlyOnEnter) {
+        if (!OnlyOnEnter && other.gameObject == _objects[0]) {  // only tick once when multiple objects
             Effect.Apply();
         }
     }
 
     void OnTriggerExit(Collider other) {
-        if (other.gameObject == PlayerPC) {
+        _objects.Remove(other.gameObject);
+        if (_objects.Count == 0) {
             StopAllCoroutines();
             StartCoroutine(AnimatePressUp());
         }
