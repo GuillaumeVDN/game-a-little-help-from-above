@@ -4,6 +4,7 @@ public class PlayerPCMovement : MonoBehaviour {
 
     private const float MoveSpeedXZ = 1f;
     private const float Gravity = -5f;
+    public const float GravityReset = -1f;
     private const float JumpSpeed = 1.8f;
     private const float SmoothTime = 0.7f;
     private const float MaxDampenSpeed = 3f;
@@ -12,52 +13,55 @@ public class PlayerPCMovement : MonoBehaviour {
     public Animator Animator;
     public GameObject PlayerModel;
 
-    private Vector3 _velocityXZ;
-    private float _velocityY;
+    public Vector3 VelocityXZ { get; private set; }
+    public float VelocityY { get; set; }
     private Vector3 _jumpDampenVelocity = Vector3.zero;
 
     void Update() {
         // calculate Y velocity
         if (Controller.isGrounded) {
+            if (VelocityY < 0f) {  // reset gravity when just landed ; otherwise it'll be in huge negatives if fell from far up
+                VelocityY = GravityReset;
+            }
             if (Input.GetKeyDown(KeyCode.Space)) {
-                _velocityY = JumpSpeed;
+                VelocityY = JumpSpeed;
             }
         } else {
-            _velocityY += Gravity * Time.deltaTime;
+            VelocityY += Gravity * Time.deltaTime;
         }
 
         // calculate XZ velocity
         float translationMultiplier = 1f;
 
         if (Controller.isGrounded) {
-            _jumpDampenVelocity = Vector3.zero; //reset dampening
+            _jumpDampenVelocity = Vector3.zero;  // reset dampening
         } else {
-            _velocityXZ = Vector3.SmoothDamp(_velocityXZ, Vector3.zero, ref _jumpDampenVelocity, SmoothTime, MaxDampenSpeed);
+            VelocityXZ = Vector3.SmoothDamp(VelocityXZ, Vector3.zero, ref _jumpDampenVelocity, SmoothTime, MaxDampenSpeed);
             translationMultiplier = 0.5f;
         }
 
         float translationZ = Input.GetAxis("Vertical") * MoveSpeedXZ * translationMultiplier;  // get values for movement on axes
         float translationX = Input.GetAxis("Horizontal") * MoveSpeedXZ * translationMultiplier;  // strafe speed is lower than back and forth
 
-        _velocityXZ = new Vector3(translationX, 0, translationZ);
-        _velocityXZ = Vector3.ClampMagnitude(_velocityXZ, MoveSpeedXZ);  // clamp speed to max speed
-        _velocityXZ = transform.rotation * _velocityXZ;  // rotate the whole thing to match transform orientation
+        VelocityXZ = new Vector3(translationX, 0, translationZ);
+        VelocityXZ = Vector3.ClampMagnitude(VelocityXZ, MoveSpeedXZ);  // clamp speed to max speed
+        VelocityXZ = transform.rotation * VelocityXZ;  // rotate the whole thing to match transform orientation
 
         // move player and rotate model to moving direction
-        Controller.Move(new Vector3(_velocityXZ.x, _velocityY, _velocityXZ.z) * Time.deltaTime);
-        if (_velocityXZ != Vector3.zero) {
-            PlayerModel.transform.rotation = Quaternion.LookRotation(_velocityXZ, Vector3.up);
+        Controller.Move(new Vector3(VelocityXZ.x, VelocityY, VelocityXZ.z) * Time.deltaTime);
+        if (VelocityXZ != Vector3.zero) {
+            PlayerModel.transform.rotation = Quaternion.LookRotation(VelocityXZ, Vector3.up);
         }
 
         // play correct animation
         var animation = "Idle";
         if (!Controller.isGrounded) {
-            if (_velocityY > 0f) {
+            if (VelocityY > 0f) {
                 animation = "Jumping";
-            } else if (_velocityY < 0f) {
+            } else if (VelocityY < 0f) {
                 animation = "Jumping";  // "Falling";
             }
-        } else if (_velocityXZ != Vector3.zero) {
+        } else if (VelocityXZ != Vector3.zero) {
             animation = "MovingForward";
         }
         if (!Animator.GetCurrentAnimatorStateInfo(0).IsName(animation)) {
