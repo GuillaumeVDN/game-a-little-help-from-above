@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1913676904995542507}
   - component: {fileID: 2723547061540457687}
   m_Layer: 10
-  m_Name: DispenserNoGravity
+  m_Name: Dispenser
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -113,6 +113,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ProjectilePrefab: {fileID: 8303462922952905289, guid: aca085d697816b54c91682918ed04324, type: 3}
   ProjectileSpeed: 0.01
+  ProjectileTimeToLive: 10
+  ProjectileMaxDistance: 10
+  TimeBetweenProjectiles: 1
 --- !u!1 &5700841237982781159
 GameObject:
   m_ObjectHideFlags: 0
@@ -126,7 +129,7 @@ GameObject:
   - component: {fileID: 1472158722103513811}
   - component: {fileID: 5124083158624146895}
   m_Layer: 10
-  m_Name: DispenserHole
+  m_Name: ProjectileSpawnPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
