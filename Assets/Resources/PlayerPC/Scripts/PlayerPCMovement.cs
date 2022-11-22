@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class PlayerPCMovement : MonoBehaviour {
@@ -15,18 +16,23 @@ public class PlayerPCMovement : MonoBehaviour {
 
     public Vector3 VelocityXZ { get; private set; }
     public float VelocityY { get; set; }
+    public DateTime LastLanding { get; private set; } = DateTime.Now;
     private Vector3 _jumpDampenVelocity = Vector3.zero;
 
     void Update() {
         // calculate Y velocity
         if (Controller.isGrounded) {
-            if (VelocityY < 0f) {  // reset gravity when just landed ; otherwise it'll be in huge negatives if fell from far up
+            // reset gravity when just landed ; otherwise it'll be in huge negatives if fell from far up ; also allows for landing tracking
+            if (VelocityY < 0f && VelocityY != GravityReset) {
                 VelocityY = GravityReset;
+                LastLanding = DateTime.Now;
             }
+            // jump key
             if (Input.GetKeyDown(KeyCode.Space)) {
                 VelocityY = JumpSpeed;
             }
         } else {
+            // apply gravity
             VelocityY += Gravity * Time.deltaTime;
         }
 
