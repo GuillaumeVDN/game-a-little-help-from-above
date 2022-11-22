@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class PlayerPCMovement : MonoBehaviour {
@@ -18,6 +19,8 @@ public class PlayerPCMovement : MonoBehaviour {
     public float VelocityY { get; set; }
     public DateTime LastLanding { get; private set; } = DateTime.Now;
     private Vector3 _jumpDampenVelocity = Vector3.zero;
+
+    private Vector3 KnockbackVector;
 
     void Update() {
         // calculate Y velocity
@@ -75,4 +78,13 @@ public class PlayerPCMovement : MonoBehaviour {
         }
     }
 
+    /*
+    public IEnumerator KnockbackPlayer(Vector3 direction) {
+        KnockbackVector = direction * Time.deltaTime;
+        while(!Controller.isGrounded) {
+            yield return null;
+        }
+        KnockbackVector = Vector3.zero;
+    }
+    */
 }

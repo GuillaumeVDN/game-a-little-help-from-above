@@ -7,6 +7,7 @@ public class SpawnScript : MonoBehaviour
     public GameObject PlayerPrefab;
     void Start()
     {
-        Instantiate(PlayerPrefab, transform);
+        GameObject player = Instantiate(PlayerPrefab, transform);
+        player.name = "PlayerPC";
     }
 }
