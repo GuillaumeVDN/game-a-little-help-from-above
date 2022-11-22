@@ -6,7 +6,7 @@ public class EffectAddTransformObject : AbstractEffect {
     public Vector3 FixedPositionAdd;
     public Quaternion FixedRotationAdd;
 
-    public override AbstractEffectResult Apply(AbstractEffectParams parameters) {
+    public override void Apply(Params parameters, DoneCallback callback = null) {
         var obj = parameters.GetTargetObjectOr(FixedObject);
         var position = parameters.GetTargetPositionOr(FixedPositionAdd);
 
@@ -15,7 +15,7 @@ public class EffectAddTransformObject : AbstractEffect {
             obj.transform.rotation *= parameters.GetTargetRotationOr(FixedRotationAdd);
         }
 
-        return AbstractEffectResult.Empty;
+        callback?.Invoke(Result.Empty);
     }
 
 }

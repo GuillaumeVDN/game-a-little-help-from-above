@@ -2,10 +2,16 @@ using UnityEngine;
 
 public abstract class AbstractEffect : MonoBehaviour {
 
-    public AbstractEffectResult Apply() {
-        return Apply(AbstractEffectParams.Empty);
+    public delegate void DoneCallback(Result result);
+
+    public void Apply() {
+        Apply(Params.Empty);
     }
 
-    public abstract AbstractEffectResult Apply(AbstractEffectParams parameters);
+    public void Apply(DoneCallback callback) {
+        Apply(Params.Empty, callback);
+    }
+
+    public abstract void Apply(Params parameters, DoneCallback callback = null);
 
 }

@@ -6,14 +6,14 @@ public class EffectChangeColor : AbstractEffect {
     public Material FixedMaterial;
     public int FixedLayer;
 
-    public override AbstractEffectResult Apply(AbstractEffectParams parameters) {
+    public override void Apply(Params parameters, DoneCallback callback = null) {
         var obj = parameters.GetTargetObjectOr(FixedObject);
         var mat = parameters.GetTargetMaterialOr(FixedMaterial);
         var layer = parameters.GetTargetLayerOr(FixedLayer);
 
         ApplyRec(obj, mat, layer);
 
-        return AbstractEffectResult.Empty;
+        callback?.Invoke(Result.Empty);
     }
 
     private static void ApplyRec(GameObject obj, Material mat, int layer) {
