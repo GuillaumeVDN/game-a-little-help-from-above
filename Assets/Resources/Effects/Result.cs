@@ -1,13 +1,12 @@
-using System;
 using UnityEngine;
 
-public struct AbstractEffectResult {
+public struct Result {
 
-    public static readonly AbstractEffectResult Empty = new AbstractEffectResult();
+    public static readonly Result Empty = new Result();
 
     public readonly GameObject ResultObject;
 
-    public AbstractEffectResult(
+    public Result(
         GameObject resultObject = null
         ) : this() {
         ResultObject = resultObject;

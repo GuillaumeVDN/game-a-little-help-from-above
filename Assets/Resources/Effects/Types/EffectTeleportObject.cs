@@ -6,7 +6,7 @@ public class EffectTeleportObject : AbstractEffect {
     public Vector3 FixedPosition;
     public Quaternion FixedRotation;
 
-    public override AbstractEffectResult Apply(AbstractEffectParams parameters) {
+    public override void Apply(Params parameters, DoneCallback callback = null) {
         var obj = parameters.GetTargetObjectOr(FixedObject);
         var position = parameters.GetTargetPositionOr(FixedPosition);
 
@@ -15,7 +15,7 @@ public class EffectTeleportObject : AbstractEffect {
             obj.transform.rotation = parameters.GetTargetRotationOr(FixedRotation);
         }
 
-        return AbstractEffectResult.Empty;
+        callback?.Invoke(Result.Empty);
     }
 
 }

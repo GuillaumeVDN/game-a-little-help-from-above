@@ -1,42 +1,49 @@
 using System;
 using UnityEngine;
 
-public struct AbstractEffectParams {
+public struct Params {
 
-    public static readonly AbstractEffectParams Empty = new AbstractEffectParams();
-
-    public delegate void DoneCallback();
+    public static readonly Params Empty = new Params();
 
     public readonly Vector3? TargetPosition;
+    public readonly Vector3? TargetPositionB;
     public readonly Quaternion? TargetRotation;
+    public readonly Quaternion? TargetRotationB;
     public readonly GameObject TargetObject;
     public readonly GameObject TargetPrefab;
     public readonly Material TargetMaterial;
     public readonly int? TargetLayer;
-    public readonly DoneCallback Callback;
 
-    public AbstractEffectParams(
+    public Params(
         Vector3? targetPosition = null,
+        Vector3? targetPositionB = null,
         Quaternion? targetRotation = null,
+        Quaternion? targetRotationB = null,
         GameObject targetObject = null,
         GameObject targetPrefab = null,
         Material targetMaterial = null,
-        int? targetLayer = null,
-        DoneCallback callback = null
+        int? targetLayer = null
         ) : this() {
         TargetPosition = targetPosition;
+        TargetPositionB = targetPositionB;
         TargetRotation = targetRotation;
+        TargetRotationB = targetRotationB;
         TargetObject = targetObject;
         TargetPrefab = targetPrefab;
         TargetMaterial = targetMaterial;
         TargetLayer = targetLayer;
-        Callback = callback;
     }
 
     public Vector3 GetTargetPositionOr(Vector3? def = null) {
         if (TargetPosition.HasValue) return TargetPosition.Value;
         if (def.HasValue) return def.Value;
         throw new ArgumentException("Missing parameter TargetPosition");
+    }
+
+    public Vector3 GetTargetPositionBOr(Vector3? def = null) {
+        if (TargetPositionB.HasValue) return TargetPositionB.Value;
+        if (def.HasValue) return def.Value;
+        throw new ArgumentException("Missing parameter TargetPositionB");
     }
 
     public Quaternion GetTargetRotationOr(Quaternion? def = null) {
@@ -47,6 +54,18 @@ public struct AbstractEffectParams {
 
     public bool HasTargetRotationOr(Quaternion? def = null) {
         if (TargetRotation != null) return true;
+        if (def.HasValue) return true;
+        return false;
+    }
+
+    public Quaternion GetTargetRotationBOr(Quaternion? def = null) {
+        if (TargetRotationB.HasValue) return TargetRotationB.Value;
+        if (def.HasValue) return def.Value;
+        throw new ArgumentException("Missing parameter TargetRotationB");
+    }
+
+    public bool HasTargetRotationBOr(Quaternion? def = null) {
+        if (TargetRotationB != null) return true;
         if (def.HasValue) return true;
         return false;
     }
@@ -73,10 +92,6 @@ public struct AbstractEffectParams {
         if (TargetLayer.HasValue) return TargetLayer.Value;
         if (def.HasValue) return def.Value;
         throw new ArgumentException("Missing parameter TargetLayer");
-    }
-
-    public void CallDoneCallback() {
-        Callback?.Invoke();
     }
 
 }
