@@ -22,8 +22,6 @@ public class EffectMoveObject : AbstractEffect {
 
         obj.transform.position = position;
         StartCoroutine(Run(obj, position, positionB, callback));
-
-        callback?.Invoke(Result.Empty);
     }
 
     private IEnumerator Run(GameObject obj, Vector3 position, Vector3 positionB, DoneCallback callback = null) {
