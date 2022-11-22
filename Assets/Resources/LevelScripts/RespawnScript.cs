@@ -6,11 +6,21 @@ public class RespawnScript : MonoBehaviour
 {
     public Transform SpawnPoint;
 
+    public void RespawnPlayer(GameObject player) {
+        player.GetComponent<CharacterController>().enabled = false;
+        player.transform.position = SpawnPoint.position;
+        player.gameObject.GetComponent<CharacterController>().enabled = true;
+    }
+
+    void OnCollisionEnter(Collision collision) {
+        if (collision.collider.gameObject.name == "PlayerPC") {
+            RespawnPlayer(collision.collider.gameObject);
+        }
+    }
+
     private void OnTriggerEnter(Collider other) {
-        if (other.name == "PlayerPC") {
-            other.gameObject.GetComponent<CharacterController>().enabled = false;
-            other.transform.position = SpawnPoint.position;
-            other.gameObject.GetComponent<CharacterController>().enabled = true;
+        if (other.gameObject.name == "PlayerPC") {
+            RespawnPlayer(other.gameObject);
         }
     }
 }
