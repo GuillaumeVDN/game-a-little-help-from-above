@@ -11,6 +11,8 @@ public struct AbstractEffectParams {
     public readonly Quaternion? TargetRotation;
     public readonly GameObject TargetObject;
     public readonly GameObject TargetPrefab;
+    public readonly Material TargetMaterial;
+    public readonly int? TargetLayer;
     public readonly DoneCallback Callback;
 
     public AbstractEffectParams(
@@ -18,12 +20,16 @@ public struct AbstractEffectParams {
         Quaternion? targetRotation = null,
         GameObject targetObject = null,
         GameObject targetPrefab = null,
+        Material targetMaterial = null,
+        int? targetLayer = null,
         DoneCallback callback = null
         ) : this() {
         TargetPosition = targetPosition;
         TargetRotation = targetRotation;
         TargetObject = targetObject;
         TargetPrefab = targetPrefab;
+        TargetMaterial = targetMaterial;
+        TargetLayer = targetLayer;
         Callback = callback;
     }
 
@@ -55,6 +61,18 @@ public struct AbstractEffectParams {
         if (TargetPrefab != null) return TargetPrefab;
         if (def != null) return def;
         throw new ArgumentException("Missing parameter TargetPrefab");
+    }
+
+    public Material GetTargetMaterialOr(Material def = null) {
+        if (TargetMaterial != null) return TargetMaterial;
+        if (def != null) return def;
+        throw new ArgumentException("Missing parameter TargetMaterial");
+    }
+
+    public int GetTargetLayerOr(int? def = null) {
+        if (TargetLayer.HasValue) return TargetLayer.Value;
+        if (def.HasValue) return def.Value;
+        throw new ArgumentException("Missing parameter TargetLayer");
     }
 
     public void CallDoneCallback() {

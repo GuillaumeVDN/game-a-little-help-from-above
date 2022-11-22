@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EffectMovetObject : AbstractEffect {
+public class EffectMoveObject : AbstractEffect {
 
     public GameObject FixedObject;
     public Vector3 FixedPosition;
