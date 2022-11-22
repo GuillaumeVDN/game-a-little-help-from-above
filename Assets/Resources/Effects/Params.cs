@@ -40,10 +40,22 @@ public struct Params {
         throw new ArgumentException("Missing parameter TargetPosition");
     }
 
+    public bool HasTargetPositionOr(Vector3? def = null) {
+        if (TargetPosition.HasValue) return true;
+        if (def.HasValue) return true;
+        return false;
+    }
+
     public Vector3 GetTargetPositionBOr(Vector3? def = null) {
         if (TargetPositionB.HasValue) return TargetPositionB.Value;
         if (def.HasValue) return def.Value;
         throw new ArgumentException("Missing parameter TargetPositionB");
+    }
+
+    public bool HasTargetPositionBOr(Vector3? def = null) {
+        if (TargetPositionB.HasValue) return true;
+        if (def.HasValue) return true;
+        return false;
     }
 
     public Quaternion GetTargetRotationOr(Quaternion? def = null) {
@@ -53,19 +65,7 @@ public struct Params {
     }
 
     public bool HasTargetRotationOr(Quaternion? def = null) {
-        if (TargetRotation != null) return true;
-        if (def.HasValue) return true;
-        return false;
-    }
-
-    public Quaternion GetTargetRotationBOr(Quaternion? def = null) {
-        if (TargetRotationB.HasValue) return TargetRotationB.Value;
-        if (def.HasValue) return def.Value;
-        throw new ArgumentException("Missing parameter TargetRotationB");
-    }
-
-    public bool HasTargetRotationBOr(Quaternion? def = null) {
-        if (TargetRotationB != null) return true;
+        if (TargetRotation.HasValue) return true;
         if (def.HasValue) return true;
         return false;
     }

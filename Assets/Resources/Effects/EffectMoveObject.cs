@@ -17,10 +17,15 @@ public class EffectMoveObject : AbstractEffect {
         _running = true;
 
         var obj = parameters.GetTargetObjectOr(FixedObject);
-        var position = parameters.GetTargetPositionOr(FixedPosition);
         var positionB = parameters.GetTargetPositionBOr(FixedPositionB);
+        Vector3 position;
+        if (parameters.HasTargetPositionOr(FixedPosition)) {
+            position = parameters.GetTargetPositionOr(FixedPosition);
+            obj.transform.position = position;
+        } else {
+            position = obj.transform.position;
+        }
 
-        obj.transform.position = position;
         StartCoroutine(Run(obj, position, positionB, callback));
     }
 
