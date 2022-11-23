@@ -109,6 +109,7 @@ GameObject:
   - component: {fileID: 308601445394286755}
   - component: {fileID: 308601445394286753}
   - component: {fileID: 308601445394286754}
+  - component: {fileID: 3371757663754458760}
   m_Layer: 0
   m_Name: Interactable
   m_TagString: Untagged
@@ -198,7 +199,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   axisOfRotation: 1
   childCollider: {fileID: 0}
-  linearMapping: {fileID: 308601446820644739}
+  linearMapping: {fileID: 3371757663754458760}
   hoverLock: 1
   limited: 0
   frozenDistanceMinMaxThreshold: {x: 0.1, y: 0.2}
@@ -222,6 +223,19 @@ MonoBehaviour:
   dbgPathLimit: 50
   debugText: {fileID: 0}
   outAngle: 0
+--- !u!114 &3371757663754458760
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 308601445394286756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46f8e9e70f68ee3418ad85992778c116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  value: 0
 --- !u!1 &308601445456997602
 GameObject:
   m_ObjectHideFlags: 0
@@ -447,7 +461,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 308601446820644740}
-  - component: {fileID: 308601446820644739}
+  - component: {fileID: 1329055631561143838}
   m_Layer: 0
   m_Name: TriggerCrankVR
   m_TagString: Untagged
@@ -472,7 +486,7 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
---- !u!114 &308601446820644739
+--- !u!114 &1329055631561143838
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -481,7 +495,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 308601446820644741}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 46f8e9e70f68ee3418ad85992778c116, type: 3}
+  m_Script: {fileID: 11500000, guid: 3326c4456c470174cab4c761f66694f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  value: 0
+  LinearMapping: {fileID: 3371757663754458760}
+  OutputValue: 0
