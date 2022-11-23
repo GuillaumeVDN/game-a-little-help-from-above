@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Trampoline : MonoBehaviour {
 
-    private const double LANDING_TRESHOLD = 250f;
+    /*private const double LANDING_TRESHOLD = 250f;
 
     public float Multiplier = 1.1f;
     public float MinVelocity = 2.5f;
@@ -16,6 +16,6 @@ public class Trampoline : MonoBehaviour {
                 mov.VelocityY = Mathf.Max(-mov.VelocityY * Multiplier, MinVelocity);
             }
         }
-    }
+    }*/
 
 }
