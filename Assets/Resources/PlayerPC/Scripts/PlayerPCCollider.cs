@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PlayerPCCollider : MonoBehaviour {
 
-    private VRHandLocker LockerLeft;
+    /*private VRHandLocker LockerLeft;
     private VRHandLocker LockerRight;
 
     void Start() {
@@ -25,6 +25,6 @@ public class PlayerPCCollider : MonoBehaviour {
         if (hit.gameObject.GetComponent<Exiter>() != null) {
             Debug.Log(">>>>>>>>>> Wouhouuuu! <<<<<<<<<<");
         }
-    }
+    }*/
 
 }
