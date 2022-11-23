@@ -7,7 +7,9 @@ public class CrankRotation : MonoBehaviour
 {
     public LinearMapping LinearMapping;
 
-    public float OutputValue = 0;
+    public float OutputValue = 0; //gives number of rotations done by the crank, can be negative
+
+    public float Step; //gives frame by frame rotation increment of the crank
 
     private float LastValue;
 
@@ -18,20 +20,17 @@ public class CrankRotation : MonoBehaviour
     }
 
     void Update() {
-        float step = LinearMapping.value - LastValue;
-        if (Mathf.Abs(step) < MaxSetp) {
-            OutputValue += step;
+        Step = LinearMapping.value - LastValue;
+        if (Mathf.Abs(Step) < MaxSetp) {
+            OutputValue += Step;
         } else {
             if(LinearMapping.value > LastValue) {
-                step = 1 - LinearMapping.value + LastValue;
-                OutputValue -= step;
+                Step = 1 - LinearMapping.value + LastValue;
+                OutputValue -= Step;
             } else {
-                step = 1 - LastValue + LinearMapping.value;
-                OutputValue += step;
+                Step = 1 - LastValue + LinearMapping.value;
+                OutputValue += Step;
             }
-        }
-        if(LastValue != LinearMapping.value) {
-            Debug.Log("output : " + OutputValue);
         }
         LastValue = LinearMapping.value;
     }
