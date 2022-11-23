@@ -2,8 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ObjectRotator : MonoBehaviour
-{
+public class ObjectRotator : MonoBehaviour {
     public enum Axis {
         XAxis,
         YAxis,
@@ -14,11 +13,6 @@ public class ObjectRotator : MonoBehaviour
     public CrankRotation CrankRotation;
     public float Gain = 1;
     public Axis RotationAxis;
-
-    void Start()
-    {
-        
-    }
 
     void Update()
     {

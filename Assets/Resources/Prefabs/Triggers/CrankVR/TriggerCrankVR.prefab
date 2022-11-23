@@ -500,3 +500,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   LinearMapping: {fileID: 3371757663754458760}
   OutputValue: 0
+  Step: 0

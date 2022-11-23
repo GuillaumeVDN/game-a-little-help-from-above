@@ -3,8 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Valve.VR.InteractionSystem;
 
-public class CrankRotation : MonoBehaviour
-{
+public class CrankRotation : MonoBehaviour {
     public LinearMapping LinearMapping;
 
     public float OutputValue = 0; //gives number of rotations done by the crank, can be negative
