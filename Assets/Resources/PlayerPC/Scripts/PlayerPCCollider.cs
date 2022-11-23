@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class LockedHandPCCollider : MonoBehaviour {
+public class PlayerPCCollider : MonoBehaviour {
 
     private VRHandLocker LockerLeft;
     private VRHandLocker LockerRight;
@@ -11,6 +11,7 @@ public class LockedHandPCCollider : MonoBehaviour {
     }
 
     void OnControllerColliderHit(ControllerColliderHit hit) {
+        // hand lock limiter
         if (hit.gameObject.name.Contains("LockedHandRight")) {
             LockerRight.IsAllowed = false;
         } else if (hit.gameObject.name.Contains("LockedHandLeft")) {
@@ -18,6 +19,11 @@ public class LockedHandPCCollider : MonoBehaviour {
         } else if (hit.gameObject.GetComponent<LockedHandPCColliderReset>() != null) {
             LockerLeft.IsAllowed = true;
             LockerRight.IsAllowed = true;
+        }
+
+        // level exit
+        if (hit.gameObject.GetComponent<Exiter>() != null) {
+            Debug.Log(">>>>>>>>>> Wouhouuuu! <<<<<<<<<<");
         }
     }
 
