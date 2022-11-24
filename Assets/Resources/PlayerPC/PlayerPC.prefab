@@ -84,6 +84,37 @@ AudioListener:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2351191064433371951}
   m_Enabled: 0
+--- !u!1 &5535719137970274389
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5355957356038721861}
+  m_Layer: 6
+  m_Name: StepRayLower
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5355957356038721861
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5535719137970274389}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.06, z: 0.138}
+  m_LocalScale: {x: 0.45613608, y: 0.19999999, z: 0.2925835}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6385000456922091200}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6362182117207744158
 GameObject:
   m_ObjectHideFlags: 0
@@ -212,6 +243,37 @@ Transform:
   m_Father: {fileID: 3512983539345152679}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7449210833450054202
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3434704312399682244}
+  m_Layer: 6
+  m_Name: StepRayUpper
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3434704312399682244
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7449210833450054202}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.311, z: 0.138}
+  m_LocalScale: {x: 0.45613608, y: 0.19999999, z: 0.2925835}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6385000456922091200}
+  m_RootOrder: 4
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7709257181168753790
 GameObject:
   m_ObjectHideFlags: 0
@@ -301,10 +363,16 @@ MonoBehaviour:
     m_Bits: 9984
   GravityIntensity: -15
   JumpHeight: 0.3
+  MaxDampenSpeed: 3
+  DampenSmoothTime: 0.7
+  StepHeight: 0.3
+  StepSmooth: 2
   Rigidbody: {fileID: 7502151418255327382}
   Collider: {fileID: 2115392211145023595}
   PlayerModel: {fileID: 6041513730552632442}
   GroundCollider: {fileID: 6362182117207744158}
+  StepRayUpper: {fileID: 7449210833450054202}
+  StepRayLower: {fileID: 5535719137970274389}
   Animator: {fileID: 1043771622083892410}
   Grounded: 0
   Jumping: 0
