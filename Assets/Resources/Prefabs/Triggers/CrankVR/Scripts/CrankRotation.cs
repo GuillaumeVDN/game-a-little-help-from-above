@@ -6,7 +6,7 @@ using Valve.VR.InteractionSystem;
 public class CrankRotation : MonoBehaviour {
     public LinearMapping LinearMapping;
 
-    public float OutputValue = 0; //gives number of rotations done by the crank, can be negative
+    public float TotalValue = 0; //gives number of rotations done by the crank, can be negative
 
     public float Step; //gives frame by frame rotation increment of the crank
 
@@ -21,14 +21,14 @@ public class CrankRotation : MonoBehaviour {
     void Update() {
         Step = LinearMapping.value - LastValue;
         if (Mathf.Abs(Step) < MaxSetp) {
-            OutputValue += Step;
+            TotalValue += Step;
         } else {
             if(LinearMapping.value > LastValue) {
                 Step = 1 - LinearMapping.value + LastValue;
-                OutputValue -= Step;
+                TotalValue -= Step;
             } else {
                 Step = 1 - LastValue + LinearMapping.value;
-                OutputValue += Step;
+                TotalValue += Step;
             }
         }
         LastValue = LinearMapping.value;
