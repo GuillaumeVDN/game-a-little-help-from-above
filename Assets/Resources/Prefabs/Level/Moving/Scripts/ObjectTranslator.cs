@@ -21,7 +21,7 @@ public class ObjectTranslator : MonoBehaviour {
     private Vector3 StartPosition;
     private Vector3 EndPosition;
 
-    private float StepMultiplier = 2.5f;
+    private float TranslateSpeed;
 
     void Start() {
         if(StartPoint == null) {
@@ -34,11 +34,16 @@ public class ObjectTranslator : MonoBehaviour {
         } else {
             EndPosition = EndPoint.transform.position;
         }
+        if(StartPoint != null && EndPoint != null) {
+            TranslateSpeed = Vector3.Distance(StartPosition, EndPosition);
+        } else {
+            TranslateSpeed = 2.5f;
+        }
     }
 
     void Update()
     {
-        float increment = CrankRotation.Step * StepMultiplier * Gain;
+        float increment = CrankRotation.Step * TranslateSpeed * Gain;
         switch (TranslationAxis) {
             case Axis.XAxis:
                 if (ObjectToTranslate.transform.position.x + increment > StartPosition.x && ObjectToTranslate.transform.position.x + increment < EndPosition.x) {
