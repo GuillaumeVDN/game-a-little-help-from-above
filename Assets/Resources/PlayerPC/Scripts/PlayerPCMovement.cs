@@ -9,6 +9,7 @@ public class PlayerPCMovement : MonoBehaviour {
      * - Collision sur le côté (ex. forbidden blue zone) fait que la vélocité y s'arrête (pas de falling)
      * - Slope (suite du tuto : https://www.youtube.com/watch?v=7Db8dA3Eup8&list=PLD_vBJjpCwJsqpD8QRPNPMfVUpPFLVGg4&index=9)
      * - Voir pour les masses etc. (pour pas DEFONCER les objets)
+     * - Parfois le rectangle de box collision réapparaît (supprimer le mesh renderer entièrement maintenant que c'est fonctionnel)
      */
 
     [Header("Settings")]
@@ -53,21 +54,13 @@ public class PlayerPCMovement : MonoBehaviour {
                 if (!Grounded) {
                     LastLanding = DateTime.Now;
                     _inAirTimer = 0f;
+                    _jumpDampenVelocity = Vector3.zero;  // reset dampening
 
                     SetAnimation("Idle");
                 }
             }
             Grounded = overlapping.Length > 0;
             Jumping = Jumping && !Grounded;
-        }
-
-        // fall
-        if (!Grounded && !Jumping) {
-            _inAirTimer += Time.deltaTime;
-            Rigidbody.AddForce(transform.forward * LeapingVelocity);  // when running from edge, keep going a bit toward that direction
-            Rigidbody.AddForce(Vector3.down * (_inAirTimer * FallingVelocity));
-
-            SetAnimation("Falling");
         }
 
         // move + jump
@@ -84,6 +77,8 @@ public class PlayerPCMovement : MonoBehaviour {
                 _velocityXZ = transform.rotation * _velocityXZ;  // rotate the whole thing to match transform orientation
 
                 mov += _velocityXZ;
+            } else {
+                _velocityXZ = new();  // reset our local velocity if not moving, to avoid applying forward movement when jumping from standing still
             }
 
             // jump
@@ -104,14 +99,40 @@ public class PlayerPCMovement : MonoBehaviour {
             }
         }
 
-        // dampen XZ
+        // in air : dampen XZ + rotate
         if (!Grounded) {
+            // dampen XZ
             _velocityXZ = Vector3.SmoothDamp(_velocityXZ, Vector3.zero, ref _jumpDampenVelocity, DampenSmoothTime, MaxDampenSpeed);
 
-            var mov = Rigidbody.velocity * 1f;
-            mov.x = _velocityXZ.x;
-            mov.z = _velocityXZ.z;
-            Rigidbody.velocity = mov;
+            // rotate model rotation from XZ
+            var translationZ = Input.GetAxis("Vertical");  // get values for movement on axes
+            var translationX = Input.GetAxis("Horizontal");
+            bool movingXZ = translationZ != 0f || translationX != 0f;
+
+            if (movingXZ) {
+                var dir = transform.rotation * new Vector3(translationX, 0, translationZ);  // rotate the whole thing to match transform orientation
+                _velocityXZ = Vector3.RotateTowards(_velocityXZ, dir, Mathf.Infinity, Mathf.Infinity);
+                
+                if (float.IsNaN(_velocityXZ.x)) _velocityXZ.x = 0f;
+                if (float.IsNaN(_velocityXZ.y)) _velocityXZ.y = 0f;
+                if (float.IsNaN(_velocityXZ.z)) _velocityXZ.z = 0f;
+
+                if (_velocityXZ != Vector3.zero) {
+                    PlayerModel.transform.rotation = Quaternion.LookRotation(_velocityXZ, Vector3.up);
+                }
+            }
+
+            // re-apply velocity with new values
+            Rigidbody.velocity = new(_velocityXZ.x, Rigidbody.velocity.y, _velocityXZ.z);
+        }
+
+        // fall
+        if (!Grounded && !Jumping) {
+            _inAirTimer += Time.deltaTime;
+            Rigidbody.AddForce(transform.forward * LeapingVelocity);  // when running from edge, keep going a bit toward that direction
+            Rigidbody.AddForce(Vector3.down * (_inAirTimer * FallingVelocity));
+
+            SetAnimation("Falling");
         }
     }
 
