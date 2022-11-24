@@ -6,7 +6,7 @@ public class PlayerPCMovement : MonoBehaviour {
     /*
      * TODO :
      * - Collision sur le côté (ex. forbidden blue zone) fait que la vélocité y s'arrête (pas de falling)
-     * - Slope (suite du tuto : https://www.youtube.com/watch?v=7Db8dA3Eup8&list=PLD_vBJjpCwJsqpD8QRPNPMfVUpPFLVGg4&index=9)
+     * - Animation lors de step climb
      * - Refactor en sous-fonctions pour propreté
      * - Voir pour les masses etc. (pour pas DEFONCER les objets)
      * - Parfois le rectangle de box collision réapparaît (supprimer le mesh renderer entièrement maintenant que c'est fonctionnel)
