@@ -7,9 +7,8 @@ public class PlayerPCMovement : MonoBehaviour {
      * TODO :
      * - Collision sur le côté (ex. forbidden blue zone) fait que la vélocité y s'arrête (pas de falling)
      * - Animation lors de step climb
-     * - Refactor en sous-fonctions pour propreté
+     * - Limite de slope
      * - Voir pour les masses etc. (pour pas DEFONCER les objets)
-     * - Parfois le rectangle de box collision réapparaît (supprimer le mesh renderer entièrement maintenant que c'est fonctionnel)
      */
 
     [Header("Settings")]
@@ -39,12 +38,12 @@ public class PlayerPCMovement : MonoBehaviour {
     public bool Jumping;
     public DateTime LastLanding = DateTime.Now;
     public DateTime LastJump = DateTime.Now;
+    public DateTime LastStepClimb = DateTime.Now;
 
     private float _inAirTimer = 0;
     private Vector3 _velocityXZ = new();
     private Vector3 _velocityXZSlope = new();
     private Vector3 _jumpDampenVelocity = Vector3.zero;
-    private RaycastHit _slopeHit;
     private float _playerHeight;
     private float _stairsRaycastMaxDistance;
     
@@ -55,13 +54,54 @@ public class PlayerPCMovement : MonoBehaviour {
         _playerHeight = transform.TransformVector(0f, Collider.height, 0f).y;
         _stairsRaycastMaxDistance = _playerHeight * 0.1f;
     }
-    
-    void Update() {
-        float translationZ = Input.GetAxis("Vertical");  // get values for movement on axes
-        float translationX = Input.GetAxis("Horizontal");
-        bool movingXZ = translationZ != 0f || translationX != 0f;
 
-        // detect grounded
+
+    // shared variables used in the "Update()" lifecycle subfunctions
+    private float __inputAxisZ;
+    private float __inputAxisX;
+    private bool __movingXZ;
+    private Vector3 __move;
+
+    void Update() {
+        __inputAxisZ = Input.GetAxis("Vertical");  // get values for movement on axes
+        __inputAxisX = Input.GetAxis("Horizontal");
+        __movingXZ = __inputAxisZ != 0f || __inputAxisX != 0f;
+        __move = new();
+
+        DetectGrounded();
+
+        // handle grounded movements
+        if (Grounded) {
+            bool moved = MoveXZFromInputs();
+
+            if (MoveFromInput()) {
+                SetAnimation("Jumping");
+            } else if (moved) {
+                if (!HandleSlope()) {
+                    HandleSteps();
+                }
+                SetAnimation("MovingForward");
+            } else {
+                SetAnimation("Idle");
+            }
+
+            Rigidbody.velocity = __move;  // apply velocity after inputs
+
+            if (__movingXZ) {  // rotate model according to inputs
+                PlayerModel.transform.rotation = Quaternion.LookRotation(_velocityXZ, Vector3.up);
+            }
+        }
+        // handle in-air movements
+        else {
+            DampenVelocityAndRotateModel();
+
+            if (!Grounded && !Jumping) {
+                HandleFall();
+            }
+        }
+    }
+
+    private void DetectGrounded() {
         if ((DateTime.Now - LastJump).TotalMilliseconds >= 200) {  // small delay because of our colliding box
             var overlapping = Physics.OverlapBox(GroundCollider.transform.position, _groundColliderComp.bounds.extents, GroundCollider.transform.rotation, GroundMask);
             if (overlapping.Length > 0) {
@@ -76,123 +116,91 @@ public class PlayerPCMovement : MonoBehaviour {
             Grounded = overlapping.Length > 0;
             Jumping = Jumping && !Grounded;
         }
-
-        // move + jump
-        if (Grounded) {
-            Vector3 mov = new();
-
-            // xz velocity
-            if (movingXZ) {
-                _velocityXZ = new Vector3(translationX, 0, translationZ).normalized * MoveSpeedXZ;
-                _velocityXZ = transform.rotation * _velocityXZ;  // rotate the whole thing to match transform orientation
-
-                mov = _velocityXZ;
-            } else {
-                _velocityXZ = new();  // reset our local velocity if not moving, to avoid applying forward movement when jumping from standing still
-            }
-
-            // jump
-            if (Input.GetKeyDown(KeyCode.Space)) {
-                Grounded = false;
-                Jumping = true;
-                LastJump = DateTime.Now;
-                mov.y = Mathf.Sqrt(-2f * GravityIntensity * JumpHeight);
-            }
-            // handle slopes on ground
-            else if (IsOnSlope()) {
-                _velocityXZSlope = Vector3.ProjectOnPlane(_velocityXZ, _slopeHit.normal);
-                mov = _velocityXZSlope;
-            }
-            // handle steps on ground
-            else if (movingXZ) {
-                StepClimb();
-            }
-
-            // apply velocity
-            Rigidbody.velocity = mov;
-
-            // rotate model to moving direction and set animation
-            SetAnimation(Jumping ? "Jumping" : (movingXZ ? "MovingForward" : "Idle"));
-            if (movingXZ) {
-                PlayerModel.transform.rotation = Quaternion.LookRotation(_velocityXZ, Vector3.up);
-            }
-        }
-
-        // in air : dampen XZ + rotate
-        if (!Grounded) {
-            // dampen XZ
-            _velocityXZ = Vector3.SmoothDamp(_velocityXZ, Vector3.zero, ref _jumpDampenVelocity, DampenSmoothTime, MaxDampenSpeed);
-
-            // rotate model rotation from XZ
-            if (movingXZ) {
-                var dir = transform.rotation * new Vector3(translationX, 0, translationZ);  // rotate the whole thing to match transform orientation
-                _velocityXZ = Vector3.RotateTowards(_velocityXZ, dir, Mathf.Infinity, Mathf.Infinity);
-                
-                if (float.IsNaN(_velocityXZ.x)) _velocityXZ.x = 0f;
-                if (float.IsNaN(_velocityXZ.y)) _velocityXZ.y = 0f;
-                if (float.IsNaN(_velocityXZ.z)) _velocityXZ.z = 0f;
-
-                if (_velocityXZ != Vector3.zero) {
-                    PlayerModel.transform.rotation = Quaternion.LookRotation(_velocityXZ, Vector3.up);
-                }
-            }
-
-            // re-apply velocity with new values
-            Rigidbody.velocity = new(_velocityXZ.x, Rigidbody.velocity.y, _velocityXZ.z);
-        }
-
-        // fall
-        if (!Grounded && !Jumping) {
-            _inAirTimer += Time.deltaTime;
-            Rigidbody.AddForce(transform.forward * LeapingVelocity);  // when running from edge, keep going a bit toward that direction
-            Rigidbody.AddForce(Vector3.down * (_inAirTimer * FallingVelocity));
-
-            SetAnimation("Falling");
-        }
     }
 
-    private void SetAnimation(string animation) {
-        if (!Animator.GetCurrentAnimatorStateInfo(0).IsName(animation)) {
-            Animator.Play(animation);
+    private bool MoveFromInput() {
+        if (!Input.GetKeyDown(KeyCode.Space)) {
+            return false;
         }
+
+        Grounded = false;
+        Jumping = true;
+        LastJump = DateTime.Now;
+        __move.y = Mathf.Sqrt(-2f * GravityIntensity * JumpHeight);
+
+        return true;
     }
 
-    private bool IsOnSlope() {
-        if (Physics.Raycast(transform.position, Vector3.down, out _slopeHit, _playerHeight / 2f)) {
-            if (_slopeHit.normal != Vector3.up) {
+    private bool MoveXZFromInputs() {
+        // increase velocity from inputs
+        if (__movingXZ) {
+            _velocityXZ = new Vector3(__inputAxisX, 0, __inputAxisZ).normalized * MoveSpeedXZ;
+            _velocityXZ = transform.rotation * _velocityXZ;  // rotate the whole thing to match transform orientation
+            __move = _velocityXZ;
+            return true;
+        }
+
+        _velocityXZ = new();  // reset our local velocity if not moving, to avoid applying forward movement when jumping from standing still
+        return false;
+    }
+
+    private bool HandleSlope() {
+        if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit slopeHit, _playerHeight / 2f)) {
+            if (slopeHit.normal != Vector3.up) {
+                _velocityXZSlope = Vector3.ProjectOnPlane(_velocityXZ, slopeHit.normal);
+                __move = _velocityXZSlope;
+
                 return true;
             }
         }
         return false;
     }
 
-    /* Adapted from https://github.com/DawnsCrowGames/Unity-Rigidbody_Step_Up_Stairs_Tutorial/blob/main/StairClimb.cs */
-    private void StepClimb() {
+    private bool HandleSteps() {
         var raycastDirection = PlayerModel.transform.forward;
-
         if (Physics.Raycast(StepRayLower.transform.position, raycastDirection, out RaycastHit hitLower, _stairsRaycastMaxDistance, GroundMask)) {
             if (!Physics.Raycast(StepRayUpper.transform.position, raycastDirection, out RaycastHit hitUpper, _stairsRaycastMaxDistance, GroundMask)) {
+                LastStepClimb = DateTime.Now;
                 Rigidbody.position -= new Vector3(0f, -StepSmooth * Time.deltaTime, 0f);
+                return true;
             }
         }
 
-        /*RaycastHit hitLower45;
-        if (Physics.Raycast(StepRayLower.transform.position, transform.TransformDirection(1.5f, 0, 1), out hitLower45, 0.1f)) {
+        return false;
+    }
 
-            RaycastHit hitUpper45;
-            if (!Physics.Raycast(StepRayUpper.transform.position, transform.TransformDirection(1.5f, 0, 1), out hitUpper45, 0.2f)) {
-                Rigidbody.position -= new Vector3(0f, -StepSmooth * Time.deltaTime, 0f);
+    private void DampenVelocityAndRotateModel() {
+        _velocityXZ = Vector3.SmoothDamp(_velocityXZ, Vector3.zero, ref _jumpDampenVelocity, DampenSmoothTime, MaxDampenSpeed);
+
+        // rotate model rotation from input
+        if (__movingXZ) {
+            var dir = transform.rotation * new Vector3(__inputAxisX, 0, __inputAxisZ);  // rotate the whole thing to match transform orientation
+            _velocityXZ = Vector3.RotateTowards(_velocityXZ, dir, Mathf.Infinity, Mathf.Infinity);
+
+            if (float.IsNaN(_velocityXZ.x)) _velocityXZ.x = 0f;
+            if (float.IsNaN(_velocityXZ.y)) _velocityXZ.y = 0f;
+            if (float.IsNaN(_velocityXZ.z)) _velocityXZ.z = 0f;
+
+            if (_velocityXZ != Vector3.zero) {
+                PlayerModel.transform.rotation = Quaternion.LookRotation(_velocityXZ, Vector3.up);
             }
         }
 
-        RaycastHit hitLowerMinus45;
-        if (Physics.Raycast(StepRayLower.transform.position, transform.TransformDirection(-1.5f, 0, 1), out hitLowerMinus45, 0.1f)) {
+        Rigidbody.velocity = new(_velocityXZ.x, Rigidbody.velocity.y, _velocityXZ.z);
+    }
 
-            RaycastHit hitUpperMinus45;
-            if (!Physics.Raycast(StepRayUpper.transform.position, transform.TransformDirection(-1.5f, 0, 1), out hitUpperMinus45, 0.2f)) {
-                Rigidbody.position -= new Vector3(0f, -StepSmooth * Time.deltaTime, 0f);
-            }
-        }*/
+    private void HandleFall() {
+        _inAirTimer += Time.deltaTime;
+        Rigidbody.AddForce(transform.forward * LeapingVelocity);  // when running from edge, keep going a bit toward that direction
+        Rigidbody.AddForce(Vector3.down * (_inAirTimer * FallingVelocity));
+
+        SetAnimation("Falling");
+    }
+
+    private void SetAnimation(string animation) {
+        if (!Animator.GetCurrentAnimatorStateInfo(0).IsName(animation)) {
+            Animator.Play(animation);
+        }
     }
 
     /*
