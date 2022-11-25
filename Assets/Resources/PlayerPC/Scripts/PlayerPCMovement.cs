@@ -1,12 +1,15 @@
 using System;
 using UnityEngine;
 
+public enum PlayerMovementState {
+    GROUNDED, FALLING, JUMPING
+}
+
 public class PlayerPCMovement : MonoBehaviour {
 
     /*
      * TODO :
      * - Collision sur le côté (ex. forbidden blue zone) fait que la vélocité y s'arrête (pas de falling)
-     * - Animation lors de step climb
      * - Limite de slope
      * - Voir pour les masses etc. (pour pas DEFONCER les objets)
      */
@@ -34,11 +37,9 @@ public class PlayerPCMovement : MonoBehaviour {
     public Animator Animator;
 
     [Header("Active variables")]
-    public bool Grounded;
-    public bool Jumping;
-    public DateTime LastLanding = DateTime.Now;
+    public PlayerMovementState State;
+    public DateTime LastGrounded = DateTime.Now;
     public DateTime LastJump = DateTime.Now;
-    public DateTime LastStepClimb = DateTime.Now;
 
     private float _inAirTimer = 0;
     private Vector3 _velocityXZ = new();
@@ -71,7 +72,7 @@ public class PlayerPCMovement : MonoBehaviour {
         DetectGrounded();
 
         // handle grounded movements
-        if (Grounded) {
+        if (State == PlayerMovementState.GROUNDED) {
             bool moved = MoveXZFromInputs();
 
             if (MoveFromInput()) {
@@ -95,26 +96,34 @@ public class PlayerPCMovement : MonoBehaviour {
         else {
             DampenVelocityAndRotateModel();
 
-            if (!Grounded && !Jumping) {
-                HandleFall();
+            if (HandleFall()) {
+                if (DelaySince(LastGrounded, 150)) {
+                    SetAnimation("Falling");
+                }
             }
         }
     }
 
     private void DetectGrounded() {
-        if ((DateTime.Now - LastJump).TotalMilliseconds >= 200) {  // small delay because of our colliding box
+        if (DelaySince(LastJump, 200)) {  // small delay because of our colliding box
             var overlapping = Physics.OverlapBox(GroundCollider.transform.position, _groundColliderComp.bounds.extents, GroundCollider.transform.rotation, GroundMask);
+
+            // box overlaps : we're grounded
             if (overlapping.Length > 0) {
-                if (!Grounded) {
-                    LastLanding = DateTime.Now;
+                if (State != PlayerMovementState.GROUNDED) {
+                    State = PlayerMovementState.GROUNDED;
                     _inAirTimer = 0f;
                     _jumpDampenVelocity = Vector3.zero;  // reset dampening
+                }
 
-                    SetAnimation("Idle");
+                LastGrounded = DateTime.Now;
+            }
+            // not overlap : start falling
+            else {
+                if (State == PlayerMovementState.GROUNDED) {
+                    State = PlayerMovementState.FALLING;
                 }
             }
-            Grounded = overlapping.Length > 0;
-            Jumping = Jumping && !Grounded;
         }
     }
 
@@ -123,8 +132,7 @@ public class PlayerPCMovement : MonoBehaviour {
             return false;
         }
 
-        Grounded = false;
-        Jumping = true;
+        State = PlayerMovementState.JUMPING;
         LastJump = DateTime.Now;
         __move.y = Mathf.Sqrt(-2f * GravityIntensity * JumpHeight);
 
@@ -160,7 +168,6 @@ public class PlayerPCMovement : MonoBehaviour {
         var raycastDirection = PlayerModel.transform.forward;
         if (Physics.Raycast(StepRayLower.transform.position, raycastDirection, out RaycastHit hitLower, _stairsRaycastMaxDistance, GroundMask)) {
             if (!Physics.Raycast(StepRayUpper.transform.position, raycastDirection, out RaycastHit hitUpper, _stairsRaycastMaxDistance, GroundMask)) {
-                LastStepClimb = DateTime.Now;
                 Rigidbody.position -= new Vector3(0f, -StepSmooth * Time.deltaTime, 0f);
                 return true;
             }
@@ -189,18 +196,25 @@ public class PlayerPCMovement : MonoBehaviour {
         Rigidbody.velocity = new(_velocityXZ.x, Rigidbody.velocity.y, _velocityXZ.z);
     }
 
-    private void HandleFall() {
-        _inAirTimer += Time.deltaTime;
-        Rigidbody.AddForce(transform.forward * LeapingVelocity);  // when running from edge, keep going a bit toward that direction
-        Rigidbody.AddForce(Vector3.down * (_inAirTimer * FallingVelocity));
+    private bool HandleFall() {
+        if (State == PlayerMovementState.FALLING) {
+            _inAirTimer += Time.deltaTime;
+            Rigidbody.AddForce(transform.forward * LeapingVelocity);  // when running from edge, keep going a bit toward that direction
+            Rigidbody.AddForce(Vector3.down * (_inAirTimer * FallingVelocity));
+            return true;
+        }
 
-        SetAnimation("Falling");
+        return false;
     }
 
     private void SetAnimation(string animation) {
         if (!Animator.GetCurrentAnimatorStateInfo(0).IsName(animation)) {
             Animator.Play(animation);
         }
+    }
+
+    private bool DelaySince(DateTime date, long delayMillis) {
+        return (DateTime.Now - date).TotalMilliseconds >= delayMillis;
     }
 
     /*
