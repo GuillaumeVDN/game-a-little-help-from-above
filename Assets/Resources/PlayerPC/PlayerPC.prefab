@@ -287,7 +287,6 @@ GameObject:
   - component: {fileID: 2115392211145023595}
   - component: {fileID: 2457793191578722265}
   - component: {fileID: 5617809211882401312}
-  - component: {fileID: 4352894526551928622}
   - component: {fileID: 3292036314105119843}
   m_Layer: 17
   m_Name: PlayerPC
@@ -392,18 +391,6 @@ MonoBehaviour:
   CameraHolder: {fileID: 9035825149523979264}
   CameraObject: {fileID: 2351191064433371951}
   CameraRaycastTarget: {fileID: 6654089123972578854}
---- !u!114 &4352894526551928622
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7709257181168753790}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 27d416c57526cac4da84f0490d908dac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &3292036314105119843
 MonoBehaviour:
   m_ObjectHideFlags: 0
