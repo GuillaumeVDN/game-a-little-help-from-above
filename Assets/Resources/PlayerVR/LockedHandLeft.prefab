@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1145465534757614952}
   - component: {fileID: 8862881574503881806}
+  - component: {fileID: 3589610831273307409}
   m_Layer: 10
   m_Name: LockedHandLeft
   m_TagString: Untagged
@@ -47,6 +48,19 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 65d8eda911e0ba548a3674f65c43308b, type: 3}
+--- !u!114 &3589610831273307409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7431177948328091672}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9177cd9b19a10a941ac1cd36dcbf2f8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Locker: {fileID: 0}
 --- !u!1001 &2973454561357244064
 PrefabInstance:
   m_ObjectHideFlags: 0
