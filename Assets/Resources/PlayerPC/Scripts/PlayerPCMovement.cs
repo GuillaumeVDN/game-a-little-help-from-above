@@ -7,13 +7,6 @@ public enum PlayerMovementState {
 
 public class PlayerPCMovement : MonoBehaviour {
 
-    /*
-     * TODO :
-     * - Collision sur le côté (ex. forbidden blue zone) fait que la vélocité y s'arrête (pas de falling)
-     * - Limite de slope
-     * - Voir pour les masses etc. (pour pas DEFONCER les objets)
-     */
-
     [Header("Settings")]
     public float MoveSpeedXZ = 1f;
     public float FallingVelocity = 0.3f;
