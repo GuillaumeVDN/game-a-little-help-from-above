@@ -2241,7 +2241,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4352894526551928622, guid: 10965fde9cf8074428e59a8ea518aeb3, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 10965fde9cf8074428e59a8ea518aeb3, type: 3}
 --- !u!1 &1298473714
 GameObject:
