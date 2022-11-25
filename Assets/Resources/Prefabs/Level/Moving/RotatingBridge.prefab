@@ -110,6 +110,7 @@ GameObject:
   - component: {fileID: 1832706001961570365}
   - component: {fileID: 3928219974256806200}
   - component: {fileID: 6620493938306760990}
+  - component: {fileID: 1939718264736788975}
   m_Layer: 10
   m_Name: Platform
   m_TagString: Untagged
@@ -195,6 +196,18 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1939718264736788975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5115185615077807436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca3f4576ad0d63244978729e7b174c96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7769429411734894466
 GameObject:
   m_ObjectHideFlags: 0
@@ -205,7 +218,9 @@ GameObject:
   m_Component:
   - component: {fileID: 7769429411734894493}
   - component: {fileID: 7111125145477622127}
-  m_Layer: 0
+  - component: {fileID: 3192601224952653918}
+  - component: {fileID: 7888755744281300274}
+  m_Layer: 10
   m_Name: RotatingBridge
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -244,3 +259,28 @@ MonoBehaviour:
   CrankRotation: {fileID: 0}
   Gain: 0.333
   RotationAxis: 1
+--- !u!65 &3192601224952653918
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7769429411734894466}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 3.5, y: 0.5559957, z: 3.5}
+  m_Center: {x: -0.020181388, y: 1.2916508, z: 0}
+--- !u!114 &7888755744281300274
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7769429411734894466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b56ffe5a92a491c47a0a68700ac4b37b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
