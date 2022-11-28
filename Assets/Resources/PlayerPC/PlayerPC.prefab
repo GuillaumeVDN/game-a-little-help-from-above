@@ -395,6 +395,9 @@ MonoBehaviour:
   CameraSensY: 400
   CameraClampY: 60
   InvisibleBelowDistance: 2.5
+  CameraRaycastMask:
+    serializedVersion: 2
+    m_Bits: 9984
   CameraHolder: {fileID: 3512983539345152679}
   CameraObject: {fileID: 1605568070850975793}
   CameraRaycastTarget: {fileID: 6371045663918176743}

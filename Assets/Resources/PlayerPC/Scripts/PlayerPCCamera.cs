@@ -8,6 +8,7 @@ public class PlayerPCCamera : MonoBehaviour {
     [SerializeField] private float CameraSensY = 400f;
     [SerializeField] private float CameraClampY = 60f;
     [SerializeField] private float InvisibleBelowDistance = 2.5f;
+    [SerializeField] private LayerMask CameraRaycastMask;
 
     [Header("References")]
     [SerializeField] private Transform CameraHolder;
@@ -21,7 +22,6 @@ public class PlayerPCCamera : MonoBehaviour {
 
     private readonly List<Renderer> _playerModelRenderers = new();
     private bool _isModelVisible = true;
-    private RaycastHit _raycastHit;
 
     void Start() {
         _initialDistance = CameraObject.localPosition.z;
@@ -51,11 +51,11 @@ public class PlayerPCCamera : MonoBehaviour {
         // maybe bring closer to player to avoid clipping
         var initialLayer = gameObject.layer;
         gameObject.layer = 2;  // ignore raycast
-        var hit = Physics.Linecast(CameraHolder.position, CameraRaycastTarget.position, out _raycastHit);
+        var hit = Physics.Linecast(CameraHolder.position, CameraRaycastTarget.position, out RaycastHit raycastHit, CameraRaycastMask);
         gameObject.layer = initialLayer;
 
         if (hit) {
-            var dist = _raycastHit.distance * Mathf.Sign(_initialDistance) * (1 / transform.localScale.z);
+            var dist = raycastHit.distance * Mathf.Sign(_initialDistance) * (1 / transform.localScale.z);
             CameraObject.localPosition = new Vector3(0f, 0f, dist);
             UpdateModelVisibility(Mathf.Abs(dist) >= InvisibleBelowDistance);
         } else {
