@@ -238,6 +238,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 2133960455}
     m_Modifications:
+    - target: {fileID: 7111125145477622127, guid: 65ab2f97288b7974bb20a8439216a2d0, type: 3}
+      propertyPath: CrankRotation
+      value: 
+      objectReference: {fileID: 1571004548}
     - target: {fileID: 7769429411734894466, guid: 65ab2f97288b7974bb20a8439216a2d0, type: 3}
       propertyPath: m_Name
       value: RotatingBridge
@@ -245,7 +249,7 @@ PrefabInstance:
     - target: {fileID: 7769429411734894492, guid: 65ab2f97288b7974bb20a8439216a2d0, type: 3}
       propertyPath: linearMapping
       value: 
-      objectReference: {fileID: 403800303}
+      objectReference: {fileID: 0}
     - target: {fileID: 7769429411734894493, guid: 65ab2f97288b7974bb20a8439216a2d0, type: 3}
       propertyPath: m_RootOrder
       value: 1
@@ -359,17 +363,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 308601446820644740, guid: d7d3283c1468a224e816f9146acf6e9b, type: 3}
   m_PrefabInstance: {fileID: 353636176}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &353636178 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 308601446820644739, guid: d7d3283c1468a224e816f9146acf6e9b, type: 3}
-  m_PrefabInstance: {fileID: 353636176}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 46f8e9e70f68ee3418ad85992778c116, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &358169418
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -494,17 +487,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 308601446820644740, guid: d7d3283c1468a224e816f9146acf6e9b, type: 3}
   m_PrefabInstance: {fileID: 403800301}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &403800303 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 308601446820644739, guid: d7d3283c1468a224e816f9146acf6e9b, type: 3}
-  m_PrefabInstance: {fileID: 403800301}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 46f8e9e70f68ee3418ad85992778c116, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &679023269
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -930,10 +912,14 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 2133960455}
     m_Modifications:
+    - target: {fileID: 5710673683552437537, guid: 253e259d9d1686c4d8d573bc1f94684b, type: 3}
+      propertyPath: CrankRotation
+      value: 
+      objectReference: {fileID: 2049759082}
     - target: {fileID: 6995903567447085335, guid: 253e259d9d1686c4d8d573bc1f94684b, type: 3}
       propertyPath: linearMapping
       value: 
-      objectReference: {fileID: 353636178}
+      objectReference: {fileID: 0}
     - target: {fileID: 6995903569320309739, guid: 253e259d9d1686c4d8d573bc1f94684b, type: 3}
       propertyPath: m_Name
       value: RollingPin
@@ -994,6 +980,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7414980010936399625, guid: 253e259d9d1686c4d8d573bc1f94684b, type: 3}
+      propertyPath: CrankRotation
+      value: 
+      objectReference: {fileID: 2049759082}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 253e259d9d1686c4d8d573bc1f94684b, type: 3}
 --- !u!4 &1272619183 stripped
@@ -1305,6 +1295,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5712526976897755939, guid: 6e5c8c3b25b4b2447bf0bee39d1a4daa, type: 3}
   m_PrefabInstance: {fileID: 1468701202}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1571004548 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1329055631561143838, guid: d7d3283c1468a224e816f9146acf6e9b, type: 3}
+  m_PrefabInstance: {fileID: 403800301}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3326c4456c470174cab4c761f66694f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1666740390
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1498,6 +1499,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4588135400642466873, guid: ab66f4b1ace06e847ae68e9f1b48b891, type: 3}
   m_PrefabInstance: {fileID: 1722682770}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2049759082 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1329055631561143838, guid: d7d3283c1468a224e816f9146acf6e9b, type: 3}
+  m_PrefabInstance: {fileID: 353636176}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3326c4456c470174cab4c761f66694f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2133960454
 GameObject:
   m_ObjectHideFlags: 0
