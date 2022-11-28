@@ -32,11 +32,12 @@ public class PlayerPCMovement : MonoBehaviour {
     [SerializeField] private GameObject PlayerModel;
     [SerializeField] private Animator Animator;
 
-    private PlayerMovementState _state;
+    [Header("State")]
+    [SerializeField] private PlayerMovementState State;
+    [SerializeField] private bool IsOnSlope;
 
     private DateTime _lastGrounded = DateTime.Now;
     private RaycastHit _slopeHit;
-    private bool _isOnSlope;
     private float _slopeAngle;
     private float _playerHeight;
     private float _stairsRaycastMaxDistance;
@@ -61,7 +62,7 @@ public class PlayerPCMovement : MonoBehaviour {
     private bool __movingXZ;
     private Vector3 __move;
 
-    void Update() {
+    void FixedUpdate() {
         __inputAxisZ = Input.GetAxis("Vertical");  // get values for movement on axes
         __inputAxisX = Input.GetAxis("Horizontal");
         __movingXZ = __inputAxisZ != 0f || __inputAxisX != 0f;
@@ -70,7 +71,7 @@ public class PlayerPCMovement : MonoBehaviour {
         DetectGroundedAndSlope();
 
         // handle grounded movements
-        if (_state == PlayerMovementState.GROUNDED) {
+        if (State == PlayerMovementState.GROUNDED) {
             bool movedFromInputs = MoveXZFromInputs();
 
             if (JumpFromInput()) {
@@ -103,26 +104,26 @@ public class PlayerPCMovement : MonoBehaviour {
     }
 
     private void DetectGroundedAndSlope() {
-        if (DelaySince(_lastJump, 200)) {  // small delay because of our colliding box
+        if (DelaySince(_lastJump, 50)) {  // small delay because of our colliding box
             var overlapping = Physics.OverlapBox(GroundCollider.transform.position, _groundColliderComp.bounds.extents, GroundCollider.transform.rotation, GroundMask);
 
             // box overlaps : we're grounded
             if (overlapping.Length > 0) {
-                if (_state != PlayerMovementState.GROUNDED) {
-                    _state = PlayerMovementState.GROUNDED;
+                if (State != PlayerMovementState.GROUNDED) {
+                    State = PlayerMovementState.GROUNDED;
                     _inAirTimer = 0f;
                     _jumpDampenVelocity = Vector3.zero;  // reset dampening
                 }
 
                 _lastGrounded = DateTime.Now;
 
-                _isOnSlope = Physics.Raycast(transform.position, Vector3.down, out _slopeHit, _playerHeight / 2f) && _slopeHit.normal != Vector3.up;
-                _slopeAngle = _isOnSlope ? Vector3.Angle(_slopeHit.normal, Vector3.up) : 0f;
+                IsOnSlope = Physics.Raycast(transform.position, Vector3.down, out _slopeHit, _playerHeight / 2f) && _slopeHit.normal != Vector3.up;
+                _slopeAngle = IsOnSlope ? Vector3.Angle(_slopeHit.normal, Vector3.up) : 0f;
             }
             // not overlap : start falling
             else {
-                if (_state == PlayerMovementState.GROUNDED) {
-                    _state = PlayerMovementState.FALLING;
+                if (State == PlayerMovementState.GROUNDED) {
+                    State = PlayerMovementState.FALLING;
                 }
             }
         }
@@ -133,7 +134,7 @@ public class PlayerPCMovement : MonoBehaviour {
             return false;
         }
 
-        _state = PlayerMovementState.JUMPING;
+        State = PlayerMovementState.JUMPING;
         _lastJump = DateTime.Now;
         __move.y = Mathf.Sqrt(-2f * GravityIntensity * JumpHeight);
 
@@ -158,7 +159,7 @@ public class PlayerPCMovement : MonoBehaviour {
              (a) the angle is low enough
              (b) the angle is too high but we're trying to go down */
 
-        if (_isOnSlope) {
+        if (IsOnSlope) {
             _velocityXZSlope = Vector3.ProjectOnPlane(_velocityXZ, _slopeHit.normal);
             if (_slopeAngle <= SlopeAngleLimit || (transform.position + _velocityXZSlope).y < transform.position.y) {
                 __move = _velocityXZSlope;
@@ -203,7 +204,7 @@ public class PlayerPCMovement : MonoBehaviour {
     }
 
     private bool HandleFall() {
-        if (_state == PlayerMovementState.FALLING) {
+        if (State == PlayerMovementState.FALLING) {
             _inAirTimer += Time.deltaTime;
             Rigidbody.AddForce(transform.forward * LeapingVelocity);  // when running from edge, keep going a bit toward that direction
             Rigidbody.AddForce(Vector3.down * (_inAirTimer * FallingVelocity));
