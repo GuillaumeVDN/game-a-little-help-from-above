@@ -139,8 +139,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Checkpoint:
-    Point: {fileID: 7290251861873124189}
-    AlreadyActivated: 0
+    <Point>k__BackingField: {fileID: 4521945474847912172}
+    <AlreadyActivated>k__BackingField: 0
 --- !u!4 &7534185160294577826 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4588135400642466873, guid: ab66f4b1ace06e847ae68e9f1b48b891, type: 3}

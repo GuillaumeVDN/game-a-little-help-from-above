@@ -48,9 +48,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3362145dffb78541872765092d4e393, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CurrentCheckpoint:
-    Point: {fileID: 0}
-    AlreadyActivated: 0
+  <CurrentCheckpoint>k__BackingField:
+    <Point>k__BackingField: {fileID: 0}
+    <AlreadyActivated>k__BackingField: 0
 --- !u!114 &708727061957151799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -64,7 +64,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PlayerPrefab: {fileID: 7709257181168753790, guid: 10965fde9cf8074428e59a8ea518aeb3, type: 3}
-  SpawnPoint: {fileID: 3910384586093805654}
+  SpawnPoint: {fileID: 789994738588993729}
 --- !u!1 &3910384586093805654
 GameObject:
   m_ObjectHideFlags: 0

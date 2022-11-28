@@ -311,27 +311,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da854b7d8c1b22249ab692ba550531c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  MoveSpeedXZ: 1
+  MovingVelocity: 1
   FallingVelocity: 0.3
   LeapingVelocity: 1
   GroundMask:
     serializedVersion: 2
     m_Bits: 9984
-  GravityIntensity: -15
-  JumpHeight: 0.3
   MaxDampenSpeed: 3
   DampenSmoothTime: 0.7
-  StepHeight: 0.3
   StepSmooth: 2
+  JumpHeight: 0.3
+  GravityIntensity: -15
   Rigidbody: {fileID: 7502151418255327382}
   Collider: {fileID: 2115392211145023595}
-  PlayerModel: {fileID: 6041513730552632442}
   GroundCollider: {fileID: 6362182117207744158}
   StepRayUpper: {fileID: 7449210833450054202}
   StepRayLower: {fileID: 5535719137970274389}
+  PlayerModel: {fileID: 6041513730552632442}
   Animator: {fileID: 1043771622083892410}
-  Grounded: 0
-  Jumping: 0
 --- !u!114 &5617809211882401312
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -344,10 +341,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29eb44ca4d6690a45a63a5a4f467cde9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  CameraSensX: 400
+  CameraSensY: 400
+  CameraClampY: 60
+  InvisibleBelowDistance: 2.5
+  CameraHolder: {fileID: 3512983539345152679}
+  CameraObject: {fileID: 1605568070850975793}
+  CameraRaycastTarget: {fileID: 6371045663918176743}
   PlayerModel: {fileID: 6041513730552632442}
-  CameraHolder: {fileID: 9035825149523979264}
-  CameraObject: {fileID: 2351191064433371951}
-  CameraRaycastTarget: {fileID: 6654089123972578854}
 --- !u!114 &3292036314105119843
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -360,6 +361,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e2f0c61b9bcf1b45b237071fa33a12e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  MaxHealth: 5
+  Health: 0
 --- !u!1 &9035825149523979264
 GameObject:
   m_ObjectHideFlags: 0

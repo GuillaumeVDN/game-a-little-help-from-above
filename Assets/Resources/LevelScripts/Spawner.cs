@@ -3,7 +3,7 @@ using UnityEngine;
 public class Spawner : MonoBehaviour {
     
     [SerializeField] private GameObject PlayerPrefab;
-    [SerializeField] private GameObject SpawnPoint;
+    [SerializeField] private Transform SpawnPoint;
 
     private CheckpointManager _checkpointManager;
 
