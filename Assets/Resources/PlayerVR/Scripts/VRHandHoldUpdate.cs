@@ -1,32 +1,28 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using Valve.VR.InteractionSystem;
 
 public class VRHandHoldUpdate : MonoBehaviour {
 
-    public Hand Hand;
+    [SerializeField] private Hand Hand;
 
-    private GameObject HeldObject;
-    private int LayerIntangible;
-    private int ObjectLayer;
+    private GameObject _heldObject;
+    private int _layerIntangible;
+    private int _objectLayer;
 
     void Start() {
-        LayerIntangible = LayerMask.NameToLayer("Intangible");
+        _layerIntangible = LayerMask.NameToLayer("Intangible");
     }
 
     // Update is called once per frame
     void Update() {
-        if (Hand.currentAttachedObject != null && HeldObject == null) {
-            HeldObject = Hand.currentAttachedObject;
-            ObjectLayer = HeldObject.layer;
-            HeldObject.layer = LayerIntangible;
-            Debug.Log("object grabbed");
+        if (Hand.currentAttachedObject != null && _heldObject == null) {
+            _heldObject = Hand.currentAttachedObject;
+            _objectLayer = _heldObject.layer;
+            _heldObject.layer = _layerIntangible;
         }
-        if (Hand.IsGrabEnding(HeldObject)) {
-            HeldObject.layer = ObjectLayer;
-            HeldObject = null;
-            Debug.Log("object let go");
+        if (Hand.IsGrabEnding(_heldObject)) {
+            _heldObject.layer = _objectLayer;
+            _heldObject = null;
         }
 
     }

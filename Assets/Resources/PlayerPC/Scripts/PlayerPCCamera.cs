@@ -3,26 +3,29 @@ using UnityEngine;
 
 public class PlayerPCCamera : MonoBehaviour {
 
-    private const float CameraSensX = 400f;
-    private const float CameraSensY = 400f;
-    private const float CameraClampY = 60f;
-    private const float InvisibleBelowDistance = 2.5f;
+    [Header("Camera")]
+    [SerializeField] private float CameraSensX = 400f;
+    [SerializeField] private float CameraSensY = 400f;
+    [SerializeField] private float CameraClampY = 60f;
+    [SerializeField] private float InvisibleBelowDistance = 2.5f;
 
-    public GameObject PlayerModel;
-    private List<Renderer> PlayerModelRenderers = new();
-    public GameObject CameraHolder;
-    public GameObject CameraObject;
-    public GameObject CameraRaycastTarget;
+    [Header("References")]
+    [SerializeField] private GameObject CameraHolder;
+    [SerializeField] private GameObject CameraObject;
+    [SerializeField] private GameObject CameraRaycastTarget;
+    [SerializeField] private GameObject PlayerModel;
 
-    private float InitialCameraZ;
-    public float CameraYaw { get; set; }
+    private float _cameraYaw;
     private float _cameraPitch;
-    private RaycastHit _raycastHit;
+    private float _initialDistance;
+
+    private readonly List<Renderer> _playerModelRenderers = new();
     private bool _isModelVisible = true;
+    private RaycastHit _raycastHit;
 
     void Start() {
-        InitialCameraZ = CameraObject.transform.localPosition.z;
-        PlayerModelRenderers.AddRange(PlayerModel.GetComponentsInChildren<Renderer>());
+        _initialDistance = CameraObject.transform.localPosition.z;
+        _playerModelRenderers.AddRange(PlayerModel.GetComponentsInChildren<Renderer>());
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -32,8 +35,8 @@ public class PlayerPCCamera : MonoBehaviour {
         // update horizontal rotation (yaw)
         var cameraYawDelta = Input.GetAxisRaw("Mouse X") * CameraSensX * Time.deltaTime;
         if (cameraYawDelta != 0f) {
-            CameraYaw += cameraYawDelta;
-            transform.rotation = Quaternion.Euler(0f, CameraYaw, 0f);
+            _cameraYaw += cameraYawDelta;
+            transform.rotation = Quaternion.Euler(0f, _cameraYaw, 0f);
             PlayerModel.transform.rotation *= Quaternion.Euler(0f, -cameraYawDelta, 0f);  // keep model rotation so they can look at it from angles
         }
 
@@ -52,20 +55,25 @@ public class PlayerPCCamera : MonoBehaviour {
         gameObject.layer = initialLayer;
 
         if (hit) {
-            var dist = _raycastHit.distance * Mathf.Sign(InitialCameraZ) * (1 / transform.localScale.z);
+            var dist = _raycastHit.distance * Mathf.Sign(_initialDistance) * (1 / transform.localScale.z);
             CameraObject.transform.localPosition = new Vector3(0f, 0f, dist);
             UpdateModelVisibility(Mathf.Abs(dist) >= InvisibleBelowDistance);
         } else {
-            CameraObject.transform.localPosition = new Vector3(0f, 0f, InitialCameraZ);
+            CameraObject.transform.localPosition = new Vector3(0f, 0f, _initialDistance);
             UpdateModelVisibility(true);
         }
     }
 
     private void UpdateModelVisibility(bool shouldBeVisible) {
         if (_isModelVisible != shouldBeVisible) {
-            PlayerModelRenderers.ForEach(r => r.enabled = shouldBeVisible);
+            _playerModelRenderers.ForEach(r => r.enabled = shouldBeVisible);
             _isModelVisible = shouldBeVisible;
         }
+    }
+
+    public void SetRotation(Quaternion rotation) {
+        PlayerModel.transform.rotation = rotation;
+        _cameraYaw = rotation.eulerAngles.y;
     }
 
 }

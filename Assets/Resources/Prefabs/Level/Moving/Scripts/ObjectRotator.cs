@@ -1,26 +1,25 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public class ObjectRotator : MonoBehaviour {
-    public enum Axis {
-        XAxis,
-        YAxis,
-        ZAxis
-    };
+public enum RotationAxis {
+    XAxis,
+    YAxis,
+    ZAxis
+}
 
-    public GameObject ObjectToRotate;
-    public CrankRotation CrankRotation;
-    public float Gain = 1;
-    public Axis RotationAxis;
+public class ObjectRotator : MonoBehaviour {
+
+    [SerializeField] private GameObject ObjectToRotate;
+    [SerializeField] private CrankRotation CrankRotation;
+    [SerializeField] private float Gain = 1;
+    [SerializeField] private RotationAxis RotationAxis;
 
     void Update()
     {
         switch (RotationAxis) {
-            case Axis.XAxis:
+            case RotationAxis.XAxis:
                 ObjectToRotate.transform.Rotate(CrankRotation.Step * 360 * Gain, 0, 0);
                 break;
-            case Axis.YAxis:
+            case RotationAxis.YAxis:
                 ObjectToRotate.transform.Rotate(0, CrankRotation.Step * 360 * Gain, 0);
                 break;
             default: //Z axis
@@ -28,4 +27,5 @@ public class ObjectRotator : MonoBehaviour {
                 break;
         }
     }
+
 }

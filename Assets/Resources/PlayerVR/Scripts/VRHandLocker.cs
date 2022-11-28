@@ -5,21 +5,23 @@ using Valve.VR.InteractionSystem;
 
 public class VRHandLocker : MonoBehaviour {
 
-    private const string PATH_WRIST_RIGHT = "RightRenderModel Slim(Clone)/vr_glove_right_model_slim(Clone)/slim_r/Root/wrist_r";
-    private const string PATH_WRIST_LEFT = "LeftRenderModel Slim(Clone)/vr_glove_left_model_slim(Clone)/slim_l/Root/wrist_r";
+    [Header("Hand")]
+    [SerializeField] private string PathWristRight = "RightRenderModel Slim(Clone)/vr_glove_right_model_slim(Clone)/slim_r/Root/wrist_r";
+    [SerializeField] private string PathWristLeft = "LeftRenderModel Slim(Clone)/vr_glove_left_model_slim(Clone)/slim_l/Root/wrist_r";
+    [SerializeField] private GameObject LockedHandPrefab;
+    [SerializeField] private bool IsRight;
 
-    public GameObject LockedHandPrefab;
-    public SteamVR_Action_Boolean LockInput;
-    public bool IsRight;
+    [Header("Input")]
+    [SerializeField] private SteamVR_Action_Boolean LockInput;
 
     public GameObject LockedHand { get; private set; } = null;
-    public bool IsAllowed = true;
+    public bool IsAllowed { get; set; } = true;
 
     void Update() {
         if (LockInput.stateDown) {
             if (IsAllowed) {
                 // create locked hand at wrist position
-                var wrist = transform.Find(IsRight ? PATH_WRIST_RIGHT : PATH_WRIST_LEFT);
+                var wrist = transform.Find(IsRight ? PathWristRight : PathWristLeft);
                 LockedHand = Instantiate(LockedHandPrefab, wrist.position, wrist.rotation);
 
                 // disable hand collider while locked hand exists

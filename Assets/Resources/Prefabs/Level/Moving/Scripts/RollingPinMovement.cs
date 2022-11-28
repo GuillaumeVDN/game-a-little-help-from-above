@@ -1,22 +1,19 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class RollingPinMovement : MonoBehaviour {
 
-    public Transform StartPoint;
-    public Transform EndPoint;
-    public GameObject RollingPart;
-    public ObjectRotator Rotator;
+    [SerializeField] private GameObject RollingPart;
+    [SerializeField] private ObjectRotator Rotator;
+    [SerializeField] private float Threshold = 0.01f;
+    [SerializeField] private Transform StartPoint;
+    [SerializeField] private Transform EndPoint;
 
-    private float Threshold = 0.01f;
-
-    void Update()
-    {
-        if(Vector3.Distance(RollingPart.transform.position, StartPoint.position) < Threshold || Vector3.Distance(RollingPart.transform.position, EndPoint.position) < Threshold) {
+    void Update() {
+        if (Vector3.Distance(RollingPart.transform.position, StartPoint.position) < Threshold || Vector3.Distance(RollingPart.transform.position, EndPoint.position) < Threshold) {
             Rotator.enabled = false;
         } else {
             Rotator.enabled = true;
         }
     }
+
 }

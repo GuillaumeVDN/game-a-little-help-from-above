@@ -3,21 +3,24 @@ using UnityEngine;
 
 public class TriggerButtonPC : MonoBehaviour {
 
-    public float TriggerRadius = 0.1f;
-    public AbstractEffect Effect;
+    [Header("Button")]
+    [SerializeField] private float TriggerRadius = 0.1f;
 
-    private Transform Press;
-    private GameObject PlayerPC;
+    [Header("Effect")]
+    [SerializeField] private AbstractEffect Effect;
+
+    private Transform _press;
+    private GameObject _playerPC;
 
     void Start() {
-        Press = transform.Find("Press");
-        PlayerPC = GameObject.Find("PlayerPC");
+        _press = transform.Find("Press");
+        _playerPC = GameObject.Find("PlayerPC");
     }
 
     void Update() {
         if (Input.GetKeyDown(KeyCode.Mouse0)) {
-            var colliders = Physics.OverlapSphere(Press.position, TriggerRadius);
-            if (colliders.FirstOrDefault(c => c.gameObject == PlayerPC) != null) {
+            var colliders = Physics.OverlapSphere(_press.position, TriggerRadius);
+            if (colliders.FirstOrDefault(c => c.gameObject == _playerPC) != null) {
                 Effect.Apply();
             }
         }

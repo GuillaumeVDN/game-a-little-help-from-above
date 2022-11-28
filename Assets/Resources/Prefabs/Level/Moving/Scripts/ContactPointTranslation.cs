@@ -1,27 +1,25 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+/* Used to "attach" this gameObject to another on a contact point and translate it */
 public class ContactPointTranslation : MonoBehaviour {
-    //Used to "attach" this gameObject to another on a contact point and translate it
 
-    public Transform ContactPoint;
+    [field: SerializeField] public Transform ContactPoint { get; set; }
 
-    private Vector3 LastPosition;
-
-    private List<Transform> Children;
+    private Vector3 _lastPosition;
 
     public void TranslationStart() {
-        LastPosition = ContactPoint.position;
+        _lastPosition = ContactPoint.position;
     }
 
-    void Update()
-    {
-        Vector3 translate = ContactPoint.position - LastPosition;
+    void Update() {
+        Vector3 translate = ContactPoint.position - _lastPosition;
         gameObject.transform.Translate(translate, Space.World);
-        LastPosition = ContactPoint.position;
+        _lastPosition = ContactPoint.position;
     }
+
     /*
+    //private List<Transform> Children;
+
     //attach new object to same contact point
     void OnCollisionEnter(Collision collision) {
         if(!collision.gameObject.GetComponent<ContactPointTranslation>().enabled) {
@@ -44,6 +42,6 @@ public class ContactPointTranslation : MonoBehaviour {
             translation.enabled = false;
             Destroy(translation.ContactPoint.gameObject);
         }
-    }
-    */
+    }*/
+
 }

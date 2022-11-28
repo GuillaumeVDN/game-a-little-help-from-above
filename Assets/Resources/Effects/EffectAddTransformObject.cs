@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class EffectAddTransformObject : AbstractEffect {
 
-    public GameObject FixedObject;
-    public Vector3 FixedPositionAdd;
-    public Quaternion FixedRotationAdd;
+    [SerializeField] private GameObject FixedObject;
+    [SerializeField] private Vector3 FixedPositionAdd;
+    [SerializeField] private Quaternion FixedRotationAdd;
 
     public override void Apply(Params parameters, DoneCallback callback = null) {
         var obj = parameters.GetTargetObjectOr(FixedObject);

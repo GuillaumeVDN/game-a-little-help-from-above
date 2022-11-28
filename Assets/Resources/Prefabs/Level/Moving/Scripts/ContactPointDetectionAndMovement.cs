@@ -1,12 +1,10 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class ContactPointDetectionAndMovement : MonoBehaviour {
-    
-    //attach gameObject
+
+    /* Attach gameObject */
     void OnCollisionEnter(Collision collision) {
-        if(collision.gameObject.GetComponent<ContactPointTranslation>() != null) {
+        if (collision.gameObject.GetComponent<ContactPointTranslation>() != null) {
             ContactPointTranslation translation = collision.gameObject.GetComponent<ContactPointTranslation>();
             translation.enabled = true;
             GameObject AttachmentPoint = new();
@@ -23,7 +21,7 @@ public class ContactPointDetectionAndMovement : MonoBehaviour {
         }
     }
 
-    //detach gameObject
+    /* Detach gameObject */
     void OnCollisionExit(Collision collision) {
         if (collision.gameObject.GetComponent<ContactPointTranslation>() != null) {
             ContactPointTranslation translation = collision.gameObject.GetComponent<ContactPointTranslation>();

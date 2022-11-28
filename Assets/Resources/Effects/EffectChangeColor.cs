@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class EffectChangeColor : AbstractEffect {
 
-    public GameObject FixedObject;
-    public Material FixedMaterial;
-    public int FixedLayer;
+    [SerializeField] private GameObject FixedObject;
+    [SerializeField] private Material FixedMaterial;
+    [SerializeField] private int FixedLayer;
 
     public override void Apply(Params parameters, DoneCallback callback = null) {
         var obj = parameters.GetTargetObjectOr(FixedObject);

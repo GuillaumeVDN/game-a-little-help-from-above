@@ -3,8 +3,9 @@ using UnityEngine;
 [System.Serializable]
 public struct Checkpoint {
 
-    public GameObject Point;
-    public bool AlreadyActivated;
+    [field: Header("Checkpoint settings")]
+    [field: SerializeField] public GameObject Point { get; set; }
+    [field: SerializeField] public bool AlreadyActivated { get; set; }
 
     public Checkpoint(GameObject point) {
         Point = point;
