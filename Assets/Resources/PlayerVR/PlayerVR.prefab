@@ -1023,7 +1023,7 @@ MonoBehaviour:
   handCollider: {fileID: 0}
   clearanceCheckMask:
     serializedVersion: 2
-    m_Bits: 4294967039
+    m_Bits: 281600
   hand: {fileID: 0}
 --- !u!114 &6409462357659961380
 MonoBehaviour:
@@ -1037,12 +1037,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff4230d21fdba1a4e8457efbe6c0176b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  PathWristRight: RightRenderModel Slim(Clone)/vr_glove_right_model_slim(Clone)/slim_r/Root/wrist_r
+  PathWristLeft: LeftRenderModel Slim(Clone)/vr_glove_left_model_slim(Clone)/slim_l/Root/wrist_r
   LockedHandPrefab: {fileID: 7431177948328091672, guid: 1143daa9423dd5e48beb0ac17071e3a9, type: 3}
+  IsRight: 0
   LockInput:
     actionPath: /actions/ALittleHelpFromAbove/in/LockLeftHand
     needsReinit: 0
-  IsRight: 0
-  IsAllowed: 1
 --- !u!114 &2208040409512881883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1216,7 +1217,7 @@ MonoBehaviour:
   handCollider: {fileID: 0}
   clearanceCheckMask:
     serializedVersion: 2
-    m_Bits: 4294967039
+    m_Bits: 281600
   hand: {fileID: 0}
 --- !u!114 &4923715649296596261
 MonoBehaviour:
@@ -1230,12 +1231,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff4230d21fdba1a4e8457efbe6c0176b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  PathWristRight: RightRenderModel Slim(Clone)/vr_glove_right_model_slim(Clone)/slim_r/Root/wrist_r
+  PathWristLeft: LeftRenderModel Slim(Clone)/vr_glove_left_model_slim(Clone)/slim_l/Root/wrist_r
   LockedHandPrefab: {fileID: 7431177948328091672, guid: 83b45fd48b6629740806c3dcdbc28a3c, type: 3}
+  IsRight: 1
   LockInput:
     actionPath: /actions/ALittleHelpFromAbove/in/LockRightHand
     needsReinit: 0
-  IsRight: 1
-  IsAllowed: 1
 --- !u!114 &7505631464120826613
 MonoBehaviour:
   m_ObjectHideFlags: 0

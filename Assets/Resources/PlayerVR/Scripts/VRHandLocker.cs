@@ -16,6 +16,13 @@ public class VRHandLocker : MonoBehaviour {
 
     public GameObject LockedHand { get; private set; } = null;
     public bool IsAllowed { get; set; } = true;
+    private int _layerPlayerVR;
+    private int _layerIntangible;
+
+    void Start() {
+        _layerPlayerVR = LayerMask.NameToLayer("PlayerVR");
+        _layerIntangible = LayerMask.NameToLayer("Intangible");
+    }
 
     void Update() {
         if (LockInput.stateDown) {
@@ -39,7 +46,7 @@ public class VRHandLocker : MonoBehaviour {
 
     private void SetHandColliderEnabled(bool enabled) {
         var handCollider = gameObject.GetComponent<HandPhysics>().handCollider;
-        var layer = enabled ? 11 : 6;  // TODO : LayerMask.NameToLayer(enabled ? "Pink" : "Intangible");
+        var layer = enabled ? _layerPlayerVR : _layerIntangible;
         SetLayerRec(layer, handCollider.transform);
     }
     

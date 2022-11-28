@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4000011596294980}
   - component: {fileID: 135000012669751932}
   - component: {fileID: 430903819471168623}
-  m_Layer: 11
+  m_Layer: 18
   m_Name: finger_pinky_1_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -69,7 +69,7 @@ GameObject:
   - component: {fileID: 4000011705022212}
   - component: {fileID: 135000010522680132}
   - component: {fileID: 3822495332874801886}
-  m_Layer: 11
+  m_Layer: 18
   m_Name: finger_middle_0_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -127,7 +127,7 @@ GameObject:
   - component: {fileID: 4000011395390148}
   - component: {fileID: 135000013433154566}
   - component: {fileID: 84817528037961085}
-  m_Layer: 11
+  m_Layer: 18
   m_Name: finger_index_1_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -185,7 +185,7 @@ GameObject:
   - component: {fileID: 4000012017003156}
   - component: {fileID: 135000011940042238}
   - component: {fileID: 2747914861660030033}
-  m_Layer: 11
+  m_Layer: 18
   m_Name: finger_ring_1_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -243,7 +243,7 @@ GameObject:
   - component: {fileID: 4000011043040146}
   - component: {fileID: 135000012013325142}
   - component: {fileID: 8365772046018394467}
-  m_Layer: 11
+  m_Layer: 18
   m_Name: finger_middle_1_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -301,7 +301,7 @@ GameObject:
   - component: {fileID: 4000013451019918}
   - component: {fileID: 135000010681374130}
   - component: {fileID: 7086652526023128159}
-  m_Layer: 11
+  m_Layer: 18
   m_Name: finger_index_2_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -357,7 +357,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4000013405616328}
-  m_Layer: 11
+  m_Layer: 18
   m_Name: spheres
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -395,7 +395,7 @@ GameObject:
   - component: {fileID: 33000013054687840}
   - component: {fileID: 135000011041469328}
   - component: {fileID: 1898932247730966296}
-  m_Layer: 11
+  m_Layer: 18
   m_Name: Sphere (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -462,7 +462,7 @@ GameObject:
   - component: {fileID: 33000010987832076}
   - component: {fileID: 135000014001595118}
   - component: {fileID: 6999534940060261369}
-  m_Layer: 11
+  m_Layer: 18
   m_Name: Sphere (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -528,7 +528,7 @@ GameObject:
   - component: {fileID: 4000014054176190}
   - component: {fileID: 135000014207960770}
   - component: {fileID: 4819146522994912016}
-  m_Layer: 11
+  m_Layer: 18
   m_Name: finger_ring_2_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -584,7 +584,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4000013061167466}
-  m_Layer: 11
+  m_Layer: 18
   m_Name: fingers
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -629,7 +629,7 @@ GameObject:
   - component: {fileID: 114000013167804218}
   - component: {fileID: 54000012734507470}
   - component: {fileID: 8059531892262344810}
-  m_Layer: 11
+  m_Layer: 18
   m_Name: HandColliderRight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -727,7 +727,7 @@ GameObject:
   - component: {fileID: 4000013412041440}
   - component: {fileID: 135000012638609432}
   - component: {fileID: 6724786384988322324}
-  m_Layer: 11
+  m_Layer: 18
   m_Name: finger_index_0_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -786,7 +786,7 @@ GameObject:
   - component: {fileID: 33000012723706334}
   - component: {fileID: 135000010572779464}
   - component: {fileID: 4412495637219658438}
-  m_Layer: 11
+  m_Layer: 18
   m_Name: Sphere (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -852,7 +852,7 @@ GameObject:
   - component: {fileID: 4000011285245488}
   - component: {fileID: 135000014056040094}
   - component: {fileID: 6686616874184377835}
-  m_Layer: 11
+  m_Layer: 18
   m_Name: thumb_distal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -911,7 +911,7 @@ GameObject:
   - component: {fileID: 33000010664015700}
   - component: {fileID: 135000011391776234}
   - component: {fileID: 5104319702343443466}
-  m_Layer: 11
+  m_Layer: 18
   m_Name: Sphere
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -977,7 +977,7 @@ GameObject:
   - component: {fileID: 4000010144325770}
   - component: {fileID: 135000012638216756}
   - component: {fileID: 2732900471613378371}
-  m_Layer: 11
+  m_Layer: 18
   m_Name: finger_middle_2_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1035,7 +1035,7 @@ GameObject:
   - component: {fileID: 4000013046992402}
   - component: {fileID: 135000012264633464}
   - component: {fileID: 8407058162585206783}
-  m_Layer: 11
+  m_Layer: 18
   m_Name: finger_pinky_2_r
   m_TagString: Untagged
   m_Icon: {fileID: 0}
