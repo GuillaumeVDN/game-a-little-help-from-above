@@ -15,12 +15,13 @@ public class CheckpointTeleporter : MonoBehaviour {
     }
 
     public void RespawnPlayer(GameObject player) {
-        var controller = player.GetComponent<CharacterController>();
+        var point = CheckpointManager.CurrentCheckpoint.Point.transform;
+        var rot = point.rotation;
 
-        controller.enabled = false;
-        player.transform.position = CheckpointManager.CurrentCheckpoint.Point.transform.position;
-        //player.transform.rotation = CheckpointManager.CurrentCheckpoint.Point.transform.rotation;
-        controller.enabled = true;
+        player.transform.SetPositionAndRotation(point.position, rot);
+
+        player.transform.Find("ModelPlayerPC").transform.rotation = rot;
+        player.GetComponent<PlayerPCCamera>().CameraYaw = rot.eulerAngles.y;
     }
 
 }

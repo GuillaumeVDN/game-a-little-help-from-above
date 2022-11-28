@@ -15,7 +15,7 @@ public class PlayerPCCamera : MonoBehaviour {
     public GameObject CameraRaycastTarget;
 
     private float InitialCameraZ;
-    private float _cameraYaw;
+    public float CameraYaw { get; set; }
     private float _cameraPitch;
     private RaycastHit _raycastHit;
     private bool _isModelVisible = true;
@@ -32,8 +32,8 @@ public class PlayerPCCamera : MonoBehaviour {
         // update horizontal rotation (yaw)
         var cameraYawDelta = Input.GetAxisRaw("Mouse X") * CameraSensX * Time.deltaTime;
         if (cameraYawDelta != 0f) {
-            _cameraYaw += cameraYawDelta;
-            transform.rotation = Quaternion.Euler(0f, _cameraYaw, 0f);
+            CameraYaw += cameraYawDelta;
+            transform.rotation = Quaternion.Euler(0f, CameraYaw, 0f);
             PlayerModel.transform.rotation *= Quaternion.Euler(0f, -cameraYawDelta, 0f);  // keep model rotation so they can look at it from angles
         }
 
