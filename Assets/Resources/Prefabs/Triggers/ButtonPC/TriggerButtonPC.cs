@@ -5,6 +5,7 @@ public class TriggerButtonPC : MonoBehaviour {
 
     [Header("Button")]
     [SerializeField] private float TriggerRadius = 0.1f;
+    [SerializeField] private bool ContinuousPress = false;
 
     [Header("Effect")]
     [SerializeField] private AbstractEffect Effect;
@@ -18,7 +19,7 @@ public class TriggerButtonPC : MonoBehaviour {
     }
 
     void Update() {
-        if (Input.GetKeyDown(KeyCode.Mouse0)) {
+        if (Input.GetButtonDown("Interact")) {
             var colliders = Physics.OverlapSphere(_press.position, TriggerRadius);
             if (colliders.FirstOrDefault(c => c.gameObject == _playerPC) != null) {
                 Effect.Apply();
