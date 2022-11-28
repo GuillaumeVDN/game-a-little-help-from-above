@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 308601444722591560}
   - component: {fileID: 308601444722591561}
   - component: {fileID: 308601444722591562}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -62,7 +62,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: a1d5c6a36efa9034ba6d05210f58e4b1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -110,7 +110,7 @@ GameObject:
   - component: {fileID: 308601445394286753}
   - component: {fileID: 308601445394286754}
   - component: {fileID: 3371757663754458760}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Interactable
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -248,7 +248,7 @@ GameObject:
   - component: {fileID: 308601445456997630}
   - component: {fileID: 308601445456997631}
   - component: {fileID: 308601445456997600}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -298,7 +298,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: a1d5c6a36efa9034ba6d05210f58e4b1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -346,7 +346,7 @@ GameObject:
   - component: {fileID: 308601446269555412}
   - component: {fileID: 308601446269555413}
   - component: {fileID: 308601446269555410}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cylinder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -397,7 +397,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: a1d5c6a36efa9034ba6d05210f58e4b1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -462,7 +462,7 @@ GameObject:
   m_Component:
   - component: {fileID: 308601446820644740}
   - component: {fileID: 1329055631561143838}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: TriggerCrankVR
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -499,5 +499,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   LinearMapping: {fileID: 3371757663754458760}
-  OutputValue: 0
-  Step: 0
