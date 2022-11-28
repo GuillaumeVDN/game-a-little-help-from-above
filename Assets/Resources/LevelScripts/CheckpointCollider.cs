@@ -2,18 +2,18 @@ using UnityEngine;
 
 public class CheckpointCollider : MonoBehaviour {
 
-    public Checkpoint Checkpoint;
+    [SerializeField] private Checkpoint Checkpoint;
 
-    private CheckpointManager CheckpointManager;
+    private CheckpointManager _checkpointManager;
 
     void Start() {
-        CheckpointManager = GameObject.Find("SpawnExit").GetComponent<CheckpointManager>();
+        _checkpointManager = GameObject.Find("SpawnExit").GetComponent<CheckpointManager>();
     }
 
     void OnCollisionEnter(Collision collision) {
         if (collision.collider.gameObject.name == "PlayerPC" && !Checkpoint.AlreadyActivated) {
             Checkpoint.AlreadyActivated = true;
-            CheckpointManager.CurrentCheckpoint = Checkpoint;
+            _checkpointManager.CurrentCheckpoint = Checkpoint;
         }
     }
 

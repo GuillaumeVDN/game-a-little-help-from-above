@@ -7,13 +7,13 @@ public class VRHandCollisionListener : MonoBehaviour {
     public event CollisionAction OnCollisionEnter;
     public event CollisionAction OnCollisionExit;
 
-    public Dictionary<GameObject, HashSet<GameObject>> CollidingObjects = new();  // <object, [colliding spheres]>
+    private Dictionary<GameObject, HashSet<GameObject>> _collidingObjects = new();  // <object, [colliding spheres]>
 
     public void OnSphereCollisionEnter(GameObject sphere, GameObject obj) {
-        var current = CollidingObjects.GetValueOrDefault(obj, null);
+        var current = _collidingObjects.GetValueOrDefault(obj, null);
         if (current == null) {
             current = new();
-            CollidingObjects[obj] = current;
+            _collidingObjects[obj] = current;
         }
         if (current.Add(sphere)) {
             OnCollisionEnter(obj);
@@ -21,9 +21,9 @@ public class VRHandCollisionListener : MonoBehaviour {
     }
 
     public void OnSphereCollisionExit(GameObject sphere, GameObject obj) {
-        var current = CollidingObjects.GetValueOrDefault(obj, null);
+        var current = _collidingObjects.GetValueOrDefault(obj, null);
         if (current != null && current.Remove(sphere) && current.Count == 0) {
-            CollidingObjects.Remove(obj);
+            _collidingObjects.Remove(obj);
             OnCollisionExit(obj);
         }
     }

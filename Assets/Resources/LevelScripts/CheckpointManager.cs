@@ -2,6 +2,6 @@ using UnityEngine;
 
 public class CheckpointManager : MonoBehaviour {
 
-    public Checkpoint CurrentCheckpoint;
+    [field: SerializeField] public Checkpoint CurrentCheckpoint { get; set; }
 
 }

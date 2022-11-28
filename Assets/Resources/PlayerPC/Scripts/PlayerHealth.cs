@@ -1,11 +1,9 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerHealth : MonoBehaviour
-{
-    public float MaxHealth { get; private set; } = 5f;
-    public float Health { get; private set; }
+public class PlayerHealth : MonoBehaviour {
+ 
+    [SerializeField] private float MaxHealth = 5f;
+    [SerializeField] private float Health;
 
     void Start() {
         Health = MaxHealth;
@@ -23,4 +21,5 @@ public class PlayerHealth : MonoBehaviour
     public bool IsDead() {
         return Health <= 0;
     }
+
 }

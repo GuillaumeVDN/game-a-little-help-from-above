@@ -2,14 +2,14 @@ using UnityEngine;
 
 public class Spawner : MonoBehaviour {
     
-    public GameObject PlayerPrefab;
-    public GameObject SpawnPoint;
+    [SerializeField] private GameObject PlayerPrefab;
+    [SerializeField] private GameObject SpawnPoint;
 
-    private CheckpointManager CheckpointManager;
+    private CheckpointManager _checkpointManager;
 
     void Start() {
-        CheckpointManager = GameObject.Find("SpawnExit").GetComponent<CheckpointManager>();
-        CheckpointManager.CurrentCheckpoint = new(SpawnPoint);
+        _checkpointManager = GameObject.Find("SpawnExit").GetComponent<CheckpointManager>();
+        _checkpointManager.CurrentCheckpoint = new(SpawnPoint);
 
         GameObject player = Instantiate(PlayerPrefab, transform);
         player.name = "PlayerPC";

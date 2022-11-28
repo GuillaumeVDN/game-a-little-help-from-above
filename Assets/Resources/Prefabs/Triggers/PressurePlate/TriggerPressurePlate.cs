@@ -4,18 +4,21 @@ using UnityEngine;
 
 public class TriggerPressurePlate : MonoBehaviour {
 
-    private const float PRESS_Y_MAX = 0.0065f;
-    private const float PRESS_Y_MIN = 0f;
-    private const float PRESS_ANIMATE_STEP = (PRESS_Y_MAX - PRESS_Y_MIN) / 10f;
+    [Header("Plate")]
+    [SerializeField] private float PressYMin = 0f;
+    [SerializeField] private float PressYMax = 0.0065f;
 
-    public AbstractEffect Effect;
-    public bool OnlyOnEnter = false;
+    [Header("Effect")]
+    [SerializeField] private AbstractEffect Effect;
+    [SerializeField] private bool OnlyOnEnter = false;
 
-    private Transform Press;
+    private Transform _press;
     private List<GameObject> _objects = new();
+    private float _pressAnimateStep;
 
     void Start() {
-        Press = transform.Find("Press");
+        _press = transform.Find("Press");
+        _pressAnimateStep = (PressYMax - PressYMin) / 10f;
     }
 
     void OnTriggerEnter(Collider other) {
@@ -42,15 +45,15 @@ public class TriggerPressurePlate : MonoBehaviour {
     }
 
     private IEnumerator AnimatePressDown() {
-        for (float y = Press.localPosition.y; y > PRESS_Y_MIN; y -= PRESS_ANIMATE_STEP) {
-            Press.localPosition = new(0f, y, 0f);
+        for (float y = _press.localPosition.y; y > PressYMin; y -= _pressAnimateStep) {
+            _press.localPosition = new(0f, y, 0f);
             yield return null;
         }
     }
 
     private IEnumerator AnimatePressUp() {
-        for (float y = Press.localPosition.y; y < PRESS_Y_MAX; y += PRESS_ANIMATE_STEP) {
-            Press.localPosition = new(0f, y, 0f);
+        for (float y = _press.localPosition.y; y < PressYMax; y += _pressAnimateStep) {
+            _press.localPosition = new(0f, y, 0f);
             yield return null;
         }
     }

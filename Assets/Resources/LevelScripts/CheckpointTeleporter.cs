@@ -2,10 +2,10 @@ using UnityEngine;
 
 public class CheckpointTeleporter : MonoBehaviour {
 
-    private CheckpointManager CheckpointManager;
+    private CheckpointManager _checkpointManager;
 
     void Start() {
-        CheckpointManager = GameObject.Find("SpawnExit").GetComponent<CheckpointManager>();
+        _checkpointManager = GameObject.Find("SpawnExit").GetComponent<CheckpointManager>();
     }
 
     void OnTriggerEnter(Collider other) {
@@ -15,13 +15,11 @@ public class CheckpointTeleporter : MonoBehaviour {
     }
 
     public void RespawnPlayer(GameObject player) {
-        var point = CheckpointManager.CurrentCheckpoint.Point.transform;
+        var point = _checkpointManager.CurrentCheckpoint.Point.transform;
         var rot = point.rotation;
 
         player.transform.SetPositionAndRotation(point.position, rot);
-
-        player.transform.Find("ModelPlayerPC").transform.rotation = rot;
-        player.GetComponent<PlayerPCCamera>().CameraYaw = rot.eulerAngles.y;
+        player.GetComponent<PlayerPCCamera>().SetRotation(rot);
     }
 
 }

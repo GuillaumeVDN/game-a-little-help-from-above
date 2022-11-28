@@ -7,32 +7,33 @@ public enum PlayerMovementState {
 
 public class PlayerPCMovement : MonoBehaviour {
 
-    [Header("Settings")]
-    public float MoveSpeedXZ = 1f;
-    public float FallingVelocity = 0.3f;
-    public float LeapingVelocity = 1f;
-    public LayerMask GroundMask;
-    public float GravityIntensity = -15f;
-    public float JumpHeight = 0.3f;
-    public float MaxDampenSpeed = 3f;
-    public float DampenSmoothTime = 0.7f;
-    public float StepHeight = 0.3f;
-    public float StepSmooth = 2f;
+    [Header("Velocity")]
+    [SerializeField] private float MovingVelocity = 1f;
+    [SerializeField] private float FallingVelocity = 0.3f;
+    [SerializeField] private float LeapingVelocity = 1f;
+
+    [Header("Gravity")]
+    [SerializeField] private LayerMask GroundMask;
+    [SerializeField] private float MaxDampenSpeed = 3f;
+    [SerializeField] private float DampenSmoothTime = 0.7f;
+    [SerializeField] private float StepSmooth = 2f;
+
+    [Header("Air")]
+    [SerializeField] private float JumpHeight = 0.3f;
+    [SerializeField] private float GravityIntensity = -15f;
 
     [Header("References")]
-    public Rigidbody Rigidbody;
-    public CapsuleCollider Collider;
-    public GameObject PlayerModel;
-    public GameObject GroundCollider;
-    private BoxCollider _groundColliderComp;
-    public GameObject StepRayUpper;
-    public GameObject StepRayLower;
-    public Animator Animator;
+    [SerializeField] private Rigidbody Rigidbody;
+    [SerializeField] private CapsuleCollider Collider;
+    [SerializeField] private GameObject GroundCollider;
+    [SerializeField] private GameObject StepRayUpper;
+    [SerializeField] private GameObject StepRayLower;
+    [SerializeField] private GameObject PlayerModel;
+    [SerializeField] private Animator Animator;
 
-    [Header("Active variables")]
-    public PlayerMovementState State;
-    public DateTime LastGrounded = DateTime.Now;
-    public DateTime LastJump = DateTime.Now;
+    public PlayerMovementState State { get; private set; }
+    public DateTime LastGrounded { get; private set; } = DateTime.Now;
+    public DateTime LastJump { get; private set; } = DateTime.Now;
 
     private float _inAirTimer = 0;
     private Vector3 _velocityXZ = new();
@@ -40,7 +41,7 @@ public class PlayerPCMovement : MonoBehaviour {
     private Vector3 _jumpDampenVelocity = Vector3.zero;
     private float _playerHeight;
     private float _stairsRaycastMaxDistance;
-    
+    private BoxCollider _groundColliderComp;
 
     void Start() {
         Rigidbody.freezeRotation = true;
@@ -49,8 +50,7 @@ public class PlayerPCMovement : MonoBehaviour {
         _stairsRaycastMaxDistance = _playerHeight * 0.1f;
     }
 
-
-    // shared variables used in the "Update()" lifecycle subfunctions
+    // ... shared variables used in the "Update()" lifecycle subfunctions
     private float __inputAxisZ;
     private float __inputAxisX;
     private bool __movingXZ;
@@ -135,7 +135,7 @@ public class PlayerPCMovement : MonoBehaviour {
     private bool MoveXZFromInputs() {
         // increase velocity from inputs
         if (__movingXZ) {
-            _velocityXZ = new Vector3(__inputAxisX, 0, __inputAxisZ).normalized * MoveSpeedXZ;
+            _velocityXZ = new Vector3(__inputAxisX, 0, __inputAxisZ).normalized * MovingVelocity;
             _velocityXZ = transform.rotation * _velocityXZ;  // rotate the whole thing to match transform orientation
             __move = _velocityXZ;
             return true;

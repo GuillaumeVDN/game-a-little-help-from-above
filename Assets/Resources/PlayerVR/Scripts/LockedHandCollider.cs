@@ -2,17 +2,17 @@ using UnityEngine;
 
 public class LockedHandCollider : MonoBehaviour {
 
-    public bool IsRight;
+    [SerializeField] private bool IsRight;
 
-    private VRHandLocker Locker;
+    private VRHandLocker _locker;
 
     void Start() {
-        Locker = GameObject.Find((IsRight ? "Right" : "Left") + "Hand").GetComponent<VRHandLocker>();
+        _locker = GameObject.Find((IsRight ? "Right" : "Left") + "Hand").GetComponent<VRHandLocker>();
     }
 
     void OnCollisionEnter(Collision collision) {
         if (collision.collider.gameObject.name == "PlayerPC") {
-            Locker.IsAllowed = false;
+            _locker.IsAllowed = false;
         }
     }
 

@@ -3,10 +3,10 @@ using UnityEngine;
 
 public class EffectMoveObject : AbstractEffect {
 
-    public GameObject FixedObject;
-    public Vector3 FixedPosition;
-    public Vector3 FixedPositionB;
-    public float Speed = 1f;
+    [SerializeField] private GameObject FixedObject;
+    [SerializeField] private Vector3 FixedPosition;
+    [SerializeField] private Vector3 FixedPositionB;
+    [SerializeField] private float Speed = 1f;
 
     private bool _running = false;
 

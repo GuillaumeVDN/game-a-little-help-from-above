@@ -1,65 +1,55 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class ObjectTranslator : MonoBehaviour {
 
-    public enum Axis {
-        XAxis,
-        YAxis,
-        ZAxis
-    };
+    [SerializeField] private GameObject ObjectToTranslate;
+    [SerializeField] private Transform StartPoint;
+    [SerializeField] private Transform EndPoint;
+    [SerializeField] private CrankRotation CrankRotation;
+    [SerializeField] private float Gain = 1;
+    [SerializeField] private RotationAxis TranslationAxis;
 
-    public GameObject ObjectToTranslate;
-    public CrankRotation CrankRotation;
-    public float Gain = 1;
-    public Axis TranslationAxis;
-
-    public Transform StartPoint;
-    public Transform EndPoint;
-
-    private Vector3 StartPosition;
-    private Vector3 EndPosition;
-
-    private float TranslateSpeed;
+    private Vector3 _startPosition;
+    private Vector3 _endPosition;
+    private float _translateSpeed;
 
     void Start() {
-        if(StartPoint == null) {
-            StartPosition = Vector3.negativeInfinity;
+        if (StartPoint == null) {
+            _startPosition = Vector3.negativeInfinity;
         } else {
-            StartPosition = StartPoint.transform.position;
+            _startPosition = StartPoint.transform.position;
         }
-        if(EndPoint == null) {
-            EndPosition = Vector3.positiveInfinity;
+        if (EndPoint == null) {
+            _endPosition = Vector3.positiveInfinity;
         } else {
-            EndPosition = EndPoint.transform.position;
+            _endPosition = EndPoint.transform.position;
         }
-        if(StartPoint != null && EndPoint != null) {
-            TranslateSpeed = Vector3.Distance(StartPosition, EndPosition);
+        if (StartPoint != null && EndPoint != null) {
+            _translateSpeed = Vector3.Distance(_startPosition, _endPosition);
         } else {
-            TranslateSpeed = 2.5f;
+            _translateSpeed = 2.5f;
         }
     }
 
-    void Update()
-    {
-        float increment = CrankRotation.Step * TranslateSpeed * Gain;
+    void Update() {
+        float increment = CrankRotation.Step * _translateSpeed * Gain;
         switch (TranslationAxis) {
-            case Axis.XAxis:
-                if (ObjectToTranslate.transform.position.x + increment > StartPosition.x && ObjectToTranslate.transform.position.x + increment < EndPosition.x) {
+            case RotationAxis.XAxis:
+                if (ObjectToTranslate.transform.position.x + increment > _startPosition.x && ObjectToTranslate.transform.position.x + increment < _endPosition.x) {
                     ObjectToTranslate.transform.Translate(new Vector3(increment, 0, 0), Space.World);
                 }
                 break;
-            case Axis.YAxis:
-                if (ObjectToTranslate.transform.position.y + increment > StartPosition.y && ObjectToTranslate.transform.position.y + increment < EndPosition.y) {
+            case RotationAxis.YAxis:
+                if (ObjectToTranslate.transform.position.y + increment > _startPosition.y && ObjectToTranslate.transform.position.y + increment < _endPosition.y) {
                     ObjectToTranslate.transform.Translate(new Vector3(0, increment, 0), Space.World);
                 }
                 break;
             default: //Z axis
-                if (ObjectToTranslate.transform.position.z + increment > StartPosition.z && ObjectToTranslate.transform.position.z + increment < EndPosition.z) {
+                if (ObjectToTranslate.transform.position.z + increment > _startPosition.z && ObjectToTranslate.transform.position.z + increment < _endPosition.z) {
                     ObjectToTranslate.transform.Translate(new Vector3(0, 0, increment), Space.World);
                 }
                 break;
         }
     }
+
 }

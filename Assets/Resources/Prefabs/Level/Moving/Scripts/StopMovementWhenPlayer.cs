@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class StopMovementWhenPlayer : MonoBehaviour {
@@ -7,22 +5,17 @@ public class StopMovementWhenPlayer : MonoBehaviour {
     private ObjectRotator Rotator;
     private ObjectTranslator Translator;
 
-    void Start()
-    {
-        if(gameObject.GetComponent<ObjectRotator>() != null) {
-            Rotator = gameObject.GetComponent<ObjectRotator>();
-        }
-        if(gameObject.GetComponent<ObjectTranslator>() != null) {
-            Translator = gameObject.GetComponent<ObjectTranslator>();
-        }
+    void Start() {
+        Rotator = gameObject.GetComponent<ObjectRotator>();
+        Translator = gameObject.GetComponent<ObjectTranslator>();
     }
 
     void OnCollisionEnter(Collision collision) {
         if (collision.gameObject.name == "PlayerPC") {
-            if (Rotator != null) {
+            if (Rotator) {
                 Rotator.enabled = false;
             }
-            if (Translator != null) {
+            if (Translator) {
                 Translator.enabled = false;
             }
         }
@@ -30,12 +23,13 @@ public class StopMovementWhenPlayer : MonoBehaviour {
 
     void OnCollisionExit(Collision collision) {
         if (collision.gameObject.name == "PlayerPC") {
-            if (Rotator != null) {
+            if (Rotator) {
                 Rotator.enabled = true;
             }
-            if (Translator != null) {
+            if (Translator) {
                 Translator.enabled = true;
             }
         }
     }
+
 }

@@ -1,6 +1,8 @@
+using UnityEngine;
+
 public class ChainedEffects : AbstractEffect {
 
-    public AbstractEffect[] Effects;
+    [SerializeField] private AbstractEffect[] Effects;
 
     private bool _running = false;
 

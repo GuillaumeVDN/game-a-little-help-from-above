@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class EffectInstanciatePrefab : AbstractEffect {
 
-    public GameObject FixedPrefab;
-    public Vector3 FixedPosition;
-    public Quaternion FixedRotation;
+    [SerializeField] private GameObject FixedPrefab;
+    [SerializeField] private Vector3 FixedPosition;
+    [SerializeField] private Quaternion FixedRotation;
 
     public override void Apply(Params parameters, DoneCallback callback = null) {
         var prefab = parameters.GetTargetPrefabOr(FixedPrefab);
