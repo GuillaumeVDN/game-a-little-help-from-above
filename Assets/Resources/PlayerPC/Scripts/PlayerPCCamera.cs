@@ -10,9 +10,9 @@ public class PlayerPCCamera : MonoBehaviour {
     [SerializeField] private float InvisibleBelowDistance = 2.5f;
 
     [Header("References")]
-    [SerializeField] private GameObject CameraHolder;
-    [SerializeField] private GameObject CameraObject;
-    [SerializeField] private GameObject CameraRaycastTarget;
+    [SerializeField] private Transform CameraHolder;
+    [SerializeField] private Transform CameraObject;
+    [SerializeField] private Transform CameraRaycastTarget;
     [SerializeField] private GameObject PlayerModel;
 
     private float _cameraYaw;
@@ -24,7 +24,7 @@ public class PlayerPCCamera : MonoBehaviour {
     private RaycastHit _raycastHit;
 
     void Start() {
-        _initialDistance = CameraObject.transform.localPosition.z;
+        _initialDistance = CameraObject.localPosition.z;
         _playerModelRenderers.AddRange(PlayerModel.GetComponentsInChildren<Renderer>());
 
         Cursor.lockState = CursorLockMode.Locked;
@@ -45,21 +45,21 @@ public class PlayerPCCamera : MonoBehaviour {
         if (cameraPitchDelta != 0f) {
             _cameraPitch += cameraPitchDelta;
             _cameraPitch = Mathf.Clamp(_cameraPitch, -CameraClampY, CameraClampY);
-            CameraHolder.transform.localRotation = Quaternion.Euler(_cameraPitch, 0f, 0f);
+            CameraHolder.localRotation = Quaternion.Euler(_cameraPitch, 0f, 0f);
         }
 
         // maybe bring closer to player to avoid clipping
         var initialLayer = gameObject.layer;
         gameObject.layer = 2;  // ignore raycast
-        var hit = Physics.Linecast(CameraHolder.transform.position, CameraRaycastTarget.transform.position, out _raycastHit);
+        var hit = Physics.Linecast(CameraHolder.position, CameraRaycastTarget.position, out _raycastHit);
         gameObject.layer = initialLayer;
 
         if (hit) {
             var dist = _raycastHit.distance * Mathf.Sign(_initialDistance) * (1 / transform.localScale.z);
-            CameraObject.transform.localPosition = new Vector3(0f, 0f, dist);
+            CameraObject.localPosition = new Vector3(0f, 0f, dist);
             UpdateModelVisibility(Mathf.Abs(dist) >= InvisibleBelowDistance);
         } else {
-            CameraObject.transform.localPosition = new Vector3(0f, 0f, _initialDistance);
+            CameraObject.localPosition = new Vector3(0f, 0f, _initialDistance);
             UpdateModelVisibility(true);
         }
     }
