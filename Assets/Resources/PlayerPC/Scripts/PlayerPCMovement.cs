@@ -17,6 +17,7 @@ public class PlayerPCMovement : MonoBehaviour {
     [SerializeField] private float MaxDampenSpeed = 3f;
     [SerializeField] private float DampenSmoothTime = 0.7f;
     [SerializeField] private float StepSmooth = 2f;
+    [SerializeField] private float SlopeAngleLimit = 30f;
 
     [Header("Air")]
     [SerializeField] private float JumpHeight = 0.3f;
@@ -31,16 +32,20 @@ public class PlayerPCMovement : MonoBehaviour {
     [SerializeField] private GameObject PlayerModel;
     [SerializeField] private Animator Animator;
 
-    public PlayerMovementState State { get; private set; }
-    public DateTime LastGrounded { get; private set; } = DateTime.Now;
-    public DateTime LastJump { get; private set; } = DateTime.Now;
+    private PlayerMovementState _state;
 
-    private float _inAirTimer = 0;
-    private Vector3 _velocityXZ = new();
-    private Vector3 _velocityXZSlope = new();
-    private Vector3 _jumpDampenVelocity = Vector3.zero;
+    private DateTime _lastGrounded = DateTime.Now;
+    private RaycastHit _slopeHit;
+    private bool _isOnSlope;
+    private float _slopeAngle;
     private float _playerHeight;
     private float _stairsRaycastMaxDistance;
+    private Vector3 _velocityXZ = new();
+    private Vector3 _velocityXZSlope = new();
+
+    private DateTime _lastJump = DateTime.Now;
+    private float _inAirTimer = 0;
+    private Vector3 _jumpDampenVelocity = Vector3.zero;
     private BoxCollider _groundColliderComp;
 
     void Start() {
@@ -62,15 +67,15 @@ public class PlayerPCMovement : MonoBehaviour {
         __movingXZ = __inputAxisZ != 0f || __inputAxisX != 0f;
         __move = new();
 
-        DetectGrounded();
+        DetectGroundedAndSlope();
 
         // handle grounded movements
-        if (State == PlayerMovementState.GROUNDED) {
-            bool moved = MoveXZFromInputs();
+        if (_state == PlayerMovementState.GROUNDED) {
+            bool movedFromInputs = MoveXZFromInputs();
 
-            if (MoveFromInput()) {
+            if (JumpFromInput()) {
                 SetAnimation("Jumping");
-            } else if (moved) {
+            } else if (movedFromInputs) {
                 if (!HandleSlope()) {
                     HandleSteps();
                 }
@@ -90,43 +95,46 @@ public class PlayerPCMovement : MonoBehaviour {
             DampenVelocityAndRotateModel();
 
             if (HandleFall()) {
-                if (DelaySince(LastGrounded, 150)) {
+                if (DelaySince(_lastGrounded, 150)) {
                     SetAnimation("Falling");
                 }
             }
         }
     }
 
-    private void DetectGrounded() {
-        if (DelaySince(LastJump, 200)) {  // small delay because of our colliding box
+    private void DetectGroundedAndSlope() {
+        if (DelaySince(_lastJump, 200)) {  // small delay because of our colliding box
             var overlapping = Physics.OverlapBox(GroundCollider.transform.position, _groundColliderComp.bounds.extents, GroundCollider.transform.rotation, GroundMask);
 
             // box overlaps : we're grounded
             if (overlapping.Length > 0) {
-                if (State != PlayerMovementState.GROUNDED) {
-                    State = PlayerMovementState.GROUNDED;
+                if (_state != PlayerMovementState.GROUNDED) {
+                    _state = PlayerMovementState.GROUNDED;
                     _inAirTimer = 0f;
                     _jumpDampenVelocity = Vector3.zero;  // reset dampening
                 }
 
-                LastGrounded = DateTime.Now;
+                _lastGrounded = DateTime.Now;
+
+                _isOnSlope = Physics.Raycast(transform.position, Vector3.down, out _slopeHit, _playerHeight / 2f) && _slopeHit.normal != Vector3.up;
+                _slopeAngle = _isOnSlope ? Vector3.Angle(_slopeHit.normal, Vector3.up) : 0f;
             }
             // not overlap : start falling
             else {
-                if (State == PlayerMovementState.GROUNDED) {
-                    State = PlayerMovementState.FALLING;
+                if (_state == PlayerMovementState.GROUNDED) {
+                    _state = PlayerMovementState.FALLING;
                 }
             }
         }
     }
 
-    private bool MoveFromInput() {
+    private bool JumpFromInput() {
         if (!Input.GetKeyDown(KeyCode.Space)) {
             return false;
         }
 
-        State = PlayerMovementState.JUMPING;
-        LastJump = DateTime.Now;
+        _state = PlayerMovementState.JUMPING;
+        _lastJump = DateTime.Now;
         __move.y = Mathf.Sqrt(-2f * GravityIntensity * JumpHeight);
 
         return true;
@@ -146,13 +154,18 @@ public class PlayerPCMovement : MonoBehaviour {
     }
 
     private bool HandleSlope() {
-        if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit slopeHit, _playerHeight / 2f)) {
-            if (slopeHit.normal != Vector3.up) {
-                _velocityXZSlope = Vector3.ProjectOnPlane(_velocityXZ, slopeHit.normal);
-                __move = _velocityXZSlope;
+        /* if is on slope ensure he can only move up if either
+             (a) the angle is low enough
+             (b) the angle is too high but we're trying to go down */
 
-                return true;
+        if (_isOnSlope) {
+            _velocityXZSlope = Vector3.ProjectOnPlane(_velocityXZ, _slopeHit.normal);
+            if (_slopeAngle <= SlopeAngleLimit || (transform.position + _velocityXZSlope).y < transform.position.y) {
+                __move = _velocityXZSlope;
+            } else {
+                __move = new();
             }
+            return true;
         }
         return false;
     }
@@ -190,7 +203,7 @@ public class PlayerPCMovement : MonoBehaviour {
     }
 
     private bool HandleFall() {
-        if (State == PlayerMovementState.FALLING) {
+        if (_state == PlayerMovementState.FALLING) {
             _inAirTimer += Time.deltaTime;
             Rigidbody.AddForce(transform.forward * LeapingVelocity);  // when running from edge, keep going a bit toward that direction
             Rigidbody.AddForce(Vector3.down * (_inAirTimer * FallingVelocity));
