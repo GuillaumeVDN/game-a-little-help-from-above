@@ -5,7 +5,7 @@ public class TriggerButtonPC : MonoBehaviour {
 
     [Header("Button")]
     [SerializeField] private float TriggerRadius = 0.1f;
-    [SerializeField] private bool ContinuousPress = false;
+    //[SerializeField] private bool ContinuousPress = false;
 
     [Header("Effect")]
     [SerializeField] private AbstractEffect Effect;
