@@ -59,13 +59,15 @@ public class PlayerPCMovement : MonoBehaviour {
     // ... shared variables used in the "Update() + FixedUpdate()" lifecycle subfunctions
     private float __inputAxisZ;
     private float __inputAxisX;
-    private bool __awaitInputJump;
+    private DateTime __lastJumpInput;
     private bool __movingXZ;
     private Vector3 __move;
 
     void Update() {
         // get key down here and process it in FixedUpdate() to be in sync with the physics engine
-        __awaitInputJump = __awaitInputJump || Input.GetKeyDown(KeyCode.Space);
+        if (Input.GetKeyDown(KeyCode.Space)) {
+            __lastJumpInput = DateTime.Now;
+        }
     }
 
     void FixedUpdate() {
@@ -119,7 +121,6 @@ public class PlayerPCMovement : MonoBehaviour {
                     State = PlayerMovementState.GROUNDED;
                     _inAirTimer = 0f;
                     _jumpDampenVelocity = Vector3.zero;  // reset dampening
-                    __awaitInputJump = false;  // reset input since it's not in sync with FixedUpdate()
                 }
 
                 _lastGrounded = DateTime.Now;
@@ -137,7 +138,7 @@ public class PlayerPCMovement : MonoBehaviour {
     }
 
     private bool JumpFromInput() {
-        if (!__awaitInputJump) {
+        if ((DateTime.Now - __lastJumpInput).TotalMilliseconds > 50) {
             return false;
         }
 
