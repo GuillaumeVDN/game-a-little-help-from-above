@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: -7873193818243576911}
   - component: {fileID: -2402046755352258714}
   - component: {fileID: -2371463036769558272}
+  - component: {fileID: -6906750487726503932}
   m_Layer: 10
   m_Name: CubeWhitePhysics
   m_TagString: Untagged
@@ -222,3 +223,15 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   interactable: {fileID: 0}
+--- !u!114 &-6906750487726503932
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8410282792056928250}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc51951413c17d2419b9c6f22b1540e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

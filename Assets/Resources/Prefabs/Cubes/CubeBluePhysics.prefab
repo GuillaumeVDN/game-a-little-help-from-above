@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 344612052103293838}
   - component: {fileID: 7614216686700487592}
   - component: {fileID: -6758838041385240544}
+  - component: {fileID: 717913516686375849}
   m_Layer: 8
   m_Name: CubeBluePhysics
   m_TagString: Untagged
@@ -114,3 +115,15 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &717913516686375849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8410282792056928250}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc51951413c17d2419b9c6f22b1540e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
