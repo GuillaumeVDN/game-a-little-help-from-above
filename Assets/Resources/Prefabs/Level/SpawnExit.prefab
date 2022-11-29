@@ -51,6 +51,8 @@ MonoBehaviour:
   <CurrentCheckpoint>k__BackingField:
     <Point>k__BackingField: {fileID: 0}
     <AlreadyActivated>k__BackingField: 0
+    <AssociatedObjects>k__BackingField: []
+  ResetDelaySeconds: 5
 --- !u!114 &708727061957151799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -65,6 +67,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PlayerPrefab: {fileID: 7709257181168753790, guid: 10965fde9cf8074428e59a8ea518aeb3, type: 3}
   SpawnPoint: {fileID: 789994738588993729}
+  InitialCheckpoint:
+    <Point>k__BackingField: {fileID: 789994738588993729}
+    <AlreadyActivated>k__BackingField: 1
+    <AssociatedObjects>k__BackingField: []
 --- !u!1 &3910384586093805654
 GameObject:
   m_ObjectHideFlags: 0

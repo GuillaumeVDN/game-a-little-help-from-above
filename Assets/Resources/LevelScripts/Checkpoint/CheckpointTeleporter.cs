@@ -10,16 +10,8 @@ public class CheckpointTeleporter : MonoBehaviour {
 
     void OnTriggerEnter(Collider other) {
         if (other.gameObject.name == "PlayerPC") {
-            RespawnPlayer(other.gameObject);
+            _checkpointManager.ResetCheckpoint(true, false);
         }
-    }
-
-    public void RespawnPlayer(GameObject player) {
-        var point = _checkpointManager.CurrentCheckpoint.Point.transform;
-        var rot = point.rotation;
-
-        player.transform.SetPositionAndRotation(point.position, rot);
-        player.GetComponent<PlayerPCCamera>().SetRotation(rot);
     }
 
 }
