@@ -833,84 +833,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1710255489339678898, guid: 6206ac879bf63df4c9c86ecd4b895357, type: 3}
   m_PrefabInstance: {fileID: 558040965}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &569800409
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    m_TransformParent: {fileID: 1432196079}
-    m_Modifications:
-    - target: {fileID: 841378421573502016, guid: b31cc93c28afc434bb00844df78e4a08, type: 3}
-      propertyPath: m_IsTrigger
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1286599522068450819, guid: b31cc93c28afc434bb00844df78e4a08, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2376639274415116981, guid: b31cc93c28afc434bb00844df78e4a08, type: 3}
-      propertyPath: m_Name
-      value: Trampoline
-      objectReference: {fileID: 0}
-    - target: {fileID: 3508372339267538263, guid: b31cc93c28afc434bb00844df78e4a08, type: 3}
-      propertyPath: m_RootOrder
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3508372339267538263, guid: b31cc93c28afc434bb00844df78e4a08, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -2.132
-      objectReference: {fileID: 0}
-    - target: {fileID: 3508372339267538263, guid: b31cc93c28afc434bb00844df78e4a08, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 6.516
-      objectReference: {fileID: 0}
-    - target: {fileID: 3508372339267538263, guid: b31cc93c28afc434bb00844df78e4a08, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -15.68
-      objectReference: {fileID: 0}
-    - target: {fileID: 3508372339267538263, guid: b31cc93c28afc434bb00844df78e4a08, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3508372339267538263, guid: b31cc93c28afc434bb00844df78e4a08, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3508372339267538263, guid: b31cc93c28afc434bb00844df78e4a08, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3508372339267538263, guid: b31cc93c28afc434bb00844df78e4a08, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3508372339267538263, guid: b31cc93c28afc434bb00844df78e4a08, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3508372339267538263, guid: b31cc93c28afc434bb00844df78e4a08, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3508372339267538263, guid: b31cc93c28afc434bb00844df78e4a08, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6589166586529013812, guid: b31cc93c28afc434bb00844df78e4a08, type: 3}
-      propertyPath: Multiplier
-      value: 1.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6589166586529013812, guid: b31cc93c28afc434bb00844df78e4a08, type: 3}
-      propertyPath: MinVelocity
-      value: 0.5
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: b31cc93c28afc434bb00844df78e4a08, type: 3}
---- !u!4 &569800410 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3508372339267538263, guid: b31cc93c28afc434bb00844df78e4a08, type: 3}
-  m_PrefabInstance: {fileID: 569800409}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &572182217
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2382,6 +2304,69 @@ Transform:
   m_Father: {fileID: 2038060858}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1326755421
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 1432196079}
+    m_Modifications:
+    - target: {fileID: 3832207832711494546, guid: cca9904fa40208b43b2f576ad7bb58fe, type: 3}
+      propertyPath: m_RootOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3832207832711494546, guid: cca9904fa40208b43b2f576ad7bb58fe, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.1653402
+      objectReference: {fileID: 0}
+    - target: {fileID: 3832207832711494546, guid: cca9904fa40208b43b2f576ad7bb58fe, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 6.507
+      objectReference: {fileID: 0}
+    - target: {fileID: 3832207832711494546, guid: cca9904fa40208b43b2f576ad7bb58fe, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -15.727175
+      objectReference: {fileID: 0}
+    - target: {fileID: 3832207832711494546, guid: cca9904fa40208b43b2f576ad7bb58fe, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3832207832711494546, guid: cca9904fa40208b43b2f576ad7bb58fe, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3832207832711494546, guid: cca9904fa40208b43b2f576ad7bb58fe, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3832207832711494546, guid: cca9904fa40208b43b2f576ad7bb58fe, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3832207832711494546, guid: cca9904fa40208b43b2f576ad7bb58fe, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3832207832711494546, guid: cca9904fa40208b43b2f576ad7bb58fe, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3832207832711494546, guid: cca9904fa40208b43b2f576ad7bb58fe, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5872614327440242547, guid: cca9904fa40208b43b2f576ad7bb58fe, type: 3}
+      propertyPath: m_Name
+      value: Trampoline
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: -709519466778724320, guid: cca9904fa40208b43b2f576ad7bb58fe, type: 3}
+  m_SourcePrefab: {fileID: 100100000, guid: cca9904fa40208b43b2f576ad7bb58fe, type: 3}
+--- !u!4 &1326755422 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3832207832711494546, guid: cca9904fa40208b43b2f576ad7bb58fe, type: 3}
+  m_PrefabInstance: {fileID: 1326755421}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1334332667
 GameObject:
   m_ObjectHideFlags: 0
@@ -2762,7 +2747,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 569800410}
+  - {fileID: 1326755422}
   m_Father: {fileID: 2038060858}
   m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

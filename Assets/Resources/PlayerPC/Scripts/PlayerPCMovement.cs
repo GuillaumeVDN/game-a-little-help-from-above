@@ -32,9 +32,8 @@ public class PlayerPCMovement : MonoBehaviour {
     [SerializeField] private GameObject PlayerModel;
     [SerializeField] private Animator Animator;
 
-    [Header("State")]
-    [SerializeField] private PlayerMovementState State;
-    [SerializeField] private bool IsOnSlope;
+    public PlayerMovementState State { get; private set; }
+    public bool IsOnSlope { get; private set; }
 
     private DateTime _lastGrounded = DateTime.Now;
     private RaycastHit _slopeHit;
@@ -45,6 +44,8 @@ public class PlayerPCMovement : MonoBehaviour {
     private Vector3 _velocityXZSlope = new();
 
     private DateTime _lastJump = DateTime.Now;
+    public DateTime LastLanding { get; private set; } = DateTime.Now;
+    public float VelocityYBeforeLastLanding { get; private set; } = 0f;
     private float _inAirTimer = 0;
     private Vector3 _jumpDampenVelocity = Vector3.zero;
     private BoxCollider _groundColliderComp;
@@ -121,6 +122,9 @@ public class PlayerPCMovement : MonoBehaviour {
                     State = PlayerMovementState.GROUNDED;
                     _inAirTimer = 0f;
                     _jumpDampenVelocity = Vector3.zero;  // reset dampening
+
+                    LastLanding = DateTime.Now;
+                    VelocityYBeforeLastLanding = Rigidbody.velocity.y;
                 }
 
                 _lastGrounded = DateTime.Now;
@@ -228,7 +232,11 @@ public class PlayerPCMovement : MonoBehaviour {
         }
     }
 
-    private bool DelaySince(DateTime date, long delayMillis) {
+    public void AddForceY(float y) {
+        Rigidbody.AddForce(Vector3.up * y);
+    }
+
+    private static bool DelaySince(DateTime date, double delayMillis) {
         return (DateTime.Now - date).TotalMilliseconds >= delayMillis;
     }
 

@@ -3,19 +3,20 @@ using UnityEngine;
 
 public class Trampoline : MonoBehaviour {
 
-    /*
-    [SerializeField] private float Multiplier = 1.1f;
-    [SerializeField] private float MinVelocity = 2.5f;
-    [SerializeField] private float LandingTimeTreshold = 250f;
+    [SerializeField] private float Velocity = 60f;
+    [SerializeField] private double LandingTimeTreshold = 50d;
 
-    void OnTriggerStay(Collider other) {
-        var mov = other.gameObject.GetComponent<PlayerPCMovement>();
-        if (mov && mov.VelocityY < 0f) {
-            var diff = (DateTime.Now - mov.LastLanding).TotalMilliseconds;
-            if (diff < LandingTimeTreshold) {
-                mov.VelocityY = Mathf.Max(-mov.VelocityY * Multiplier, MinVelocity);
+    void OnTriggerEnter(Collider other) {
+        if (other.gameObject.name == "PlayerPC") {
+            var mov = other.gameObject.GetComponent<PlayerPCMovement>();
+            if (!DelaySince(mov.LastLanding, LandingTimeTreshold) && (mov.VelocityYBeforeLastLanding < 0f)) {
+                mov.AddForceY(Velocity);
             }
         }
-    }*/
+    }
+
+    private static bool DelaySince(DateTime date, double delayMillis) {
+        return (DateTime.Now - date).TotalMilliseconds >= delayMillis;
+    }
 
 }
