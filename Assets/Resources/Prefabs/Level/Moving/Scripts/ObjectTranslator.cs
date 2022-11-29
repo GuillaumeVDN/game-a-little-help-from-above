@@ -5,7 +5,7 @@ public class ObjectTranslator : MonoBehaviour {
     [SerializeField] private GameObject ObjectToTranslate;
     [SerializeField] private Transform StartPoint;
     [SerializeField] private Transform EndPoint;
-    [SerializeField] private CrankRotation CrankRotation;
+    [SerializeField] private MovementOutput MovementOutput;
     [SerializeField] private float Gain = 1;
     [SerializeField] private RotationAxis TranslationAxis;
 
@@ -32,7 +32,7 @@ public class ObjectTranslator : MonoBehaviour {
     }
 
     void Update() {
-        float increment = CrankRotation.Step * _translateSpeed * Gain;
+        float increment = MovementOutput.Step * _translateSpeed * Gain;
         switch (TranslationAxis) {
             case RotationAxis.XAxis:
                 if (ObjectToTranslate.transform.position.x + increment > _startPosition.x && ObjectToTranslate.transform.position.x + increment < _endPosition.x) {
