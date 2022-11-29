@@ -9,7 +9,7 @@ public enum RotationAxis {
 public class ObjectRotator : MonoBehaviour {
 
     [SerializeField] private GameObject ObjectToRotate;
-    [SerializeField] private CrankRotation CrankRotation;
+    [SerializeField] private MovementOutput MovementOutput;
     [SerializeField] private float Gain = 1;
     [SerializeField] private RotationAxis RotationAxis;
 
@@ -17,13 +17,13 @@ public class ObjectRotator : MonoBehaviour {
     {
         switch (RotationAxis) {
             case RotationAxis.XAxis:
-                ObjectToRotate.transform.Rotate(CrankRotation.Step * 360 * Gain, 0, 0);
+                ObjectToRotate.transform.Rotate(MovementOutput.Step * 360 * Gain, 0, 0);
                 break;
             case RotationAxis.YAxis:
-                ObjectToRotate.transform.Rotate(0, CrankRotation.Step * 360 * Gain, 0);
+                ObjectToRotate.transform.Rotate(0, MovementOutput.Step * 360 * Gain, 0);
                 break;
             default: //Z axis
-                ObjectToRotate.transform.Rotate(0, 0, CrankRotation.Step * 360 * Gain);
+                ObjectToRotate.transform.Rotate(0, 0, MovementOutput.Step * 360 * Gain);
                 break;
         }
     }

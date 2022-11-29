@@ -1,11 +1,11 @@
 using UnityEngine;
 using Valve.VR.InteractionSystem;
 
-public class CrankRotation : MonoBehaviour {
+public class CrankRotation : MovementOutput {
 
     [SerializeField] private LinearMapping LinearMapping;
-    [field: SerializeField] public float TotalValue { get; private set; } = 0;  // gives number of rotations done by the crank, can be negative
-    [field: SerializeField] public float Step { get; set; }  // gives frame by frame rotation increment of the crank
+    //[field: SerializeField] public float TotalValue { get; private set; } = 0;  // gives number of rotations done by the crank, can be negative
+    //[field: SerializeField] public float Step { get; set; }  // gives frame by frame rotation increment of the crank
     [SerializeField] private float MaxStep = 0.6f;
 
     private float _lastValue;
