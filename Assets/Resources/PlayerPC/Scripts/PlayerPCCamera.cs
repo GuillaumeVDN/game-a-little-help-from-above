@@ -72,8 +72,11 @@ public class PlayerPCCamera : MonoBehaviour {
     }
 
     public void SetRotation(Quaternion rotation) {
-        PlayerModel.transform.rotation = rotation;
         _cameraYaw = rotation.eulerAngles.y;
+        _cameraPitch = rotation.eulerAngles.x;
+
+        PlayerModel.transform.rotation = Quaternion.Euler(0f, _cameraYaw, 0f);
+        CameraHolder.localRotation = Quaternion.Euler(_cameraPitch, 0f, 0f);
     }
 
 }
