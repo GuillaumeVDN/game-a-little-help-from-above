@@ -10,12 +10,15 @@ public class PlayerPCPickUp : MonoBehaviour {
     //[SerializeField] private float HoldHeight = 0.5f;
     //[SerializeField] private float HoldDistance = 0.5f;
 
-    private Transform _originalParent;
     private Transform _pickedUpObject;
+    private Transform _originalParent;
     private Transform _originalPickUpPoint;
+    private int _originalLayer;
+    private int _layerIntangible;
 
     void Start() {
         _originalPickUpPoint = PickUpPoint;
+        _layerIntangible = LayerMask.NameToLayer("Intangible");
     }
 
     void Update() {
@@ -25,15 +28,20 @@ public class PlayerPCPickUp : MonoBehaviour {
             if (obj != null) {
                 _pickedUpObject = obj.transform;
                 _originalParent = _pickedUpObject.parent;
+                _originalLayer = _pickedUpObject.gameObject.layer;
+
+                _pickedUpObject.gameObject.layer = _layerIntangible;
                 _pickedUpObject.SetParent(PickUpPoint);
                 _pickedUpObject.position = PickUpPoint.position;
                 _pickedUpObject.GetComponent<Rigidbody>().isKinematic = true;
             }
         }
         else if (Input.GetButtonUp("PickUp") && _pickedUpObject != null) {
+            _pickedUpObject.gameObject.layer = _originalLayer;
             _pickedUpObject.SetParent(_originalParent);
             _pickedUpObject.GetComponent<Rigidbody>().isKinematic = false;
             _pickedUpObject = null;
+
             PickUpPoint.position = _originalPickUpPoint.position;
         }
     }
