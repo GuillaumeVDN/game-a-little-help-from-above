@@ -8,9 +8,10 @@ public class TriggerPressurePlate : MonoBehaviour {
     [SerializeField] private float PressYMin = 0f;
     [SerializeField] private float PressYMax = 0.0065f;
 
-    [Header("Effect")]
-    [SerializeField] private AbstractEffect Effect;
-    [SerializeField] private bool OnlyOnEnter = false;
+    [Header("Effects")]
+    [SerializeField] private AbstractEffect EffectOnEnter;
+    [SerializeField] private AbstractEffect EffectOnStay;
+    [SerializeField] private AbstractEffect EffectOnExit;
 
     private Transform _press;
     private List<GameObject> _objects = new();
@@ -23,22 +24,23 @@ public class TriggerPressurePlate : MonoBehaviour {
 
     void OnTriggerEnter(Collider other) {
         _objects.Add(other.gameObject);
-        if (_objects.Count == 1) {  // only apply on enter for first object
-            Effect.Apply();
+        if (EffectOnEnter && _objects.Count == 1) {  // only apply on enter for first object
+            EffectOnEnter.Apply();
             StopAllCoroutines();
             StartCoroutine(AnimatePressDown());
         }
     }
 
     void OnTriggerStay(Collider other) {
-        if (!OnlyOnEnter && other.gameObject == _objects[0]) {  // only tick once when multiple objects
-            Effect.Apply();
+        if (EffectOnStay && other.gameObject == _objects[0]) {  // only tick once when multiple objects
+            EffectOnStay.Apply();
         }
     }
 
     void OnTriggerExit(Collider other) {
         _objects.Remove(other.gameObject);
-        if (_objects.Count == 0) {
+        if (EffectOnExit && _objects.Count == 0) {
+            EffectOnExit.Apply();
             StopAllCoroutines();
             StartCoroutine(AnimatePressUp());
         }
