@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-[System.Serializable]
+[Serializable]
 public class CheckpointManager : MonoBehaviour {
 
     [field: SerializeField] public Checkpoint CurrentCheckpoint { get; set; }
@@ -31,17 +31,20 @@ public class CheckpointManager : MonoBehaviour {
 
             playerPC.transform.SetPositionAndRotation(point.position, rot);
             playerPC.GetComponent<PlayerPCCamera>().SetRotation(rot);
+
+            // reset grabbed objects
+            var pickup = playerPC.GetComponent<PlayerPCPickUp>();
+            var releasedData = pickup.ReleaseObject()?.GetComponent<ObjectCheckpointData>();
+            if (releasedData) {
+                releasedData.ResetPositionAndRotation();
+            }
         }
 
         // teleport objects
         if (resetObjects) {
             var datas = FindObjectsOfType<ObjectCheckpointData>();
             foreach (var data in datas) {
-                data.gameObject.transform.SetPositionAndRotation(data.InitialPosition, data.InitialRotation);
-                var rb = data.gameObject.GetComponent<Rigidbody>();
-                if (rb) {
-                    rb.velocity = new();
-                }
+                data.ResetPositionAndRotation();
             }
         }
     }

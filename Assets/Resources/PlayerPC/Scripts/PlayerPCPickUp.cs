@@ -26,24 +26,41 @@ public class PlayerPCPickUp : MonoBehaviour {
             var colliders = Physics.OverlapSphere(gameObject.transform.position, PickUpRadius, PickUpMasks);
             var obj = colliders.FirstOrDefault(c => c.GetComponent<PCGrabbable>() != null);
             if (obj != null) {
-                _pickedUpObject = obj.transform;
-                _originalParent = _pickedUpObject.parent;
-                _originalLayer = _pickedUpObject.gameObject.layer;
-
-                _pickedUpObject.gameObject.layer = _layerIntangible;
-                _pickedUpObject.SetParent(PickUpPoint);
-                _pickedUpObject.position = PickUpPoint.position;
-                _pickedUpObject.GetComponent<Rigidbody>().isKinematic = true;
+                PickupObject(obj.gameObject);
             }
         }
-        else if (Input.GetButtonUp("PickUp") && _pickedUpObject != null) {
-            _pickedUpObject.gameObject.layer = _originalLayer;
-            _pickedUpObject.SetParent(_originalParent);
-            _pickedUpObject.GetComponent<Rigidbody>().isKinematic = false;
-            _pickedUpObject = null;
-
-            PickUpPoint.position = _originalPickUpPoint.position;
+        else if (Input.GetButtonUp("PickUp")) {
+            ReleaseObject();
         }
+    }
+
+    public void PickupObject(GameObject obj) {
+        _pickedUpObject = obj.transform;
+        _originalParent = _pickedUpObject.parent;
+        _originalLayer = _pickedUpObject.gameObject.layer;
+
+        _pickedUpObject.gameObject.layer = _layerIntangible;
+        _pickedUpObject.SetParent(PickUpPoint);
+        _pickedUpObject.position = PickUpPoint.position;
+        _pickedUpObject.GetComponent<Rigidbody>().isKinematic = true;
+    }
+
+    public Transform ReleaseObject() {
+        if (_pickedUpObject == null) {
+            return null;
+        }
+
+        var obj = _pickedUpObject;
+        _pickedUpObject = null;
+
+        var rb = obj.GetComponent<Rigidbody>();
+        obj.gameObject.layer = _originalLayer;
+        obj.SetParent(_originalParent);
+        rb.isKinematic = false;
+        rb.velocity = new();
+
+        PickUpPoint.position = _originalPickUpPoint.position;
+        return obj;
     }
 
 }

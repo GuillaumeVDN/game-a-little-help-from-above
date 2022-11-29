@@ -10,4 +10,12 @@ public class ObjectCheckpointData : MonoBehaviour {
         InitialRotation = transform.rotation;
     }
 
+    public void ResetPositionAndRotation() {
+        transform.SetPositionAndRotation(InitialPosition, InitialRotation);
+        var rb = GetComponent<Rigidbody>();
+        if (rb) {
+            rb.velocity = new();
+        }
+    }
+
 }
