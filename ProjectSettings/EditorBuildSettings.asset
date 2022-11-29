@@ -4,7 +4,13 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level 1.unity
+    guid: e3eed350179c83149a6d9f3ec0371582
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level 2.unity
+    guid: 85e9b0fd8276211479706846aaf4742a
   m_configObjects:
     Unity.XR.OpenVR.Settings: {fileID: 11400000, guid: 3430d957be559fe49bdad224009d1ccb, type: 2}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 669a2b66466bd654aa4f391d6ac2b58b, type: 2}

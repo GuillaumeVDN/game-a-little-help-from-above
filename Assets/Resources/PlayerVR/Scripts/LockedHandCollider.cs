@@ -7,12 +7,14 @@ public class LockedHandCollider : MonoBehaviour {
     private VRHandLocker _locker;
 
     void Start() {
-        _locker = GameObject.Find((IsRight ? "Right" : "Left") + "Hand").GetComponent<VRHandLocker>();
+        _locker = GameObject.Find((IsRight ? "Right" : "Left") + "Hand")?.GetComponent<VRHandLocker>();
     }
 
     void OnCollisionEnter(Collision collision) {
-        if (collision.collider.gameObject.name == "PlayerPC") {
-            _locker.IsAllowed = false;
+        if (_locker) {  // null when testing without VR
+            if (collision.collider.gameObject.name == "PlayerPC") {
+                _locker.IsAllowed = false;
+            }
         }
     }
 
