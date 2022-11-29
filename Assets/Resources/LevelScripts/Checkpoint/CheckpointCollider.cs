@@ -7,7 +7,7 @@ public class CheckpointCollider : MonoBehaviour {
     private CheckpointManager _checkpointManager;
 
     void Start() {
-        _checkpointManager = GameObject.Find("SpawnExit").GetComponent<CheckpointManager>();
+        _checkpointManager = FindObjectOfType<CheckpointManager>();
     }
 
     void OnCollisionEnter(Collision collision) {

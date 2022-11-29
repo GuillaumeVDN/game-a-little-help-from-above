@@ -9,7 +9,7 @@ public class Spawner : MonoBehaviour {
     private CheckpointManager _checkpointManager;
 
     void Start() {
-        _checkpointManager = GameObject.Find("SpawnExit").GetComponent<CheckpointManager>();
+        _checkpointManager = FindObjectOfType<CheckpointManager>();
         _checkpointManager.CurrentCheckpoint = InitialCheckpoint;
 
         GameObject player = Instantiate(PlayerPrefab, transform);
