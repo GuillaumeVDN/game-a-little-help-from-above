@@ -9,10 +9,16 @@ public class VRHandLocker : MonoBehaviour {
     [Header("Hand")]
     [SerializeField] private string PathWristRight = "RightRenderModel Slim(Clone)/vr_glove_right_model_slim(Clone)/slim_r/Root/wrist_r";
     [SerializeField] private string PathWristLeft = "LeftRenderModel Slim(Clone)/vr_glove_left_model_slim(Clone)/slim_l/Root/wrist_r";
+    [SerializeField] private string PathRendererRight = "RightRenderModel Slim(Clone)/vr_glove_right_model_slim(Clone)/slim_r/vr_glove_right_slim";
+    [SerializeField] private string PathRendererLeft = "LeftRenderModel Slim(Clone)/vr_glove_left_model_slim(Clone)/slim_l/Root/vr_glove_left_slim";
     [SerializeField] private GameObject LockedHandPrefab;
     [SerializeField] private bool IsRight;
+
+    [Header("Lock Fail")]
     [SerializeField] private Material LockFailMaterial;
-    [SerializeField] private float ColorChangeTime = 1f;
+    [SerializeField] private float ColorChangeTime = 5f;
+    [SerializeField] private Renderer HandRenderer;
+    [SerializeField] private Material OriginalMaterial;
 
     [Header("Input")]
     [SerializeField] private SteamVR_Action_Boolean LockInput;
@@ -23,15 +29,16 @@ public class VRHandLocker : MonoBehaviour {
     private int _layerIntangible;
     private Renderer _renderer;
 
-    private Material _originalMaterial;
     private float _currentChangeTime = 0f;
     private bool _animatingFail = false;
 
     void Start() {
         _layerPlayerVR = LayerMask.NameToLayer("PlayerVR");
         _layerIntangible = LayerMask.NameToLayer("Intangible");
-        _renderer = gameObject.GetComponent<Renderer>();
-        _originalMaterial = _renderer.material;
+    }
+
+    void Awake() {
+        
     }
 
     void Update() {
@@ -74,9 +81,10 @@ public class VRHandLocker : MonoBehaviour {
 
     private IEnumerator HandLockFailColorChange() {
         _animatingFail = true;
-        while(_currentChangeTime < ColorChangeTime) {
+        _renderer = transform.Find(IsRight ? PathRendererRight : PathRendererLeft).GetComponentInChildren<Renderer>();
+        while (_currentChangeTime < ColorChangeTime) {
             _currentChangeTime += Time.deltaTime;
-            _renderer.material.Lerp(LockFailMaterial, _originalMaterial, _currentChangeTime);
+            _renderer.material.Lerp(LockFailMaterial, OriginalMaterial, _currentChangeTime);
             yield return null;
         }
         _currentChangeTime = 0f;
