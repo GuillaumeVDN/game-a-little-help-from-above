@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 using Valve.VR;
@@ -10,6 +11,8 @@ public class VRHandLocker : MonoBehaviour {
     [SerializeField] private string PathWristLeft = "LeftRenderModel Slim(Clone)/vr_glove_left_model_slim(Clone)/slim_l/Root/wrist_r";
     [SerializeField] private GameObject LockedHandPrefab;
     [SerializeField] private bool IsRight;
+    [SerializeField] private Material LockFailMaterial;
+    [SerializeField] private float ColorChangeTime = 1f;
 
     [Header("Input")]
     [SerializeField] private SteamVR_Action_Boolean LockInput;
@@ -18,10 +21,17 @@ public class VRHandLocker : MonoBehaviour {
     public bool IsAllowed { get; set; } = true;
     private int _layerPlayerVR;
     private int _layerIntangible;
+    private Renderer _renderer;
+
+    private Material _originalMaterial;
+    private float _currentChangeTime = 0f;
+    private bool _animatingFail = false;
 
     void Start() {
         _layerPlayerVR = LayerMask.NameToLayer("PlayerVR");
         _layerIntangible = LayerMask.NameToLayer("Intangible");
+        _renderer = gameObject.GetComponent<Renderer>();
+        _originalMaterial = _renderer.material;
     }
 
     void Update() {
@@ -33,6 +43,8 @@ public class VRHandLocker : MonoBehaviour {
 
                 // disable hand collider while locked hand exists
                 SetHandColliderEnabled(false);
+            } else if(!_animatingFail) {
+                StartCoroutine(HandLockFailColorChange());
             }
         } else if (LockInput.stateUp) {
             // destroy locked hand
@@ -60,4 +72,14 @@ public class VRHandLocker : MonoBehaviour {
         }
     }
 
+    private IEnumerator HandLockFailColorChange() {
+        _animatingFail = true;
+        while(_currentChangeTime < ColorChangeTime) {
+            _currentChangeTime += Time.deltaTime;
+            _renderer.material.Lerp(LockFailMaterial, _originalMaterial, _currentChangeTime);
+            yield return null;
+        }
+        _currentChangeTime = 0f;
+        _animatingFail = false;
+    }
 }
