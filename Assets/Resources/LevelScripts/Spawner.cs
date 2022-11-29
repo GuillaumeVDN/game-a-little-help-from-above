@@ -12,8 +12,9 @@ public class Spawner : MonoBehaviour {
         _checkpointManager = FindObjectOfType<CheckpointManager>();
         _checkpointManager.CurrentCheckpoint = InitialCheckpoint;
 
-        GameObject player = Instantiate(PlayerPrefab, transform);
+        GameObject player = Instantiate(PlayerPrefab, SpawnPoint);
         player.name = "PlayerPC";
+        player.GetComponent<PlayerPCCamera>().SetRotation(SpawnPoint.rotation);  // set proper rotation for model and camera
     }
 
 }
