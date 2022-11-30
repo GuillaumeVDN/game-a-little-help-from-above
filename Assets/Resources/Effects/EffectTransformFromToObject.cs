@@ -1,11 +1,12 @@
 using System.Collections;
+using System.Linq;
 using UnityEngine;
 
 public class EffectTransformFromToObject : AbstractEffect {
 
     [SerializeField] private Transform TargetObject;
-    [SerializeField] private EffectTransformFromToObjectCollider PauseIfCollider;
     [SerializeField] private float Speed = 0.01f;
+    [SerializeField] private LayerMask PauseIfCollideMask;
 
     [Header("Position")]
     [SerializeField] private bool TransformPosition;
@@ -20,10 +21,12 @@ public class EffectTransformFromToObject : AbstractEffect {
     [SerializeField] private Vector3 RotationEnd;
 
     private bool _running = false;
+    private Collider[] _targetObjectColliders;
 
     public override void Apply(DoneCallback callback = null) {
         if (_running) return;
         _running = true;
+        _targetObjectColliders = TargetObject.GetComponentsInChildren<Collider>();
 
         StartCoroutine(Run(callback));
     }
@@ -55,8 +58,9 @@ public class EffectTransformFromToObject : AbstractEffect {
         if (TransformRotation) TargetObject.rotation = startRot;
 
         // move
+        Debug.Log("Mask " + PauseIfCollideMask + " = " + ((int)PauseIfCollideMask));
         for (var curr = 0f; curr < target;) {
-            if (PauseIfCollider == null || PauseIfCollider.Colliding.Count == 0) {
+            if (PauseIfCollideMask == 0 || !IsColliding()) {
                 var t = curr / target;
                 if (TransformPosition) TargetObject.position = Vector3.Lerp(startPos, endPos, t);
                 if (TransformRotation) TargetObject.rotation = Quaternion.Lerp(startRot, endRot, t);
@@ -79,6 +83,20 @@ public class EffectTransformFromToObject : AbstractEffect {
         _running = false;
 
         StopAllCoroutines();
+    }
+
+    private bool IsColliding() {
+        foreach (var collider in _targetObjectColliders) {
+            if (collider is BoxCollider) {
+                var box = collider as BoxCollider;
+                var overlap = Physics.OverlapBox(box.transform.position, box.bounds.extents, box.transform.rotation, PauseIfCollideMask);
+                if (overlap.Length != 0) {
+                    return true;
+                }
+            }
+            // TODO : other colliders
+        }
+        return false;
     }
 
     private static float TargetRot(float angle) {
