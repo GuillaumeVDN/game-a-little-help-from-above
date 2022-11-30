@@ -14,14 +14,14 @@ public class EffectMoveObject : AbstractEffect {
         if (_running) return;
         _running = true;
 
-        var position = StartPosition;
-        if (position != null) {
-            obj.transform.position = position;
+        var start = StartPosition;
+        if (start != null) {
+            TargetObject.transform.position = start;
         } else {
-            position = obj.transform.position;
+            start = TargetObject.transform.position;
         }
 
-        StartCoroutine(Run(obj, position, positionB, callback));
+        StartCoroutine(Run(TargetObject, start, EndPosition, callback));
     }
 
     private IEnumerator Run(GameObject obj, Vector3 position, Vector3 positionB, DoneCallback callback = null) {

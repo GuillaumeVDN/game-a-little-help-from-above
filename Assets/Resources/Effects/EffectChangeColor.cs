@@ -11,7 +11,7 @@ public class EffectChangeColor : AbstractEffect {
         callback?.Invoke(Result.Empty);
     }
 
-    private static void ApplyRec(GameObject obj) {
+    private void ApplyRec(GameObject obj) {
         var renderer = obj.GetComponent<Renderer>();
         if (renderer) {
             renderer.material = Material;
