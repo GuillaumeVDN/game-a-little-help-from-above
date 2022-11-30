@@ -58,7 +58,6 @@ public class EffectTransformFromToObject : AbstractEffect {
         if (TransformRotation) TargetObject.rotation = startRot;
 
         // move
-        Debug.Log("Mask " + PauseIfCollideMask + " = " + ((int)PauseIfCollideMask));
         for (var curr = 0f; curr < target;) {
             if (PauseIfCollideMask == 0 || !IsColliding()) {
                 var t = curr / target;
