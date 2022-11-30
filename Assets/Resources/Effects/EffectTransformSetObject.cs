@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EffectTeleportObject : AbstractEffect {
+public class EffectTransformSetObject : AbstractEffect {
 
     [SerializeField] private GameObject TargetObject;
     [SerializeField] private Vector3 Position;

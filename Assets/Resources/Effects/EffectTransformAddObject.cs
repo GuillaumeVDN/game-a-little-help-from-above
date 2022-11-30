@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EffectAddTransformObject : AbstractEffect {
+public class EffectTransformAddObject : AbstractEffect {
 
     [SerializeField] private GameObject TargetObject;
     [SerializeField] private Vector3 PositionAdd;
