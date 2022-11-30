@@ -703,6 +703,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1710255489339678898, guid: c04e209a50a2de44ebe2339783385683, type: 3}
   m_PrefabInstance: {fileID: 546759519}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &546759521 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8410282792056928250, guid: c04e209a50a2de44ebe2339783385683, type: 3}
+  m_PrefabInstance: {fileID: 546759519}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &551889299
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1798,11 +1803,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   TargetObject: {fileID: 264398581}
+  Speed: 0.01
+  TransformPosition: 0
   LocalPositionStart: {x: 0, y: 0, z: 0}
   LocalPositionEnd: {x: 0, y: 0, z: 0}
+  TransformRotation: 1
   RotationStart: {x: 0, y: 0, z: 0}
   RotationEnd: {x: 45, y: 45, z: 45}
-  Speed: 0.01
 --- !u!1001 &1051748505
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2030,9 +2037,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 032f739f3499520469e51630977eb95d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  TargetObject: {fileID: 0}
+  TargetObject: {fileID: 546759521}
   PositionAdd: {x: 0, y: 0, z: 0}
-  RotationAdd: {x: 0, y: 0, z: 0, w: 0}
+  RotationAdd: {x: 0, y: 5, z: 0}
 --- !u!114 &1071694135
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2045,9 +2052,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2df18f3103954044897362c546f6f97e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  TargetObject: {fileID: 0}
-  Position: {x: 0, y: 0, z: 0}
-  Rotation: {x: 0, y: 0, z: 0, w: 0}
+  TargetObject: {fileID: 546759520}
+  SetPosition: 0
+  TargetPosition: {x: 0, y: 0, z: 0}
+  SetRotation: 1
+  TargetRotation: {x: 0, y: 0, z: 0}
 --- !u!1001 &1131445377
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2296,7 +2305,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8466382414503706668, guid: 10965fde9cf8074428e59a8ea518aeb3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.458
+      value: -2.23
       objectReference: {fileID: 0}
     - target: {fileID: 8466382414503706668, guid: 10965fde9cf8074428e59a8ea518aeb3, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2304,11 +2313,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8466382414503706668, guid: 10965fde9cf8074428e59a8ea518aeb3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -12.778
+      value: -12.621
       objectReference: {fileID: 0}
     - target: {fileID: 8466382414503706668, guid: 10965fde9cf8074428e59a8ea518aeb3, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.9382657
+      value: -0.9999943
       objectReference: {fileID: 0}
     - target: {fileID: 8466382414503706668, guid: 10965fde9cf8074428e59a8ea518aeb3, type: 3}
       propertyPath: m_LocalRotation.x
@@ -2316,7 +2325,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8466382414503706668, guid: 10965fde9cf8074428e59a8ea518aeb3, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.34591565
+      value: 0.0033951802
       objectReference: {fileID: 0}
     - target: {fileID: 8466382414503706668, guid: 10965fde9cf8074428e59a8ea518aeb3, type: 3}
       propertyPath: m_LocalRotation.z
@@ -2328,7 +2337,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8466382414503706668, guid: 10965fde9cf8074428e59a8ea518aeb3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 400.475
+      value: 359.611
       objectReference: {fileID: 0}
     - target: {fileID: 8466382414503706668, guid: 10965fde9cf8074428e59a8ea518aeb3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -4037,4 +4046,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   TargetObject: {fileID: 0}
   PositionAdd: {x: 0, y: 0, z: 0}
-  RotationAdd: {x: 0, y: 0, z: 0, w: 0}
+  RotationAdd: {x: 0, y: 0, z: 0}

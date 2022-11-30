@@ -2,16 +2,23 @@ using UnityEngine;
 
 public class EffectTransformSetObject : AbstractEffect {
 
-    [SerializeField] private GameObject TargetObject;
-    [SerializeField] private Vector3 Position;
-    [SerializeField] private Quaternion Rotation;
+    [SerializeField] private Transform TargetObject;
+
+    [Header("Position")]
+    [SerializeField] private bool SetPosition;
+    [SerializeField] private Vector3 TargetPosition;
+
+    [Header("Rotation")]
+    [SerializeField] private bool SetRotation;
+    [SerializeField] private Vector3 TargetRotation;
 
     public override void Apply(DoneCallback callback = null) {
-        TargetObject.transform.position = Position;
-        if (Rotation != null) {
-            TargetObject.transform.rotation = Rotation;
+        if (SetPosition) {
+            TargetObject.position = TargetPosition;
         }
-
+        if (SetRotation) {
+            TargetObject.rotation = Quaternion.Euler(TargetRotation.x, TargetRotation.y, TargetRotation.z);
+        }
         callback?.Invoke(Result.Empty);
     }
 

@@ -24,8 +24,8 @@ public class TriggerPressurePlate : MonoBehaviour {
 
     void OnTriggerEnter(Collider other) {
         _objects.Add(other.gameObject);
-        if (EffectOnEnter && _objects.Count == 1) {  // only apply on enter for first object
-            EffectOnEnter.Apply();
+        if (_objects.Count == 1) {  // only when first object enters
+            EffectOnEnter?.Apply();
             StopAllCoroutines();
             StartCoroutine(AnimatePressDown());
         }
@@ -39,8 +39,10 @@ public class TriggerPressurePlate : MonoBehaviour {
 
     void OnTriggerExit(Collider other) {
         _objects.Remove(other.gameObject);
-        if (EffectOnExit && _objects.Count == 0) {
-            EffectOnExit.Apply();
+        if (_objects.Count == 0) {  // only when last object leaves
+            if (EffectOnExit != null) {
+                EffectOnExit.Apply();
+            }
             StopAllCoroutines();
             StartCoroutine(AnimatePressUp());
         }
