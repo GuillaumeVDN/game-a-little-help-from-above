@@ -45,8 +45,7 @@ public class VRHandLocker : MonoBehaviour {
         if (LockInput.stateDown) {
             if (IsAllowed) {
                 // create locked hand at wrist position
-                var wrist = transform.Find(IsRight ? PathWristRight : PathWristLeft);
-                LockedHand = Instantiate(LockedHandPrefab, wrist.position, wrist.rotation);
+                StartCoroutine(HandLockAppear());
 
                 // disable hand collider while locked hand exists
                 SetHandColliderEnabled(false);
@@ -55,8 +54,7 @@ public class VRHandLocker : MonoBehaviour {
             }
         } else if (LockInput.stateUp) {
             // destroy locked hand
-            Destroy(LockedHand);
-            LockedHand = null;
+            StartCoroutine(HandLockDisappear());
 
             // enable hand collider again
             SetHandColliderEnabled(true);
@@ -89,5 +87,27 @@ public class VRHandLocker : MonoBehaviour {
         }
         _currentChangeTime = 0f;
         _animatingFail = false;
+    }
+
+    private IEnumerator HandLockAppear() {
+        var wrist = transform.Find(IsRight ? PathWristRight : PathWristLeft);
+        LockedHand = Instantiate(LockedHandPrefab, wrist.position, wrist.rotation);
+        var scale = 0f;
+        while(scale < 1f) {
+            LockedHand.transform.localScale = new Vector3(scale, scale, scale);
+            scale += 1 / 60;
+            yield return null;
+        }
+    }
+
+    private IEnumerator HandLockDisappear() {
+        var scale = 1f;
+        while(scale > 0) {
+            LockedHand.transform.localScale = new Vector3(scale, scale, scale);
+            scale -= 1 / 60;
+            yield return null;
+        }
+        Destroy(LockedHand);
+        LockedHand = null;
     }
 }
