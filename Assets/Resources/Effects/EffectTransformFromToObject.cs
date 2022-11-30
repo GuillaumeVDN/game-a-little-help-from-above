@@ -1,10 +1,10 @@
 using System.Collections;
-using System.Linq.Expressions;
 using UnityEngine;
 
 public class EffectTransformFromToObject : AbstractEffect {
 
     [SerializeField] private Transform TargetObject;
+    [SerializeField] private EffectTransformFromToObjectCollider PauseIfCollider;
     [SerializeField] private float Speed = 0.01f;
 
     [Header("Position")]
@@ -26,13 +26,6 @@ public class EffectTransformFromToObject : AbstractEffect {
         _running = true;
 
         StartCoroutine(Run(callback));
-    }
-
-    public override void CancelActive() {
-        if (!_running) return;
-        _running = false;
-
-        StopAllCoroutines();
     }
 
     private IEnumerator Run(DoneCallback callback = null) {
@@ -62,10 +55,13 @@ public class EffectTransformFromToObject : AbstractEffect {
         if (TransformRotation) TargetObject.rotation = startRot;
 
         // move
-        for (var curr = 0f; curr < target; curr += step) {
-            var t = curr / target;
-            if (TransformPosition) TargetObject.position = Vector3.Lerp(startPos, endPos, t);
-            if (TransformRotation) TargetObject.rotation = Quaternion.Lerp(startRot, endRot, t);
+        for (var curr = 0f; curr < target;) {
+            if (PauseIfCollider == null || PauseIfCollider.Colliding.Count == 0) {
+                var t = curr / target;
+                if (TransformPosition) TargetObject.position = Vector3.Lerp(startPos, endPos, t);
+                if (TransformRotation) TargetObject.rotation = Quaternion.Lerp(startRot, endRot, t);
+                curr += step;
+            }
             yield return null;
         }
 
@@ -76,6 +72,13 @@ public class EffectTransformFromToObject : AbstractEffect {
         // finish
         _running = false;
         callback?.Invoke(Result.Empty);
+    }
+
+    public override void CancelActive() {
+        if (!_running) return;
+        _running = false;
+
+        StopAllCoroutines();
     }
 
     private static float TargetRot(float angle) {
