@@ -66,7 +66,7 @@ public class PlayerPCMovement : MonoBehaviour {
 
     void Update() {
         // get key down here and process it in FixedUpdate() to be in sync with the physics engine
-        if (Input.GetKeyDown(KeyCode.Space)) {
+        if (Input.GetButtonDown("Jump")) {
             __lastJumpInput = DateTime.Now;
         }
     }

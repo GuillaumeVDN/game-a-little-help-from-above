@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 using Valve.VR;
@@ -8,8 +9,16 @@ public class VRHandLocker : MonoBehaviour {
     [Header("Hand")]
     [SerializeField] private string PathWristRight = "RightRenderModel Slim(Clone)/vr_glove_right_model_slim(Clone)/slim_r/Root/wrist_r";
     [SerializeField] private string PathWristLeft = "LeftRenderModel Slim(Clone)/vr_glove_left_model_slim(Clone)/slim_l/Root/wrist_r";
+    [SerializeField] private string PathRendererRight = "RightRenderModel Slim(Clone)/vr_glove_right_model_slim(Clone)/slim_r/vr_glove_right_slim";
+    [SerializeField] private string PathRendererLeft = "LeftRenderModel Slim(Clone)/vr_glove_left_model_slim(Clone)/slim_l/Root/vr_glove_left_slim";
     [SerializeField] private GameObject LockedHandPrefab;
     [SerializeField] private bool IsRight;
+
+    [Header("Lock Fail")]
+    [SerializeField] private Material LockFailMaterial;
+    [SerializeField] private float ColorChangeTime = 5f;
+    [SerializeField] private Renderer HandRenderer;
+    [SerializeField] private Material OriginalMaterial;
 
     [Header("Input")]
     [SerializeField] private SteamVR_Action_Boolean LockInput;
@@ -18,10 +27,18 @@ public class VRHandLocker : MonoBehaviour {
     public bool IsAllowed { get; set; } = true;
     private int _layerPlayerVR;
     private int _layerIntangible;
+    private Renderer _renderer;
+
+    private float _currentChangeTime = 0f;
+    private bool _animatingFail = false;
 
     void Start() {
         _layerPlayerVR = LayerMask.NameToLayer("PlayerVR");
         _layerIntangible = LayerMask.NameToLayer("Intangible");
+    }
+
+    void Awake() {
+        
     }
 
     void Update() {
@@ -33,6 +50,8 @@ public class VRHandLocker : MonoBehaviour {
 
                 // disable hand collider while locked hand exists
                 SetHandColliderEnabled(false);
+            } else if(!_animatingFail) {
+                StartCoroutine(HandLockFailColorChange());
             }
         } else if (LockInput.stateUp) {
             // destroy locked hand
@@ -60,4 +79,15 @@ public class VRHandLocker : MonoBehaviour {
         }
     }
 
+    private IEnumerator HandLockFailColorChange() {
+        _animatingFail = true;
+        _renderer = transform.Find(IsRight ? PathRendererRight : PathRendererLeft).GetComponentInChildren<Renderer>();
+        while (_currentChangeTime < ColorChangeTime) {
+            _currentChangeTime += Time.deltaTime;
+            _renderer.material.Lerp(LockFailMaterial, OriginalMaterial, _currentChangeTime);
+            yield return null;
+        }
+        _currentChangeTime = 0f;
+        _animatingFail = false;
+    }
 }
