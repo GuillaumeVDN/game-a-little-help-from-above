@@ -257,7 +257,7 @@ GameObject:
   - component: {fileID: 7778393141966054397}
   - component: {fileID: 3189970759038490386}
   m_Layer: 11
-  m_Name: TriggerPressurePlatePink 1
+  m_Name: TriggerPressurePlatePink
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
