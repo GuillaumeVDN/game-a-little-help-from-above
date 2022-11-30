@@ -53,18 +53,24 @@ public class EffectTransformFromToObject : AbstractEffect {
         }
         step = Mathf.Clamp(step, 0f, target);
 
-        // force start position and rotation
-        if (TransformPosition) TargetObject.position = startPos;
-        if (TransformRotation) TargetObject.rotation = startRot;
-
         // move
-        Debug.Log("Mask " + PauseIfCollideMask + " = " + ((int)PauseIfCollideMask));
         for (var curr = 0f; curr < target;) {
-            if (PauseIfCollideMask == 0 || !IsColliding()) {
+            if (!CheckColliding()) {
+                // move once to current step
                 var t = curr / target;
                 if (TransformPosition) TargetObject.position = Vector3.Lerp(startPos, endPos, t);
                 if (TransformRotation) TargetObject.rotation = Quaternion.Lerp(startRot, endRot, t);
-                curr += step;
+
+                // if colliding now, rollback and don't increment step (this avoids being stuck in collider)
+                if (CheckColliding()) {
+                    if (curr > 0f) {
+                        t = (curr - step) / target;
+                        if (TransformPosition) TargetObject.position = Vector3.Lerp(startPos, endPos, t);
+                        if (TransformRotation) TargetObject.rotation = Quaternion.Lerp(startRot, endRot, t);
+                    }
+                } else {
+                    curr += step;
+                }
             }
             yield return null;
         }
@@ -85,12 +91,15 @@ public class EffectTransformFromToObject : AbstractEffect {
         StopAllCoroutines();
     }
 
-    private bool IsColliding() {
+    private bool CheckColliding() {
+        if (PauseIfCollideMask == 0) {
+            return false;
+        }
         foreach (var collider in _targetObjectColliders) {
             if (collider is BoxCollider) {
                 var box = collider as BoxCollider;
                 var overlap = Physics.OverlapBox(box.transform.position, box.bounds.extents, box.transform.rotation, PauseIfCollideMask);
-                if (overlap.Length != 0) {
+                if (overlap.Length != 0 && overlap[0].gameObject != TargetObject) {
                     return true;
                 }
             }
