@@ -6,10 +6,8 @@ public class ChainedEffects : AbstractEffect {
 
     private bool _running = false;
 
-    public override void Apply(Params parameters, DoneCallback callback = null) {
-        if (_running) {
-            return;
-        }
+    public override void Apply(DoneCallback callback = null) {
+        if (_running) return;
         _running = true;
 
         Run(0, callback);
