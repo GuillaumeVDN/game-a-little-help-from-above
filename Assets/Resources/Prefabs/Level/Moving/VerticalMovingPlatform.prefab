@@ -48,11 +48,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ObjectToTranslate: {fileID: 4475174243624014057}
-  CrankRotation: {fileID: 0}
-  Gain: 1
-  TranslationAxis: 1
   StartPoint: {fileID: 4298842080987959422}
   EndPoint: {fileID: 4298842081571206748}
+  MovementOutput: {fileID: 0}
+  Gain: 1
+  TranslationAxis: 1
 --- !u!1 &4298842080987959423
 GameObject:
   m_ObjectHideFlags: 0
@@ -128,6 +128,7 @@ GameObject:
   - component: {fileID: 5648673048646290589}
   - component: {fileID: 2524110757318067387}
   - component: {fileID: 5648673048646290588}
+  - component: {fileID: 7820819603927854728}
   m_Layer: 10
   m_Name: Platform
   m_TagString: Untagged
@@ -208,9 +209,17 @@ BoxCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4475174243624014057}
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
   m_IsTrigger: 0
+  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
+  serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &5648673048646290588
@@ -223,5 +232,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ca3f4576ad0d63244978729e7b174c96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &7820819603927854728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4475174243624014057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c69a2a621bf992540aac43169dd6d5aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 

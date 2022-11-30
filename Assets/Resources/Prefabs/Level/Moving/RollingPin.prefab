@@ -74,6 +74,7 @@ GameObject:
   - component: {fileID: 6995903567447085334}
   - component: {fileID: 6995903567447085333}
   - component: {fileID: 6995903567447085332}
+  - component: {fileID: 7094907994450079895}
   m_Layer: 10
   m_Name: RollingPart
   m_TagString: Untagged
@@ -154,12 +155,33 @@ CapsuleCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6995903567447085329}
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
   m_IsTrigger: 0
+  m_ProvidesContacts: 0
   m_Enabled: 1
+  serializedVersion: 2
   m_Radius: 0.5000001
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
+--- !u!114 &7094907994450079895
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6995903567447085329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c69a2a621bf992540aac43169dd6d5aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6995903567843720246
 GameObject:
   m_ObjectHideFlags: 0
@@ -172,7 +194,7 @@ GameObject:
   - component: {fileID: 6995903567843720234}
   - component: {fileID: 6995903567843720233}
   - component: {fileID: 6995903567843720232}
-  m_Layer: 10
+  m_Layer: 6
   m_Name: Rail2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -252,9 +274,17 @@ BoxCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6995903567843720246}
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
   m_IsTrigger: 0
+  m_ProvidesContacts: 0
   m_Enabled: 0
-  serializedVersion: 2
+  serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &6995903568305128495
@@ -269,7 +299,7 @@ GameObject:
   - component: {fileID: 6995903568305128483}
   - component: {fileID: 6995903568305128482}
   - component: {fileID: 6995903568305128481}
-  m_Layer: 10
+  m_Layer: 6
   m_Name: Rail1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -349,9 +379,17 @@ BoxCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6995903568305128495}
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
   m_IsTrigger: 0
+  m_ProvidesContacts: 0
   m_Enabled: 0
-  serializedVersion: 2
+  serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &6995903569320309739
@@ -406,11 +444,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ObjectToTranslate: {fileID: 6995903567447085329}
-  CrankRotation: {fileID: 0}
-  Gain: 1
-  TranslationAxis: 2
   StartPoint: {fileID: 5850794965216296195}
   EndPoint: {fileID: 1276777844484748740}
+  MovementOutput: {fileID: 0}
+  Gain: 1
+  TranslationAxis: 2
 --- !u!114 &5710673683552437537
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -424,7 +462,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ObjectToRotate: {fileID: 6995903567447085329}
-  CrankRotation: {fileID: 0}
+  MovementOutput: {fileID: 0}
   Gain: 0.5
   RotationAxis: 1
 --- !u!114 &2173855006158428485
@@ -439,7 +477,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60e155176fb320b47907bf8006f715db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  StartPoint: {fileID: 5850794965216296195}
-  EndPoint: {fileID: 1276777844484748740}
   RollingPart: {fileID: 6995903567447085329}
   Rotator: {fileID: 5710673683552437537}
+  Threshold: 0.01
+  StartPoint: {fileID: 5850794965216296195}
+  EndPoint: {fileID: 1276777844484748740}
