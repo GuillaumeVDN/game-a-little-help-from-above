@@ -2,16 +2,12 @@ using UnityEngine;
 
 public class EffectInstanciatePrefab : AbstractEffect {
 
-    [SerializeField] private GameObject FixedPrefab;
-    [SerializeField] private Vector3 FixedPosition;
-    [SerializeField] private Quaternion FixedRotation;
+    [SerializeField] private GameObject Prefab;
+    [SerializeField] private Vector3 Position;
+    [SerializeField] private Quaternion Rotation;
 
-    public override void Apply(Params parameters, DoneCallback callback = null) {
-        var prefab = parameters.GetTargetPrefabOr(FixedPrefab);
-        var position = parameters.GetTargetPositionOr(FixedPosition);
-        var rotation = parameters.HasTargetRotationOr(FixedRotation) ? parameters.GetTargetRotationOr(FixedRotation) : Quaternion.identity;
-
-        var obj = Instantiate(prefab, position, rotation);
+    public override void Apply(DoneCallback callback = null) {
+        var obj = Instantiate(Prefab, Position, Rotation != null ? Rotation : Quaternion.identity);
 
         callback?.Invoke(new(resultObject: obj));
     }

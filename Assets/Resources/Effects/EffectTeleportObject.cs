@@ -2,17 +2,14 @@ using UnityEngine;
 
 public class EffectTeleportObject : AbstractEffect {
 
-    [SerializeField] private GameObject FixedObject;
-    [SerializeField] private Vector3 FixedPosition;
-    [SerializeField] private Quaternion FixedRotation;
+    [SerializeField] private GameObject TargetObject;
+    [SerializeField] private Vector3 Position;
+    [SerializeField] private Quaternion Rotation;
 
-    public override void Apply(Params parameters, DoneCallback callback = null) {
-        var obj = parameters.GetTargetObjectOr(FixedObject);
-        var position = parameters.GetTargetPositionOr(FixedPosition);
-
-        obj.transform.position = position;
-        if (parameters.HasTargetRotationOr(FixedRotation)) {
-            obj.transform.rotation = parameters.GetTargetRotationOr(FixedRotation);
+    public override void Apply(DoneCallback callback = null) {
+        TargetObject.transform.position = Position;
+        if (Rotation != null) {
+            TargetObject.transform.rotation = Rotation;
         }
 
         callback?.Invoke(Result.Empty);

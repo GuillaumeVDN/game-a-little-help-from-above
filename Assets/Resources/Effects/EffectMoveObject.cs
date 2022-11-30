@@ -3,24 +3,19 @@ using UnityEngine;
 
 public class EffectMoveObject : AbstractEffect {
 
-    [SerializeField] private GameObject FixedObject;
-    [SerializeField] private Vector3 FixedPosition;
-    [SerializeField] private Vector3 FixedPositionB;
+    [SerializeField] private GameObject TargetObject;
+    [SerializeField] private Vector3 StartPosition;
+    [SerializeField] private Vector3 EndPosition;
     [SerializeField] private float Speed = 1f;
 
     private bool _running = false;
 
-    public override void Apply(Params parameters, DoneCallback callback = null) {
-        if (_running) {
-            return;
-        }
+    public override void Apply(DoneCallback callback = null) {
+        if (_running) return;
         _running = true;
 
-        var obj = parameters.GetTargetObjectOr(FixedObject);
-        var positionB = parameters.GetTargetPositionBOr(FixedPositionB);
-        Vector3 position;
-        if (parameters.HasTargetPositionOr(FixedPosition)) {
-            position = parameters.GetTargetPositionOr(FixedPosition);
+        var position = StartPosition;
+        if (position != null) {
             obj.transform.position = position;
         } else {
             position = obj.transform.position;
