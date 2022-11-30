@@ -75,6 +75,7 @@ GameObject:
   - component: {fileID: 6995903567447085333}
   - component: {fileID: 6995903567447085332}
   - component: {fileID: 7094907994450079895}
+  - component: {fileID: 1108589429506217081}
   m_Layer: 10
   m_Name: RollingPart
   m_TagString: Untagged
@@ -180,6 +181,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c69a2a621bf992540aac43169dd6d5aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1108589429506217081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6995903567447085329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca3f4576ad0d63244978729e7b174c96, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &6995903567843720246

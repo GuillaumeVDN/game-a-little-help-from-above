@@ -99,6 +99,7 @@ GameObject:
   - component: {fileID: 3095767432438985047}
   - component: {fileID: 3095767432438985035}
   - component: {fileID: 5714201055072155657}
+  - component: {fileID: 2302768251455698429}
   m_Layer: 10
   m_Name: Board
   m_TagString: Untagged
@@ -268,6 +269,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c69a2a621bf992540aac43169dd6d5aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2302768251455698429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3095767432438985042}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca3f4576ad0d63244978729e7b174c96, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &3095767432599761484

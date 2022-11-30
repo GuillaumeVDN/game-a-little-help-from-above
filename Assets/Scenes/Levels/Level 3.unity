@@ -235,11 +235,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9a21ffbfcab81a34096a80874e792341, type: 3}
---- !u!1 &228864323 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8410282792056928250, guid: 59799c3c4e0808c40a92b1b6eb1b3423, type: 3}
-  m_PrefabInstance: {fileID: 538776417}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &275595072 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3508372339267538263, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
@@ -647,43 +642,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8410282792056928250, guid: 59799c3c4e0808c40a92b1b6eb1b3423, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 538776422}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 59799c3c4e0808c40a92b1b6eb1b3423, type: 3}
 --- !u!4 &538776418 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1710255489339678898, guid: 59799c3c4e0808c40a92b1b6eb1b3423, type: 3}
   m_PrefabInstance: {fileID: 538776417}
   m_PrefabAsset: {fileID: 0}
---- !u!54 &538776422
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 228864323}
-  serializedVersion: 4
-  m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!1001 &601040030
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -839,6 +804,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   TargetObject: {fileID: 1421332849}
   Speed: 0.005
+  PauseIfCollideMask:
+    serializedVersion: 2
+    m_Bits: 0
   TransformPosition: 1
   UseObjectStartPosition: 1
   LocalPositionStart: {x: 0, y: 0, z: 0}
@@ -861,6 +829,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   TargetObject: {fileID: 1421332849}
   Speed: 0.005
+  PauseIfCollideMask:
+    serializedVersion: 2
+    m_Bits: 0
   TransformPosition: 1
   UseObjectStartPosition: 1
   LocalPositionStart: {x: 0, y: 0, z: 0}
@@ -1302,7 +1273,7 @@ Transform:
   - {fileID: 381718265}
   - {fileID: 1623308573}
   m_Father: {fileID: 0}
-  m_RootOrder: 3
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1039281134
 PrefabInstance:
@@ -1601,67 +1572,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1710255489339678898, guid: 6206ac879bf63df4c9c86ecd4b895357, type: 3}
   m_PrefabInstance: {fileID: 1421332848}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1457621730
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1145465534757614952, guid: 7ed42fe6e76f9a04cabcf14c5931849a, type: 3}
-      propertyPath: m_RootOrder
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 1145465534757614952, guid: 7ed42fe6e76f9a04cabcf14c5931849a, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -1.0943
-      objectReference: {fileID: 0}
-    - target: {fileID: 1145465534757614952, guid: 7ed42fe6e76f9a04cabcf14c5931849a, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 2.473
-      objectReference: {fileID: 0}
-    - target: {fileID: 1145465534757614952, guid: 7ed42fe6e76f9a04cabcf14c5931849a, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 10.269
-      objectReference: {fileID: 0}
-    - target: {fileID: 1145465534757614952, guid: 7ed42fe6e76f9a04cabcf14c5931849a, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1145465534757614952, guid: 7ed42fe6e76f9a04cabcf14c5931849a, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1145465534757614952, guid: 7ed42fe6e76f9a04cabcf14c5931849a, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1145465534757614952, guid: 7ed42fe6e76f9a04cabcf14c5931849a, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1145465534757614952, guid: 7ed42fe6e76f9a04cabcf14c5931849a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1145465534757614952, guid: 7ed42fe6e76f9a04cabcf14c5931849a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 90
-      objectReference: {fileID: 0}
-    - target: {fileID: 1145465534757614952, guid: 7ed42fe6e76f9a04cabcf14c5931849a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 90
-      objectReference: {fileID: 0}
-    - target: {fileID: 7431177948328091672, guid: 7ed42fe6e76f9a04cabcf14c5931849a, type: 3}
-      propertyPath: m_Name
-      value: LockedHandRight 1
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 7ed42fe6e76f9a04cabcf14c5931849a, type: 3}
 --- !u!1 &1478345476 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2376639274415116981, guid: 36d71c8ef1440f14699f956035afbf01, type: 3}
@@ -1686,6 +1596,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   TargetObject: {fileID: 891666985}
   Speed: 0.005
+  PauseIfCollideMask:
+    serializedVersion: 2
+    m_Bits: 0
   TransformPosition: 0
   UseObjectStartPosition: 0
   LocalPositionStart: {x: 0, y: 0, z: 0}
@@ -1708,6 +1621,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   TargetObject: {fileID: 891666985}
   Speed: 0.005
+  PauseIfCollideMask:
+    serializedVersion: 2
+    m_Bits: 0
   TransformPosition: 0
   UseObjectStartPosition: 0
   LocalPositionStart: {x: 0, y: 0, z: 0}
@@ -2280,6 +2196,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   TargetObject: {fileID: 538776418}
   Speed: 0.005
+  PauseIfCollideMask:
+    serializedVersion: 2
+    m_Bits: 132096
   TransformPosition: 1
   UseObjectStartPosition: 1
   LocalPositionStart: {x: 0, y: 0, z: 0}
@@ -2302,6 +2221,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   TargetObject: {fileID: 538776418}
   Speed: 0.005
+  PauseIfCollideMask:
+    serializedVersion: 2
+    m_Bits: 132096
   TransformPosition: 1
   UseObjectStartPosition: 1
   LocalPositionStart: {x: 0, y: 0, z: 0}
@@ -2345,8 +2267,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -10.295, y: -0.739}
-  m_SizeDelta: {x: 3, y: 5}
+  m_AnchoredPosition: {x: 2.729, y: -0.63}
+  m_SizeDelta: {x: 2, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2103555736
 MonoBehaviour:
@@ -2368,7 +2290,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: 'Some areas are inaccessible to certain colors, try entering the blue zone,
+    you won''t be able to, but the pink zone is fine, as you are blue.
+
+    You too
+    can grab objets, although only small ones, try it!'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2508,7 +2434,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2126341659}
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: 6.9064126}
+  m_LocalPosition: {x: 0, y: 0, z: 7.64}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2517,7 +2443,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 4, y: -0.267}
+  m_AnchoredPosition: {x: 6.846, y: -0.529}
   m_SizeDelta: {x: 3, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2126341661
@@ -2540,7 +2466,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: Some areas are inaccessible to certain colors, try entering the pink zone,
+    you won't be able to, but the blue zone is fine, as you are pink.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
