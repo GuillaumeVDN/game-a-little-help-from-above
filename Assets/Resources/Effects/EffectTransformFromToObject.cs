@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq.Expressions;
 using UnityEngine;
 
 public class EffectTransformFromToObject : AbstractEffect {
@@ -8,11 +9,13 @@ public class EffectTransformFromToObject : AbstractEffect {
 
     [Header("Position")]
     [SerializeField] private bool TransformPosition;
+    [SerializeField] private bool UseObjectStartPosition;
     [SerializeField] private Vector3 LocalPositionStart;
     [SerializeField] private Vector3 LocalPositionEnd;
 
     [Header("Rotation")]
     [SerializeField] private bool TransformRotation;
+    [SerializeField] private bool UseObjectStartRotation;
     [SerializeField] private Vector3 RotationStart;
     [SerializeField] private Vector3 RotationEnd;
 
@@ -25,13 +28,20 @@ public class EffectTransformFromToObject : AbstractEffect {
         StartCoroutine(Run(callback));
     }
 
+    public override void CancelActive() {
+        if (!_running) return;
+        _running = false;
+
+        StopAllCoroutines();
+    }
+
     private IEnumerator Run(DoneCallback callback = null) {
 
         // figure out what to move
-        var startPos = TransformPosition ? TargetObject.parent.TransformPoint(LocalPositionStart) : TargetObject.position;
+        var startPos = TransformPosition && !UseObjectStartPosition ? TargetObject.parent.TransformPoint(LocalPositionStart) : TargetObject.position;
         var endPos = TransformPosition ? TargetObject.parent.TransformPoint(LocalPositionEnd) : TargetObject.position;
 
-        var startRot = TransformRotation ? Quaternion.Euler(RotationStart.x, RotationStart.y, RotationStart.z) : TargetObject.rotation;
+        var startRot = TransformRotation && !UseObjectStartRotation ? Quaternion.Euler(RotationStart.x, RotationStart.y, RotationStart.z) : TargetObject.rotation;
         var endRot = TransformRotation ? Quaternion.Euler(RotationEnd.x, RotationEnd.y, RotationEnd.z) : TargetObject.rotation;
 
         // calculate step
@@ -42,7 +52,7 @@ public class EffectTransformFromToObject : AbstractEffect {
             step = ((endPos - startPos).normalized * Speed).magnitude;
         } else if (TransformRotation) {
             var diff = startRot * Quaternion.Inverse(endRot);
-            target = diff.eulerAngles.x + diff.eulerAngles.y + diff.eulerAngles.z;
+            target = TargetRot(diff.eulerAngles.x) + TargetRot(diff.eulerAngles.y) + TargetRot(diff.eulerAngles.z);
             step = 360f * 3f * Speed;
         }
         step = Mathf.Clamp(step, 0f, target);
@@ -66,6 +76,10 @@ public class EffectTransformFromToObject : AbstractEffect {
         // finish
         _running = false;
         callback?.Invoke(Result.Empty);
+    }
+
+    private static float TargetRot(float angle) {
+        return Mathf.Abs(angle > 180 ? angle - 180 : angle);
     }
 
 }

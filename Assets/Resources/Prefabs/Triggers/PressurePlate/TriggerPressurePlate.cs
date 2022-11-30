@@ -12,6 +12,7 @@ public class TriggerPressurePlate : MonoBehaviour {
     [SerializeField] private AbstractEffect EffectOnEnter;
     [SerializeField] private AbstractEffect EffectOnStay;
     [SerializeField] private AbstractEffect EffectOnExit;
+    [SerializeField] private bool CancelOnExit = true;
 
     private Transform _press;
     private List<GameObject> _objects = new();
@@ -40,9 +41,11 @@ public class TriggerPressurePlate : MonoBehaviour {
     void OnTriggerExit(Collider other) {
         _objects.Remove(other.gameObject);
         if (_objects.Count == 0) {  // only when last object leaves
-            if (EffectOnExit != null) {
-                EffectOnExit.Apply();
+            if (CancelOnExit) {
+                EffectOnEnter?.CancelActive();
+                EffectOnStay?.CancelActive();
             }
+            EffectOnExit?.Apply();
             StopAllCoroutines();
             StartCoroutine(AnimatePressUp());
         }
