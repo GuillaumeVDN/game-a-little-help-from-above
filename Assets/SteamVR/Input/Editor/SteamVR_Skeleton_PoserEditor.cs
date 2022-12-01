@@ -154,7 +154,7 @@ namespace Valve.VR
             {
                 if (preview != null)
                 {
-                    DestroyImmediate(preview);
+                    DestroyImmediate(preview, true);
                     SceneView.RepaintAll();
                 }
             }
