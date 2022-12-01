@@ -31,33 +31,40 @@ public class VRHandLocker : MonoBehaviour {
 
     private float _currentChangeTime = 0f;
     private bool _animatingFail = false;
+    private float _handDisappearLength;
 
     void Start() {
         _layerPlayerVR = LayerMask.NameToLayer("PlayerVR");
         _layerIntangible = LayerMask.NameToLayer("Intangible");
     }
 
-    void Awake() {
-        
-    }
-
     void Update() {
-        if (LockInput.stateDown) {
+        if (LockInput.stateDown && LockedHand == null) {
             if (IsAllowed) {
                 // create locked hand at wrist position
-                StartCoroutine(HandLockAppear());
+                var wrist = transform.Find(IsRight ? PathWristRight : PathWristLeft);
+                LockedHand = Instantiate(LockedHandPrefab, wrist.position, wrist.rotation);
+
+                //LockedHand.GetComponent<Animator>().Play("LockedHandAppear");
 
                 // disable hand collider while locked hand exists
                 SetHandColliderEnabled(false);
             } else if(!_animatingFail) {
                 StartCoroutine(HandLockFailColorChange());
             }
+        } else if(LockInput.stateDown && LockedHand != null && !_animatingFail) {
+            StartCoroutine(HandLockFailColorChange());
         } else if (LockInput.stateUp) {
-            // destroy locked hand
-            StartCoroutine(HandLockDisappear());
+            if(LockedHand != null) {
+                // start disappearing animation
+                LockedHand.GetComponent<Animator>().Play("LockedHandDisappear");
 
-            // enable hand collider again
-            SetHandColliderEnabled(true);
+                //get animation length for waiting for it to finisg
+                _handDisappearLength = LockedHand.GetComponent<Animator>().GetCurrentAnimatorStateInfo(0).length;
+
+                StartCoroutine(HandLockDisappear());
+            }
+            
         }
     }
 
@@ -89,25 +96,27 @@ public class VRHandLocker : MonoBehaviour {
         _animatingFail = false;
     }
 
-    private IEnumerator HandLockAppear() {
-        var wrist = transform.Find(IsRight ? PathWristRight : PathWristLeft);
-        LockedHand = Instantiate(LockedHandPrefab, wrist.position, wrist.rotation);
-        var scale = 0f;
-        while(scale < 1f) {
-            LockedHand.transform.localScale = new Vector3(scale, scale, scale);
-            scale += 1 / 60;
+    /*
+    private IEnumerator HandLockAppear(GameObject lockedHand) {
+        _lockedHandScale = 0f;
+        while(_lockedHandScale < 1f) {
+            lockedHand.transform.localScale = new Vector3(_lockedHandScale, _lockedHandScale, _lockedHandScale);
+            _lockedHandScale += 1 / 60;
             yield return null;
         }
-    }
+        Debug.Log("hand appeared");
+    }*/
 
     private IEnumerator HandLockDisappear() {
-        var scale = 1f;
-        while(scale > 0) {
-            LockedHand.transform.localScale = new Vector3(scale, scale, scale);
-            scale -= 1 / 60;
-            yield return null;
-        }
+
+        //wait until animation finish
+        yield return new WaitForSecondsRealtime(_handDisappearLength);
+
+        //destroy object
         Destroy(LockedHand);
         LockedHand = null;
+
+        // enable hand collider again
+        SetHandColliderEnabled(true);
     }
 }
