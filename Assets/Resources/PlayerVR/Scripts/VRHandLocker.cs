@@ -7,10 +7,6 @@ using Valve.VR.InteractionSystem;
 public class VRHandLocker : MonoBehaviour {
 
     [Header("Hand")]
-    [SerializeField] private string PathWristRight = "RightRenderModel Slim(Clone)/vr_glove_right_model_slim(Clone)/slim_r/Root/wrist_r";
-    [SerializeField] private string PathWristLeft = "LeftRenderModel Slim(Clone)/vr_glove_left_model_slim(Clone)/slim_l/Root/wrist_r";
-    [SerializeField] private string PathRendererRight = "RightRenderModel Slim(Clone)/vr_glove_right_model_slim(Clone)/slim_r/vr_glove_right_slim";
-    [SerializeField] private string PathRendererLeft = "LeftRenderModel Slim(Clone)/vr_glove_left_model_slim(Clone)/slim_l/Root/vr_glove_left_slim";
     [SerializeField] private GameObject LockedHandPrefab;
     [SerializeField] private bool IsRight;
 
@@ -22,6 +18,12 @@ public class VRHandLocker : MonoBehaviour {
 
     [Header("Input")]
     [SerializeField] private SteamVR_Action_Boolean LockInput;
+
+    //Paths
+    private string PathWristRight = "RightRenderModel Slim(Clone)/vr_glove_right_model_slim(Clone)/slim_r/Root/wrist_r";
+    private string PathWristLeft = "LeftRenderModel Slim(Clone)/vr_glove_left_model_slim(Clone)/slim_l/Root/wrist_r";
+    private string PathRendererRight = "RightRenderModel Slim(Clone)/vr_glove_right_model_slim(Clone)/slim_r/vr_glove_right_slim";
+    private string PathRendererLeft = "LeftRenderModel Slim(Clone)/vr_glove_left_model_slim(Clone)/slim_l/vr_glove_right_slim";
 
     public GameObject LockedHand { get; private set; } = null;
     public bool IsAllowed { get; set; } = true;
