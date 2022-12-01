@@ -47,9 +47,17 @@ Camera:
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
   m_SensorSize: {x: 36, y: 24}
   m_LensShift: {x: 0, y: 0}
-  m_FocalLength: 50
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
@@ -124,8 +132,17 @@ CapsuleCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2740078445621554864}
   m_Material: {fileID: 13400000, guid: 023e54e72d9700a4f8e74fa7221031f0, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
   m_IsTrigger: 0
+  m_ProvidesContacts: 0
   m_Enabled: 1
+  serializedVersion: 2
   m_Radius: 0.3103238
   m_Height: 1.7949802
   m_Direction: 1
@@ -241,9 +258,17 @@ BoxCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6362182117207744158}
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
   m_IsTrigger: 0
+  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
+  serializedVersion: 3
   m_Size: {x: 0.8028877, y: 0.89501745, z: 0.6525337}
   m_Center: {x: 0.009855536, y: -0.23231028, z: 0.028773047}
 --- !u!1 &6654089123972578854
@@ -355,13 +380,24 @@ Rigidbody:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7709257181168753790}
-  serializedVersion: 2
+  serializedVersion: 4
   m_Mass: 1
   m_Drag: 0
   m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 2
+  m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
 --- !u!136 &2115392211145023595
@@ -372,8 +408,17 @@ CapsuleCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7709257181168753790}
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
   m_IsTrigger: 0
+  m_ProvidesContacts: 0
   m_Enabled: 1
+  serializedVersion: 2
   m_Radius: 0.1763613
   m_Height: 1.899767
   m_Direction: 1
@@ -409,8 +454,6 @@ MonoBehaviour:
   StepRayLower: {fileID: 5535719137970274389}
   PlayerModel: {fileID: 6041513730552632442}
   Animator: {fileID: 1043771622083892410}
-  State: 0
-  IsOnSlope: 0
 --- !u!114 &5617809211882401312
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -503,6 +546,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 3
     m_TransformParent: {fileID: 8466382414503706668}
     m_Modifications:
     - target: {fileID: -8745666987915416059, guid: 8f1656d59e296cb43a438e8cca16345d, type: 3}
@@ -978,6 +1022,24 @@ PrefabInstance:
       value: 17
       objectReference: {fileID: 0}
     m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8f1656d59e296cb43a438e8cca16345d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1970665084841681494}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8f1656d59e296cb43a438e8cca16345d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5355957356038721861}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8f1656d59e296cb43a438e8cca16345d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3434704312399682244}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8f1656d59e296cb43a438e8cca16345d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5088388936010963074}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2238618657661773716, guid: 8f1656d59e296cb43a438e8cca16345d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4381264961098535957}
   m_SourcePrefab: {fileID: 100100000, guid: 8f1656d59e296cb43a438e8cca16345d, type: 3}
 --- !u!95 &1043771622083892410 stripped
 Animator:
