@@ -418,7 +418,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ObjectToRotate: {fileID: 1551652708001964554}
   MovementOutput: {fileID: 0}
-  Gain: 0.333
+  Gain: 1
   RotationAxis: 1
 --- !u!65 &2784116607647768025
 BoxCollider:

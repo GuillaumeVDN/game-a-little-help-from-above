@@ -164,7 +164,7 @@ Transform:
   m_Children:
   - {fileID: 2821635938001469864}
   m_Father: {fileID: 0}
-  m_RootOrder: 14
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 1.9136384, z: 0}
 --- !u!114 &4172935695117363202
 MonoBehaviour:
@@ -180,7 +180,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ObjectToRotate: {fileID: 4909813108243896032}
   MovementOutput: {fileID: 0}
-  Gain: 0.333
+  Gain: 1
   RotationAxis: 1
 --- !u!65 &8577265629412305203
 BoxCollider:
