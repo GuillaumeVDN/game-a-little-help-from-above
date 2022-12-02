@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEngine;
 
 public enum PlayerMovementState {
@@ -114,10 +115,13 @@ public class PlayerPCMovement : MonoBehaviour {
 
     private void DetectGroundedAndSlope() {
         if (DelaySince(_lastJump, 50)) {  // small delay because of our colliding box
-            var overlapping = Physics.OverlapBox(GroundCollider.transform.position, _groundColliderComp.bounds.extents, GroundCollider.transform.rotation, GroundMask);
+            var overlapping = Physics
+                .OverlapBox(GroundCollider.transform.position, _groundColliderComp.bounds.extents, GroundCollider.transform.rotation, GroundMask)
+                .Where(x => !x.isTrigger)
+                .ToList();
 
             // box overlaps : we're grounded
-            if (overlapping.Length > 0) {
+            if (overlapping.Count > 0) {
                 if (State != PlayerMovementState.GROUNDED) {
                     State = PlayerMovementState.GROUNDED;
                     _inAirTimer = 0f;
