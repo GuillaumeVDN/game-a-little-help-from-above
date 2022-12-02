@@ -10,8 +10,8 @@ public class StopMovementWhenPlayer : MonoBehaviour {
         Translator = gameObject.GetComponent<ObjectTranslator>();
     }
 
-    void OnCollisionEnter(Collision collision) {
-        if (collision.gameObject.name == "PlayerPC") {
+    void OnTriggerEnter(Collider other) {
+        if (other.gameObject.name == "PlayerPC") {
             if (Rotator) {
                 Rotator.enabled = false;
             }
@@ -21,8 +21,8 @@ public class StopMovementWhenPlayer : MonoBehaviour {
         }
     }
 
-    void OnCollisionExit(Collision collision) {
-        if (collision.gameObject.name == "PlayerPC") {
+    void OnTriggerExit(Collider other) {
+        if (other.gameObject.name == "PlayerPC") {
             if (Rotator) {
                 Rotator.enabled = true;
             }
