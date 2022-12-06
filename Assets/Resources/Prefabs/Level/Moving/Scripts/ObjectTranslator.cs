@@ -12,6 +12,7 @@ public class ObjectTranslator : MonoBehaviour {
     private Vector3 _startPosition;
     private Vector3 _endPosition;
     private float _translateSpeed;
+    private float _directionMultiplier = 1;
 
     void Start() {
         if (StartPoint == null) {
@@ -32,22 +33,22 @@ public class ObjectTranslator : MonoBehaviour {
     }
 
     void Update() {
-        float increment = MovementOutput.Step * _translateSpeed * Gain;
+        float increment = MovementOutput.Step * _translateSpeed * Gain * _directionMultiplier;
         switch (TranslationAxis) {
             case RotationAxis.XAxis:
                 if (ObjectToTranslate.transform.position.x + increment > _startPosition.x && ObjectToTranslate.transform.position.x + increment < _endPosition.x) {
                     ObjectToTranslate.transform.Translate(new Vector3(increment, 0, 0), Space.World);
-                }
+                } else { _directionMultiplier *= -1; }
                 break;
             case RotationAxis.YAxis:
                 if (ObjectToTranslate.transform.position.y + increment > _startPosition.y && ObjectToTranslate.transform.position.y + increment < _endPosition.y) {
                     ObjectToTranslate.transform.Translate(new Vector3(0, increment, 0), Space.World);
-                }
+                } else { _directionMultiplier *= -1; }
                 break;
             default: //Z axis
                 if (ObjectToTranslate.transform.position.z + increment > _startPosition.z && ObjectToTranslate.transform.position.z + increment < _endPosition.z) {
                     ObjectToTranslate.transform.Translate(new Vector3(0, 0, increment), Space.World);
-                }
+                } else { _directionMultiplier *= -1; }
                 break;
         }
     }
