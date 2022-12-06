@@ -27,18 +27,18 @@ public class VRHandLocker : MonoBehaviour {
 
     public GameObject LockedHand { get; private set; } = null;
     public bool IsAllowed { get; set; } = true;
-    private int _layerPlayerVR;
-    private int _layerIntangible;
+    /*private int _layerPlayerVR;
+    private int _layerIntangible;*/
     private Renderer _renderer;
 
     private float _currentChangeTime = 0f;
     private bool _animatingFail = false;
     private float _handDisappearLength;
 
-    void Start() {
+    /*void Start() {
         _layerPlayerVR = LayerMask.NameToLayer("PlayerVR");
         _layerIntangible = LayerMask.NameToLayer("Intangible");
-    }
+    }*/
 
     void Update() {
         if (LockInput.stateDown && LockedHand == null) {
@@ -50,7 +50,7 @@ public class VRHandLocker : MonoBehaviour {
                 //LockedHand.GetComponent<Animator>().Play("LockedHandAppear");
 
                 // disable hand collider while locked hand exists
-                SetHandColliderEnabled(false);
+                //SetHandColliderEnabled(false);
             } else if(!_animatingFail) {
                 StartCoroutine(HandLockFailColorChange());
             }
@@ -61,28 +61,12 @@ public class VRHandLocker : MonoBehaviour {
                 // start disappearing animation
                 LockedHand.GetComponent<Animator>().Play("LockedHandDisappear");
 
-                //get animation length for waiting for it to finisg
+                // get animation length for waiting for it to finisg
                 _handDisappearLength = LockedHand.GetComponent<Animator>().GetCurrentAnimatorStateInfo(0).length;
 
                 StartCoroutine(HandLockDisappear());
             }
             
-        }
-    }
-
-    private void SetHandColliderEnabled(bool enabled) {
-        var handCollider = gameObject.GetComponent<HandPhysics>().handCollider;
-        var layer = enabled ? _layerPlayerVR : _layerIntangible;
-        SetLayerRec(layer, handCollider.transform);
-    }
-    
-    private void SetLayerRec(int newLayer, Transform trans) {
-        trans.gameObject.layer = newLayer;
-        foreach (Transform child in trans) {
-            child.gameObject.layer = newLayer;
-            if (child.childCount > 0) {
-                SetLayerRec(newLayer, child.transform);
-            }
         }
     }
 
@@ -98,8 +82,7 @@ public class VRHandLocker : MonoBehaviour {
         _animatingFail = false;
     }
 
-    /*
-    private IEnumerator HandLockAppear(GameObject lockedHand) {
+    /*private IEnumerator HandLockAppear(GameObject lockedHand) {
         _lockedHandScale = 0f;
         while(_lockedHandScale < 1f) {
             lockedHand.transform.localScale = new Vector3(_lockedHandScale, _lockedHandScale, _lockedHandScale);
@@ -111,14 +94,31 @@ public class VRHandLocker : MonoBehaviour {
 
     private IEnumerator HandLockDisappear() {
 
-        //wait until animation finish
+        // wait until animation finish
         yield return new WaitForSecondsRealtime(_handDisappearLength);
 
-        //destroy object
+        // destroy object
         Destroy(LockedHand);
         LockedHand = null;
 
         // enable hand collider again
-        SetHandColliderEnabled(true);
+        //SetHandColliderEnabled(true);
     }
+
+    /*private void SetHandColliderEnabled(bool enabled) {
+        var handCollider = gameObject.GetComponent<HandPhysics>().handCollider;
+        var layer = enabled ? _layerPlayerVR : _layerIntangible;
+        SetLayerRec(layer, handCollider.transform);
+    }
+    
+    private void SetLayerRec(int newLayer, Transform trans) {
+        trans.gameObject.layer = newLayer;
+        foreach (Transform child in trans) {
+            child.gameObject.layer = newLayer;
+            if (child.childCount > 0) {
+                SetLayerRec(newLayer, child.transform);
+            }
+        }
+    }*/
+
 }
