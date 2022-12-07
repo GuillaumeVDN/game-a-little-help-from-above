@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class ProjectileManager : MonoBehaviour {
+public class Projectile : MonoBehaviour {
 
     [field: Header("Dispenser")]
     [field: SerializeField] public GameObject ParentDispenser { get; set; }

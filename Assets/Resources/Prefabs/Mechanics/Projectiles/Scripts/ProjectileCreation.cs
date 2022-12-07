@@ -2,53 +2,40 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ProjectileCreation : MonoBehaviour {
+public abstract class ProjectileCreation : MonoBehaviour {
 
-    [SerializeField] private GameObject ProjectilePrefab;
-    [SerializeField] private float ProjectileSpeed = 1f;
-    [SerializeField] private float ProjectileTimeToLive = 10f;
-    [SerializeField] private float ProjectileMaxDistance = 10f;
-    [SerializeField] private float TimeBetweenProjectiles = 1f;
-    [SerializeField] private float ProjectileDamage = 1f;
+    [SerializeField] protected GameObject ProjectilePrefab;
+    [SerializeField] protected float ProjectileSpeed = 1f;
+    [SerializeField] protected float ProjectileTimeToLive = 10f;
+    [SerializeField] protected float ProjectileMaxDistance = 10f;
+    [SerializeField] protected float TimeBetweenProjectiles = 1f;
+    [SerializeField] protected float ProjectileDamage = 1f;
 
-    private GameObject _projectileSpawnPoint;
+    [SerializeField] protected GameObject _projectileSpawnPoint;
+
+    protected abstract IEnumerator ShootProjectiles();
     
-    void Start() {
-        // get projectile spawn point
-        _projectileSpawnPoint = transform.Find("ProjectileSpawnPoint").gameObject;
+    /// <Summary>
+    /// Spawn a projectile with a given direction
+    /// </Summary>
+    protected void CreateProjectile(Vector3 Direction) {
+        // create projectile
+        GameObject projectile = Instantiate(ProjectilePrefab, _projectileSpawnPoint.transform.position, transform.rotation);
 
-        // default direction
-        Vector3 Direction = new Vector3(1, 0, 0);
+        // ignore collisions between dispenser and projectile
+        Physics.IgnoreCollision(projectile.GetComponent<Collider>(), GetComponent<Collider>());
+        Physics.IgnoreCollision(projectile.GetComponent<Collider>(), _projectileSpawnPoint.GetComponent<Collider>());
 
-        // rotate direction like dispenser's direction
-        Direction = transform.rotation * Direction;
+        // get projectile manager
+        Projectile projectileScript = projectile.GetComponent<Projectile>();
 
-        // start shooting
-        StartCoroutine(ShootProjectiles(Direction));
-    }
-
-    private IEnumerator ShootProjectiles(Vector3 Direction) {
-        for (;;) {
-            // create projectile
-            GameObject projectile = Instantiate(ProjectilePrefab, _projectileSpawnPoint.transform.position, transform.rotation);
-
-            // ignore collisions between dispenser and projectile
-            Physics.IgnoreCollision(projectile.GetComponent<Collider>(), GetComponent<Collider>());
-            Physics.IgnoreCollision(projectile.GetComponent<Collider>(), _projectileSpawnPoint.GetComponent<Collider>());
-
-            // get projectile manager
-            ProjectileManager ProjectileManager = projectile.GetComponent<ProjectileManager>();
-
-            // set projectile attributes
-            ProjectileManager.Direction = Direction;
-            ProjectileManager.Speed = ProjectileSpeed;
-            ProjectileManager.TimeToLive = ProjectileTimeToLive;
-            ProjectileManager.MaxDistance = ProjectileMaxDistance;
-            ProjectileManager.ParentDispenser = gameObject;
-            ProjectileManager.Damage = ProjectileDamage;
-
-            yield return new WaitForSeconds(TimeBetweenProjectiles);
-        }
+        // set projectile attributes
+        projectileScript.Direction = Direction;
+        projectileScript.Speed = ProjectileSpeed;
+        projectileScript.TimeToLive = ProjectileTimeToLive;
+        projectileScript.MaxDistance = ProjectileMaxDistance;
+        projectileScript.ParentDispenser = gameObject;
+        projectileScript.Damage = ProjectileDamage;
     }
 
 }

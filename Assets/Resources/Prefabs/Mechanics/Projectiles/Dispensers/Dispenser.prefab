@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6341370982214878408}
   - component: {fileID: 8641792407143046605}
   - component: {fileID: 1913676904995542507}
-  - component: {fileID: 2723547061540457687}
+  - component: {fileID: 499347640470837584}
   m_Layer: 10
   m_Name: Dispenser
   m_TagString: Untagged
@@ -94,12 +94,20 @@ BoxCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 545724035034546617}
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
   m_IsTrigger: 0
+  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
+  serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &2723547061540457687
+--- !u!114 &499347640470837584
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -108,14 +116,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 545724035034546617}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e35c31ce2183fe848aed8bdf11dd4eb3, type: 3}
+  m_Script: {fileID: 11500000, guid: 8576bc3362c51f84193429e9e17f341a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ProjectilePrefab: {fileID: 8303462922952905289, guid: aca085d697816b54c91682918ed04324, type: 3}
-  ProjectileSpeed: 0.01
+  ProjectilePrefab: {fileID: 8303462922952905289, guid: c90bfb98d8567ca4e939418e4483dac6, type: 3}
+  ProjectileSpeed: 1
   ProjectileTimeToLive: 10
   ProjectileMaxDistance: 10
   TimeBetweenProjectiles: 1
+  ProjectileDamage: 1
+  _projectileSpawnPoint: {fileID: 5700841237982781159}
 --- !u!1 &5700841237982781159
 GameObject:
   m_ObjectHideFlags: 0
@@ -208,8 +218,17 @@ CapsuleCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5700841237982781159}
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
   m_IsTrigger: 0
+  m_ProvidesContacts: 0
   m_Enabled: 1
+  serializedVersion: 2
   m_Radius: 0.5000001
   m_Height: 2
   m_Direction: 1
