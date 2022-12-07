@@ -85,14 +85,22 @@ public class PlayerPCMovement : MonoBehaviour {
             bool movedFromInputs = MoveXZFromInputs();
 
             if (JumpFromInput()) {
-                SetAnimation("Jumping");
+
+                Animator.SetBool("IsJumping", true);
+                Animator.SetBool("IsIdle", false);
+                Animator.SetBool("IsFalling", false);
+                //SetAnimation("Jumping");
             } else if (movedFromInputs) {
                 if (!HandleSlope()) {
                     HandleSteps();
                 }
-                SetAnimation("MovingForward");
+
+                Animator.SetBool("IsIdle", false);
+                //SetAnimation("MovingForward");
             } else {
-                SetAnimation("Idle");
+
+                Animator.SetBool("IsIdle", true);
+                //SetAnimation("Idle");
             }
 
             Rigidbody.velocity = __move;  // apply velocity after inputs
@@ -106,8 +114,11 @@ public class PlayerPCMovement : MonoBehaviour {
             DampenVelocityAndRotateModel();
 
             if (HandleFall()) {
-                if (DelaySince(_lastGrounded, 150) && !(Rigidbody.velocity.y > 0)) {
-                    SetAnimation("Falling");
+                if (DelaySince(_lastGrounded, 150) && !(Rigidbody.velocity.y > -0.5)) {
+                    Animator.SetBool("IsFalling", true);
+                    Animator.SetBool("IsIdle", false);
+                    Animator.SetBool("IsJumping", false);
+                    //SetAnimation("Falling");
                 }
             }
         }
@@ -123,6 +134,10 @@ public class PlayerPCMovement : MonoBehaviour {
             // box overlaps : we're grounded
             if (overlapping.Count > 0) {
                 if (State != PlayerMovementState.GROUNDED) {
+                    //Animator.SetBool("IsGrounded", true);
+                    Animator.SetBool("IsFalling", false);
+                    Animator.SetBool("IsIdle", true);
+                    Animator.SetBool("IsJumping", false);
                     State = PlayerMovementState.GROUNDED;
                     _inAirTimer = 0f;
                     _jumpDampenVelocity = Vector3.zero;  // reset dampening
@@ -139,6 +154,9 @@ public class PlayerPCMovement : MonoBehaviour {
             // not overlap : start falling
             else {
                 if (State == PlayerMovementState.GROUNDED) {
+                    //Animator.SetBool("IsFalling", true);
+                    //Animator.SetBool("IsIdle", false);
+                    //Animator.SetBool("IsJumping", false);
                     State = PlayerMovementState.FALLING;
                 }
             }
