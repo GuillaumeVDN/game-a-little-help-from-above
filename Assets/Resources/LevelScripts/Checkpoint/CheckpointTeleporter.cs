@@ -8,8 +8,8 @@ public class CheckpointTeleporter : MonoBehaviour {
         _checkpointManager = FindObjectOfType<CheckpointManager>();
     }
 
-    void OnTriggerEnter(Collider other) {
-        if (other.gameObject.name == "PlayerPC") {
+    void OnCollisionEnter(Collision collision) {
+        if (collision.gameObject.name == "PlayerPC") {
             _checkpointManager.ResetCheckpoint(true, false);
         }
     }
