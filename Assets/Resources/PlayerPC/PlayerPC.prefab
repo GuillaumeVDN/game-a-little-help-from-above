@@ -72,7 +72,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 2147483647
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -373,7 +373,7 @@ Transform:
   - {fileID: 6996177292979326256}
   - {fileID: 6385000456922091200}
   m_Father: {fileID: 0}
-  m_RootOrder: 1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &7502151418255327382
 Rigidbody:
@@ -475,8 +475,14 @@ MonoBehaviour:
   CameraRaycastMask:
     serializedVersion: 2
     m_Bits: 9984
+  CameraCullingMaskVisible:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  CameraCullingMaskInvisible:
+    serializedVersion: 2
+    m_Bits: 323455
   CameraHolder: {fileID: 3512983539345152679}
-  CameraObject: {fileID: 1605568070850975793}
+  CameraObject: {fileID: 8475765442408279180}
   CameraRaycastTarget: {fileID: 6371045663918176743}
   PlayerModel: {fileID: 6041513730552632442}
 --- !u!114 &3292036314105119843

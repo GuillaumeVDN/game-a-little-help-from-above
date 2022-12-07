@@ -9,10 +9,12 @@ public class PlayerPCCamera : MonoBehaviour {
     [SerializeField] private float CameraClampY = 60f;
     [SerializeField] private float InvisibleBelowDistance = 2.5f;
     [SerializeField] private LayerMask CameraRaycastMask;
+    [SerializeField] private LayerMask CameraCullingMaskVisible;
+    [SerializeField] private LayerMask CameraCullingMaskInvisible;
 
     [Header("References")]
     [SerializeField] private Transform CameraHolder;
-    [SerializeField] private Transform CameraObject;
+    [SerializeField] private Camera CameraObject;
     [SerializeField] private Transform CameraRaycastTarget;
     [SerializeField] private GameObject PlayerModel;
 
@@ -24,7 +26,7 @@ public class PlayerPCCamera : MonoBehaviour {
     private bool _isModelVisible = true;
 
     void Start() {
-        _initialDistance = CameraObject.localPosition.z;
+        _initialDistance = CameraObject.transform.localPosition.z;
         _playerModelRenderers.AddRange(PlayerModel.GetComponentsInChildren<Renderer>());
 
         Cursor.lockState = CursorLockMode.Locked;
@@ -56,17 +58,17 @@ public class PlayerPCCamera : MonoBehaviour {
 
         if (hit) {
             var dist = raycastHit.distance * Mathf.Sign(_initialDistance) * (1 / transform.localScale.z);
-            CameraObject.localPosition = new Vector3(0f, 0f, dist);
+            CameraObject.transform.localPosition = new Vector3(0f, 0f, dist);
             UpdateModelVisibility(Mathf.Abs(dist) >= InvisibleBelowDistance);
         } else {
-            CameraObject.localPosition = new Vector3(0f, 0f, _initialDistance);
+            CameraObject.transform.localPosition = new Vector3(0f, 0f, _initialDistance);
             UpdateModelVisibility(true);
         }
     }
 
     private void UpdateModelVisibility(bool shouldBeVisible) {
         if (_isModelVisible != shouldBeVisible) {
-            _playerModelRenderers.ForEach(r => r.enabled = shouldBeVisible);
+            CameraObject.cullingMask = shouldBeVisible ? CameraCullingMaskVisible : CameraCullingMaskInvisible;
             _isModelVisible = shouldBeVisible;
         }
     }
