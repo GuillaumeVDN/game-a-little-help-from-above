@@ -10,7 +10,7 @@ public class PlayerPCMovement : MonoBehaviour {
 
     [Header("Velocity")]
     [SerializeField] private float MovingVelocity = 1f;
-    [SerializeField] private float FallingVelocity = 0.3f;
+    [SerializeField] private float FallingVelocity = 4f;
     [SerializeField] private float LeapingVelocity = 1f;
 
     [Header("Gravity")]
@@ -21,8 +21,8 @@ public class PlayerPCMovement : MonoBehaviour {
     [SerializeField] private float SlopeAngleLimit = 30f;
 
     [Header("Air")]
-    [SerializeField] private float JumpHeight = 0.3f;
-    [SerializeField] private float GravityIntensity = -15f;
+    [SerializeField] private float JumpHeight = 0.05f;
+    [SerializeField] private float GravityIntensity = -20f;
 
     [Header("References")]
     [SerializeField] private Rigidbody Rigidbody;
@@ -106,7 +106,7 @@ public class PlayerPCMovement : MonoBehaviour {
             DampenVelocityAndRotateModel();
 
             if (HandleFall()) {
-                if (DelaySince(_lastGrounded, 150)) {
+                if (DelaySince(_lastGrounded, 150) && !(Rigidbody.velocity.y > 0)) {
                     SetAnimation("Falling");
                 }
             }
@@ -220,14 +220,14 @@ public class PlayerPCMovement : MonoBehaviour {
     }
 
     private bool HandleFall() {
-        if (State == PlayerMovementState.FALLING) {
+        //if (State == PlayerMovementState.FALLING) {
             _inAirTimer += Time.deltaTime;
             Rigidbody.AddForce(transform.forward * LeapingVelocity);  // when running from edge, keep going a bit toward that direction
             Rigidbody.AddForce(Vector3.down * (_inAirTimer * FallingVelocity));
             return true;
-        }
+        //}
 
-        return false;
+        //return false;
     }
 
     private void SetAnimation(string animation) {
