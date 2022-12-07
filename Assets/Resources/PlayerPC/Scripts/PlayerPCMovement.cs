@@ -114,7 +114,7 @@ public class PlayerPCMovement : MonoBehaviour {
             DampenVelocityAndRotateModel();
 
             if (HandleFall()) {
-                if (DelaySince(_lastGrounded, 150) && !(Rigidbody.velocity.y > -0.5)) {
+                if (DelaySince(_lastGrounded, 50) ) { // TODO: rework steps
                     Animator.SetBool("IsFalling", true);
                     Animator.SetBool("IsIdle", false);
                     Animator.SetBool("IsJumping", false);
