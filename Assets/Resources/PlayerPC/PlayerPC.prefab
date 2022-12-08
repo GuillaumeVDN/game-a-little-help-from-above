@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1183741054908024356
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5816117438674662541}
+  m_Layer: 6
+  m_Name: StepRayUpperRight
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5816117438674662541
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1183741054908024356}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.147, y: 0.285, z: 0.138}
+  m_LocalScale: {x: 0.45613608, y: 0.19999999, z: 0.2925835}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6385000456922091200}
+  m_RootOrder: 4
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2351191064433371951
 GameObject:
   m_ObjectHideFlags: 0
@@ -147,6 +178,37 @@ CapsuleCollider:
   m_Height: 1.7949802
   m_Direction: 1
   m_Center: {x: 0.009924518, y: 0.94894314, z: -0.02324564}
+--- !u!1 &3063452487555531391
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 767599099547912055}
+  m_Layer: 6
+  m_Name: StepRayLowerLeft
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &767599099547912055
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3063452487555531391}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.153, y: 0.06, z: 0.138}
+  m_LocalScale: {x: 0.45613608, y: 0.19999999, z: 0.2925835}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6385000456922091200}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3093730581873554311
 GameObject:
   m_ObjectHideFlags: 0
@@ -178,6 +240,37 @@ Transform:
   m_Father: {fileID: 6385000456922091200}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3686439859363440442
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5306629948684534004}
+  m_Layer: 6
+  m_Name: StepRayUpperCenter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5306629948684534004
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3686439859363440442}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.285, z: 0.138}
+  m_LocalScale: {x: 0.45613608, y: 0.19999999, z: 0.2925835}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6385000456922091200}
+  m_RootOrder: 4
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5535719137970274389
 GameObject:
   m_ObjectHideFlags: 0
@@ -188,7 +281,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5355957356038721861}
   m_Layer: 6
-  m_Name: StepRayLower
+  m_Name: StepRayLowerCenter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -269,8 +362,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.8028877, y: 0.89501745, z: 0.6525337}
-  m_Center: {x: 0.009855536, y: -0.23231028, z: 0.028773047}
+  m_Size: {x: 0.8615403, y: 0.89501745, z: 0.9298372}
+  m_Center: {x: 0.0056659915, y: -0.23231028, z: 0.030409748}
 --- !u!1 &6654089123972578854
 GameObject:
   m_ObjectHideFlags: 0
@@ -302,6 +395,37 @@ Transform:
   m_Father: {fileID: 3512983539345152679}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7051745727520133962
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4611423312838420143}
+  m_Layer: 6
+  m_Name: StepRayLowerRight
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4611423312838420143
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7051745727520133962}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.135, y: 0.06, z: 0.138}
+  m_LocalScale: {x: 0.45613608, y: 0.19999999, z: 0.2925835}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6385000456922091200}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7449210833450054202
 GameObject:
   m_ObjectHideFlags: 0
@@ -312,7 +436,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3434704312399682244}
   m_Layer: 6
-  m_Name: StepRayUpper
+  m_Name: StepRayUpperLeft
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -326,7 +450,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7449210833450054202}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.311, z: 0.138}
+  m_LocalPosition: {x: -0.129, y: 0.285, z: 0.138}
   m_LocalScale: {x: 0.45613608, y: 0.19999999, z: 0.2925835}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -421,10 +545,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.1763613
+  m_Radius: 0.117235996
   m_Height: 1.899767
   m_Direction: 1
-  m_Center: {x: 0.009924546, y: 0.94343656, z: -0.00984941}
+  m_Center: {x: -0.0027224566, y: 0.94343656, z: -0.0036978666}
 --- !u!114 &2457793191578722265
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -452,8 +576,14 @@ MonoBehaviour:
   Rigidbody: {fileID: 7502151418255327382}
   Collider: {fileID: 2115392211145023595}
   GroundCollider: {fileID: 6362182117207744158}
-  StepRayUpper: {fileID: 7449210833450054202}
-  StepRayLower: {fileID: 5535719137970274389}
+  StepRayUpper:
+  - {fileID: 3686439859363440442}
+  - {fileID: 7449210833450054202}
+  - {fileID: 1183741054908024356}
+  StepRayLower:
+  - {fileID: 5535719137970274389}
+  - {fileID: 3063452487555531391}
+  - {fileID: 7051745727520133962}
   PlayerModel: {fileID: 6041513730552632442}
   Animator: {fileID: 1043771622083892410}
 --- !u!114 &5617809211882401312
@@ -1063,10 +1193,22 @@ PrefabInstance:
       addedObject: {fileID: 1970665084841681494}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8f1656d59e296cb43a438e8cca16345d, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 767599099547912055}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8f1656d59e296cb43a438e8cca16345d, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 5355957356038721861}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8f1656d59e296cb43a438e8cca16345d, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 4611423312838420143}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8f1656d59e296cb43a438e8cca16345d, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 3434704312399682244}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8f1656d59e296cb43a438e8cca16345d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5306629948684534004}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8f1656d59e296cb43a438e8cca16345d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5816117438674662541}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8f1656d59e296cb43a438e8cca16345d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5088388936010963074}
