@@ -6,20 +6,36 @@ public class CrankHandPoser : MonoBehaviour {
 
     [SerializeField] private SteamVR_Skeleton_Poser Poser;
     [SerializeField] private Transform Handle;
-    [SerializeField] private Interactable Interactable;
+    [SerializeField] private CircularDrive CircularDrive;
 
-    private Hand _attachedHand;
+    private Transform _initialParent;
 
     void Start() {
-        Interactable.onAttachedToHand += hand => {
-            _attachedHand = hand;
-            _attachedHand.skeleton.BlendToPoser(Poser);
+        CircularDrive.onDrivingStart += hand => {
+            CircularDrive.drivingHand.skeleton.BlendToPoser(Poser, 0.1f);
+            var pose = hand.GetComponent<SteamVR_Behaviour_Pose>();
+            _initialParent = pose.origin;
+            pose.origin = Handle;
         };
-        Interactable.onDetachedFromHand += hand => _attachedHand = null;
+        CircularDrive.onDrivingStop += hand => {
+            CircularDrive.drivingHand.skeleton.BlendToSkeleton(0.1f);
+            var pose = hand.GetComponent<SteamVR_Behaviour_Pose>();
+            pose.origin = _initialParent;
+            _initialParent = null;
+        };
     }
 
-    void Update() {
-        _attachedHand?.transform.SetPositionAndRotation(Handle.transform.position, Handle.transform.rotation);
-    }
+    /*void Update() {
+        Debug.Log("Driving " + CircularDrive.driving + ", with hand " + CircularDrive.drivingHand);
+        if (CircularDrive.driving) {
+            CircularDrive.drivingHand.transform.SetPositionAndRotation(Handle.transform.position, Handle.transform.rotation);
+
+            SteamVR_Action_Pose handPose = CircularDrive.drivingHand.trackedObject?.poseAction;
+            SteamVR_Action_Pose_Source handPoseSource = handPose.GetSourceMap()[SteamVR_Input_Sources.Any];
+
+            CircularDrive.drivingHand.trackedObject?.poseAction?.SetPose();
+            CircularDrive.drivingHand.skeleton.BlendToPoser(Poser, 0f);
+        }
+    }*/
 
 }

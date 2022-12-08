@@ -397,7 +397,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Poser: {fileID: 877593864618933817}
   Handle: {fileID: 308601444722591564}
-  Interactable: {fileID: 308601445394286753}
+  CircularDrive: {fileID: 308601445394286754}
 --- !u!1 &308601445456997602
 GameObject:
   m_ObjectHideFlags: 0
