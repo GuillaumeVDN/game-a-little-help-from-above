@@ -25,8 +25,10 @@ public class ContactPointDetectionAndMovement : MonoBehaviour {
     void OnCollisionExit(Collision collision) {
         if (collision.gameObject.GetComponent<ContactPointTranslation>() != null) {
             ContactPointTranslation translation = collision.gameObject.GetComponent<ContactPointTranslation>();
-            translation.enabled = false;
-            Destroy(translation.ContactPoint.gameObject);
+            if (translation.ContactPoint) {
+                Destroy(translation.ContactPoint.gameObject);
+                translation.enabled = false;
+            }
         }
         if (collision.gameObject.GetComponent<ContactPointRotation>() != null) {
             ContactPointRotation rotation = collision.gameObject.GetComponent<ContactPointRotation>();
