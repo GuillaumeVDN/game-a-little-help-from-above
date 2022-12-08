@@ -470,7 +470,6 @@ GameObject:
   - component: {fileID: 2115392211145023595}
   - component: {fileID: 2457793191578722265}
   - component: {fileID: 5617809211882401312}
-  - component: {fileID: 3292036314105119843}
   - component: {fileID: 5395678831837013380}
   - component: {fileID: 2312459487358748461}
   - component: {fileID: 4626617608572393236}
@@ -573,6 +572,7 @@ MonoBehaviour:
   SlopeAngleLimit: 30
   JumpHeight: 0.05
   GravityIntensity: -20
+  FallingAnimationYTreshold: 0.045
   Rigidbody: {fileID: 7502151418255327382}
   Collider: {fileID: 2115392211145023595}
   GroundCollider: {fileID: 6362182117207744158}
@@ -615,20 +615,6 @@ MonoBehaviour:
   CameraObject: {fileID: 8475765442408279180}
   CameraRaycastTarget: {fileID: 6371045663918176743}
   PlayerModel: {fileID: 6041513730552632442}
---- !u!114 &3292036314105119843
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7709257181168753790}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8e2f0c61b9bcf1b45b237071fa33a12e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  MaxHealth: 5
-  Health: 0
 --- !u!114 &5395678831837013380
 MonoBehaviour:
   m_ObjectHideFlags: 0
