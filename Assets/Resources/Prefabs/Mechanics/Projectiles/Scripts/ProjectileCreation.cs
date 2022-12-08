@@ -11,20 +11,25 @@ public abstract class ProjectileCreation : MonoBehaviour {
     [SerializeField] protected float TimeBetweenProjectiles = 1f;
     [SerializeField] protected float ProjectileDamage = 1f;
 
-    [SerializeField] protected GameObject _projectileSpawnPoint;
+    [SerializeField] protected GameObject ProjectileSpawnPoint;
 
     protected abstract IEnumerator ShootProjectiles();
+    protected CheckpointManager CheckpointManager;
     
+    protected virtual void Start() {
+        CheckpointManager = FindObjectOfType<CheckpointManager>();
+    }
+
     /// <Summary>
     /// Spawn a projectile with a given direction
     /// </Summary>
     protected void CreateProjectile(Vector3 Direction) {
         // create projectile
-        GameObject projectile = Instantiate(ProjectilePrefab, _projectileSpawnPoint.transform.position, transform.rotation);
+        GameObject projectile = Instantiate(ProjectilePrefab, ProjectileSpawnPoint.transform.position, transform.rotation);
 
         // ignore collisions between dispenser and projectile
         Physics.IgnoreCollision(projectile.GetComponent<Collider>(), GetComponent<Collider>());
-        Physics.IgnoreCollision(projectile.GetComponent<Collider>(), _projectileSpawnPoint.GetComponent<Collider>());
+        Physics.IgnoreCollision(projectile.GetComponent<Collider>(), ProjectileSpawnPoint.GetComponent<Collider>());
 
         // get projectile manager
         Projectile projectileScript = projectile.GetComponent<Projectile>();
@@ -36,6 +41,7 @@ public abstract class ProjectileCreation : MonoBehaviour {
         projectileScript.MaxDistance = ProjectileMaxDistance;
         projectileScript.ParentDispenser = gameObject;
         projectileScript.Damage = ProjectileDamage;
+        projectileScript.CheckpointManager = CheckpointManager;
     }
 
 }

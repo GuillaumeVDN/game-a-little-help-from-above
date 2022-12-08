@@ -125,7 +125,7 @@ MonoBehaviour:
   ProjectileMaxDistance: 10
   TimeBetweenProjectiles: 1
   ProjectileDamage: 1
-  _projectileSpawnPoint: {fileID: 5700841237982781159}
+  ProjectileSpawnPoint: {fileID: 5700841237982781159}
 --- !u!1 &5700841237982781159
 GameObject:
   m_ObjectHideFlags: 0

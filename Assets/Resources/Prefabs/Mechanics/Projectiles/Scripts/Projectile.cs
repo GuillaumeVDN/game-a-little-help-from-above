@@ -3,15 +3,15 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour {
 
-    [field: Header("Dispenser")]
-    [field: SerializeField] public GameObject ParentDispenser { get; set; }
-
     [field: Header("Projectile")]
     [field: SerializeField] public Vector3 Direction { get; set; }
     [field: SerializeField] public float Speed { get; set; }
     [field: SerializeField] public float TimeToLive { get; set; }
     [field: SerializeField] public float MaxDistance { get; set; }
     [field: SerializeField] public float Damage { get; set; }
+
+    public GameObject ParentDispenser;
+    public CheckpointManager CheckpointManager;
 
     private Vector3 _parentDispenserPosition;
     private float _startTime;
@@ -24,10 +24,13 @@ public class Projectile : MonoBehaviour {
     }
 
     private void OnCollisionEnter(Collision collsion) {
-        if (collsion.collider.gameObject.name == "PlayerPC") {
-            GameObject player = collsion.collider.gameObject;
-            player.GetComponent<PlayerHealth>().ReduceHealth(Damage);
-            //StartCoroutine(player.GetComponent<PlayerPCMovement>().KnockbackPlayer(player.transform.position - transform.position));
+        if (collsion.collider.gameObject.layer == LayerMask.NameToLayer("PlayerPC")) {
+
+            CheckpointManager.ResetCheckpoint(true, false);
+
+            //GameObject player = collsion.collider.gameObject;
+            //player.GetComponent<PlayerHealth>().ReduceHealth(Damage);
+            
         }
         Destroy(gameObject);
     }
