@@ -7,6 +7,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 using System.Collections;
+using System;
 
 namespace Valve.VR.InteractionSystem
 {
@@ -91,10 +92,15 @@ namespace Valve.VR.InteractionSystem
 		private int dbgObjectCount = 0;
 		private int dbgObjectIndex = 0;
 
-		private bool driving = false;
+		public bool driving { get; private set; } = false;
+		public Hand drivingHand { get; private set; } = null;
 
-		// If the drive is limited as is at min/max, angles greater than this are ignored
-		private float minMaxAngularThreshold = 1.0f;
+		public delegate void HandDelegate(Hand hand);
+        public event HandDelegate onDrivingStart;
+        public event HandDelegate onDrivingStop;
+
+        // If the drive is limited as is at min/max, angles greater than this are ignored
+        private float minMaxAngularThreshold = 1.0f;
 
 		private bool frozen = false;
 		private float frozenAngle = 0.0f;
@@ -208,7 +214,7 @@ namespace Valve.VR.InteractionSystem
 
 				for ( ushort i = 0; i < nCount; ++i )
 				{
-					ushort duration = (ushort)Random.Range( 100, nRangeMax );
+					ushort duration = (ushort)UnityEngine.Random.Range( 100, nRangeMax );
 					hand.TriggerHapticPulse( duration );
 					yield return new WaitForSeconds( .01f );
 				}
@@ -232,10 +238,12 @@ namespace Valve.VR.InteractionSystem
 			{
                 //hand.TriggerHapticPulse() //todo: fix
 				StartCoroutine( HapticPulses( hand, 1.0f, 10 ) );
+				onDrivingStart(hand);
 			}
 
 			driving = false;
-			handHoverLocked = null;
+			drivingHand = null;
+            handHoverLocked = null;
 		}
 
         private GrabTypes grabbedWithType;
@@ -258,8 +266,10 @@ namespace Valve.VR.InteractionSystem
 				}
 
 				driving = true;
+				drivingHand = hand;
+				onDrivingStart(drivingHand);
 
-				ComputeAngle( hand );
+                ComputeAngle( hand );
 				UpdateAll();
 
                 hand.HideGrabHint();
@@ -274,6 +284,8 @@ namespace Valve.VR.InteractionSystem
 				}
 
                 driving = false;
+                drivingHand = null;
+                onDrivingStart(hand);
                 grabbedWithType = GrabTypes.None;
             }
 
@@ -459,7 +471,7 @@ namespace Valve.VR.InteractionSystem
 						float frozenSqDist = ( hand.hoverSphereTransform.position - frozenHandWorldPos ).sqrMagnitude;
 						if ( frozenSqDist > frozenSqDistanceMinMaxThreshold.x )
 						{
-							outAngle = frozenAngle + Random.Range( -1.0f, 1.0f );
+							outAngle = frozenAngle + UnityEngine.Random.Range( -1.0f, 1.0f );
 
 							float magnitude = Util.RemapNumberClamped( frozenSqDist, frozenSqDistanceMinMaxThreshold.x, frozenSqDistanceMinMaxThreshold.y, 0.0f, 1.0f );
 							if ( magnitude > 0 )
