@@ -10,8 +10,8 @@ public class CheckpointCollider : MonoBehaviour {
         _checkpointManager = FindObjectOfType<CheckpointManager>();
     }
 
-    void OnCollisionEnter(Collision collision) {
-        if (collision.collider.gameObject.name == "PlayerPC" && !Checkpoint.AlreadyActivated) {
+    void OnTriggerEnter(Collider col) {
+        if (col.gameObject.name == "PlayerPC" && !Checkpoint.AlreadyActivated) {
             Checkpoint.AlreadyActivated = true;
             _checkpointManager.CurrentCheckpoint = Checkpoint;
         }
