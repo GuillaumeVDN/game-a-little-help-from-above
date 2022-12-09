@@ -322,3 +322,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   IgnoreSelfCollisions: 0
+  LockedMaterial: {fileID: 2100000, guid: b34c6f52070a43546a6bf2e3c662e2d3, type: 2}
+  LockedLayer: 9
+  OriginalMaterial: {fileID: 2100000, guid: cf94a750ff8131146a3a1b363392c137, type: 2}
