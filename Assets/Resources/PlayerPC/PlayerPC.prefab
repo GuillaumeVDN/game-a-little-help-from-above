@@ -174,10 +174,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.3103238
-  m_Height: 1.7949802
+  m_Radius: 0.37307018
+  m_Height: 1.6097282
   m_Direction: 1
-  m_Center: {x: 0.009924518, y: 0.94894314, z: -0.02324564}
+  m_Center: {x: 0.009924518, y: 1.0415685, z: 0.039500743}
 --- !u!1 &3063452487555531391
 GameObject:
   m_ObjectHideFlags: 0
@@ -532,7 +532,7 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7709257181168753790}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 023e54e72d9700a4f8e74fa7221031f0, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
