@@ -238,7 +238,7 @@ namespace Valve.VR.InteractionSystem
 			{
                 //hand.TriggerHapticPulse() //todo: fix
 				StartCoroutine( HapticPulses( hand, 1.0f, 10 ) );
-				onDrivingStart(hand);
+                onDrivingStop?.Invoke(hand);
 			}
 
 			driving = false;
@@ -267,7 +267,7 @@ namespace Valve.VR.InteractionSystem
 
 				driving = true;
 				drivingHand = hand;
-				onDrivingStart(drivingHand);
+				onDrivingStart?.Invoke(drivingHand);
 
                 ComputeAngle( hand );
 				UpdateAll();
@@ -285,7 +285,7 @@ namespace Valve.VR.InteractionSystem
 
                 driving = false;
                 drivingHand = null;
-                onDrivingStart(hand);
+                onDrivingStop?.Invoke(hand);
                 grabbedWithType = GrabTypes.None;
             }
 
