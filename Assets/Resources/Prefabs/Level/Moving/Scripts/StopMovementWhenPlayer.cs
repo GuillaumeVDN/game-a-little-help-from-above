@@ -29,7 +29,6 @@ public class StopMovementWhenPlayer : MonoBehaviour {
     }
 
     public void DeactivateMovement() {
-        Debug.Log("Movement deactivated");
         if (Rotator) {
             Rotator.enabled = false;
         }
@@ -39,7 +38,6 @@ public class StopMovementWhenPlayer : MonoBehaviour {
     }
 
     public void ActivateMovement() {
-        Debug.Log("Movement reactivated");
         if (Rotator) {
             Rotator.enabled = true;
         }
