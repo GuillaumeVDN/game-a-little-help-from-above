@@ -224,7 +224,7 @@ public class PlayerPCMovement : MonoBehaviour {
 
         // rotate model rotation from input
         if (__movingXZ) {
-            var dir = transform.rotation * new Vector3(__inputAxisX, 0, __inputAxisZ);  // rotate the whole thing to match transform orientation
+            var dir = transform.rotation * new Vector3(__inputAxisX, 0, __inputAxisZ).normalized;  // rotate the whole thing to match transform orientation
             _velocityXZ = Vector3.RotateTowards(_velocityXZ, dir, Mathf.Infinity, Mathf.Infinity);
 
             if (float.IsNaN(_velocityXZ.x)) _velocityXZ.x = 0f;
