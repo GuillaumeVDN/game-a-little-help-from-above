@@ -101,7 +101,6 @@ public class PlayerPCMovement : MonoBehaviour {
             }
 
             Rigidbody.velocity = __move;  // apply velocity after inputs
-            Debug.Log(Rigidbody.velocity.magnitude);
 
             if (__movingXZ) {  // rotate model according to inputs
                 PlayerModel.transform.rotation = Quaternion.LookRotation(_velocityXZ, Vector3.up);
