@@ -103,7 +103,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 2147483647
+    m_Bits: 1503103
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -607,10 +607,10 @@ MonoBehaviour:
     m_Bits: 9984
   CameraCullingMaskVisible:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 1503103
   CameraCullingMaskInvisible:
     serializedVersion: 2
-    m_Bits: 323455
+    m_Bits: 1372031
   CameraHolder: {fileID: 3512983539345152679}
   CameraObject: {fileID: 8475765442408279180}
   CameraRaycastTarget: {fileID: 6371045663918176743}
