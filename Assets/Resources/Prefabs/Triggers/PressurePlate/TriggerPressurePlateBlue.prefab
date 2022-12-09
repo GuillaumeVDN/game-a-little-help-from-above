@@ -299,8 +299,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.10068558, y: 0.0059012994, z: 0.100164145}
-  m_Center: {x: 0.000058000907, y: 0.0053341202, z: -0.000087313354}
+  m_Size: {x: 0.10068558, y: 0.0041194027, z: 0.100164145}
+  m_Center: {x: 0.00005800277, y: 0.0077842274, z: -0.000087313354}
 --- !u!114 &3189970759038490386
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -318,6 +318,7 @@ MonoBehaviour:
   EffectOnEnter: {fileID: 0}
   EffectOnStay: {fileID: 0}
   EffectOnExit: {fileID: 0}
+  CancelOnExit: 1
 --- !u!1 &4939488440009035241
 GameObject:
   m_ObjectHideFlags: 0

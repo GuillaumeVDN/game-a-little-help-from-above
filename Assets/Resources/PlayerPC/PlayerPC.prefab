@@ -532,7 +532,7 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7709257181168753790}
-  m_Material: {fileID: 13400000, guid: 023e54e72d9700a4f8e74fa7221031f0, type: 2}
+  m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
