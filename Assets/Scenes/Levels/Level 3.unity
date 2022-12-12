@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.18028334, g: 0.22571328, b: 0.3069217, a: 1}
+  m_IndirectSpecularColor: {r: 0.18028378, g: 0.22571412, b: 0.30692285, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -1094,7 +1094,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3508372339267538263, guid: 36d71c8ef1440f14699f956035afbf01, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.06
+      value: 1.0621
       objectReference: {fileID: 0}
     - target: {fileID: 3508372339267538263, guid: 36d71c8ef1440f14699f956035afbf01, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2904,7 +2904,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3508372339267538263, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.78
+      value: -3.616
       objectReference: {fileID: 0}
     - target: {fileID: 3508372339267538263, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2912,7 +2912,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3508372339267538263, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 11.189
+      value: 11.061
       objectReference: {fileID: 0}
     - target: {fileID: 3508372339267538263, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
       propertyPath: m_LocalRotation.w
