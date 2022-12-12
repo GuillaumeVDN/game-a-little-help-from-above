@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 8755259255993807908}
   - component: {fileID: 35391592863580858}
   - component: {fileID: 8465555210896875109}
+  - component: {fileID: 3318862020982694442}
   m_Layer: 9
   m_Name: Cube
   m_TagString: Untagged
@@ -203,6 +204,28 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &3318862020982694442
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4753427930404911822}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -5495902117074765545, guid: b313780a803c37f4a8b21b9972b44737, type: 3}
 --- !u!1 &5096557286658897403
 GameObject:
   m_ObjectHideFlags: 0
