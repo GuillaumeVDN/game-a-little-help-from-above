@@ -27,46 +27,36 @@ public class VRHandLocker : MonoBehaviour {
 
     public GameObject LockedHand { get; private set; } = null;
     public bool IsAllowed { get; set; } = true;
-    /*private int _layerPlayerVR;
-    private int _layerIntangible;*/
     private Renderer _renderer;
 
     private float _currentChangeTime = 0f;
     private bool _animatingFail = false;
     private float _handDisappearLength;
 
-    /*void Start() {
-        _layerPlayerVR = LayerMask.NameToLayer("PlayerVR");
-        _layerIntangible = LayerMask.NameToLayer("Intangible");
-    }*/
-
     void Update() {
+        // trying to lock hand
         if (LockInput.stateDown && LockedHand == null) {
             if (IsAllowed) {
                 // create locked hand at wrist position
                 var wrist = transform.Find(IsRight ? PathWristRight : PathWristLeft);
                 LockedHand = Instantiate(LockedHandPrefab, wrist.position, wrist.rotation);
-
-                //LockedHand.GetComponent<Animator>().Play("LockedHandAppear");
-
-                // disable hand collider while locked hand exists
-                //SetHandColliderEnabled(false);
-            } else if(!_animatingFail) {
+                return;
+            }
+            if (!_animatingFail) {
                 StartCoroutine(HandLockFailColorChange());
             }
-        } else if(LockInput.stateDown && LockedHand != null && !_animatingFail) {
+        }
+        // trying to lock down but still animating the unlocking
+        else if (LockInput.stateDown && LockedHand != null && !_animatingFail) {
             StartCoroutine(HandLockFailColorChange());
-        } else if (LockInput.stateUp) {
-            if(LockedHand != null) {
-                // start disappearing animation
+        }
+        // trying to unlock
+        else if (LockInput.stateUp) {
+            if (LockedHand != null) {
                 LockedHand.GetComponent<Animator>().Play("LockedHandDisappear");
-
-                // get animation length for waiting for it to finisg
-                _handDisappearLength = LockedHand.GetComponent<Animator>().GetCurrentAnimatorStateInfo(0).length;
-
+                _handDisappearLength = LockedHand.GetComponent<Animator>().GetCurrentAnimatorStateInfo(0).length;  // get animation length to wait for it to finish
                 StartCoroutine(HandLockDisappear());
             }
-            
         }
     }
 
@@ -82,43 +72,12 @@ public class VRHandLocker : MonoBehaviour {
         _animatingFail = false;
     }
 
-    /*private IEnumerator HandLockAppear(GameObject lockedHand) {
-        _lockedHandScale = 0f;
-        while(_lockedHandScale < 1f) {
-            lockedHand.transform.localScale = new Vector3(_lockedHandScale, _lockedHandScale, _lockedHandScale);
-            _lockedHandScale += 1 / 60;
-            yield return null;
-        }
-        Debug.Log("hand appeared");
-    }*/
-
     private IEnumerator HandLockDisappear() {
-
-        // wait until animation finish
-        yield return new WaitForSecondsRealtime(_handDisappearLength);
+        yield return new WaitForSecondsRealtime(_handDisappearLength);  // wait until finish
 
         // destroy object
         Destroy(LockedHand);
         LockedHand = null;
-
-        // enable hand collider again
-        //SetHandColliderEnabled(true);
     }
-
-    /*private void SetHandColliderEnabled(bool enabled) {
-        var handCollider = gameObject.GetComponent<HandPhysics>().handCollider;
-        var layer = enabled ? _layerPlayerVR : _layerIntangible;
-        SetLayerRec(layer, handCollider.transform);
-    }
-    
-    private void SetLayerRec(int newLayer, Transform trans) {
-        trans.gameObject.layer = newLayer;
-        foreach (Transform child in trans) {
-            child.gameObject.layer = newLayer;
-            if (child.childCount > 0) {
-                SetLayerRec(newLayer, child.transform);
-            }
-        }
-    }*/
 
 }
