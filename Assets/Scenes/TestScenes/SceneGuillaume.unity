@@ -399,18 +399,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 50878401}
     m_Modifications:
-    - target: {fileID: 308851177828318645, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
-      propertyPath: m_Layer
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 358760313974135889, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
-      propertyPath: m_Layer
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 2171004298121625928, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
-      propertyPath: m_Layer
-      value: 8
-      objectReference: {fileID: 0}
     - target: {fileID: 2376639274415116981, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
       propertyPath: m_Name
       value: TriggerPressurePlatePC
@@ -446,18 +434,6 @@ PrefabInstance:
     - target: {fileID: 3508372339267538263, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
       propertyPath: m_RootOrder
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3508372339267538263, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3508372339267538263, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3508372339267538263, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3508372339267538263, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
       propertyPath: m_LocalPosition.x
@@ -498,18 +474,6 @@ PrefabInstance:
     - target: {fileID: 3508372339267538263, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4939488440009035241, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
-      propertyPath: m_Layer
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 4941416262673846256, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
-      propertyPath: m_Layer
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 6507764430639064771, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
-      propertyPath: m_Layer
-      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2148,18 +2112,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1298473715}
     m_Modifications:
-    - target: {fileID: 308851177828318645, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
-      propertyPath: m_Layer
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 358760313974135889, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
-      propertyPath: m_Layer
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 2171004298121625928, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
-      propertyPath: m_Layer
-      value: 8
-      objectReference: {fileID: 0}
     - target: {fileID: 2376639274415116981, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
       propertyPath: m_Name
       value: TriggerPressurePlatePC
@@ -2191,18 +2143,6 @@ PrefabInstance:
     - target: {fileID: 3508372339267538263, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
       propertyPath: m_RootOrder
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3508372339267538263, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3508372339267538263, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3508372339267538263, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3508372339267538263, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2243,18 +2183,6 @@ PrefabInstance:
     - target: {fileID: 3508372339267538263, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4939488440009035241, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
-      propertyPath: m_Layer
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 4941416262673846256, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
-      propertyPath: m_Layer
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 6507764430639064771, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
-      propertyPath: m_Layer
-      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
