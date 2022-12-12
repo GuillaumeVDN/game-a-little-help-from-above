@@ -1085,6 +1085,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   LockedHandPrefab: {fileID: 664425592683645340, guid: 6e26a4e45cd3ea343a23c757a25a0c0e, type: 3}
   IsRight: 0
+  CantLockInMask:
+    serializedVersion: 2
+    m_Bits: 49152
   LockFailMaterial: {fileID: 2100000, guid: 93e9557c43d90a74c885d17bf28197b6, type: 2}
   ColorChangeTime: 1
   HandRenderer: {fileID: 0}
@@ -1281,6 +1284,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   LockedHandPrefab: {fileID: 7431177948328091672, guid: 7ed42fe6e76f9a04cabcf14c5931849a, type: 3}
   IsRight: 1
+  CantLockInMask:
+    serializedVersion: 2
+    m_Bits: 49152
   LockFailMaterial: {fileID: 2100000, guid: 93e9557c43d90a74c885d17bf28197b6, type: 2}
   ColorChangeTime: 1
   HandRenderer: {fileID: 0}

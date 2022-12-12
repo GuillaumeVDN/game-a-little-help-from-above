@@ -1,14 +1,17 @@
 using System.Collections;
+using System.Linq;
 using UnityEngine;
 
 using Valve.VR;
 using Valve.VR.InteractionSystem;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class VRHandLocker : MonoBehaviour {
 
     [Header("Hand")]
     [SerializeField] private GameObject LockedHandPrefab;
     [SerializeField] private bool IsRight;
+    [SerializeField] private LayerMask CantLockInMask;
 
     [Header("Lock Fail")]
     [SerializeField] private Material LockFailMaterial;
@@ -36,13 +39,12 @@ public class VRHandLocker : MonoBehaviour {
     void Update() {
         // trying to lock hand
         if (LockInput.stateDown && LockedHand == null) {
-            if (IsAllowed) {
-                // create locked hand at wrist position
-                var wrist = transform.Find(IsRight ? PathWristRight : PathWristLeft);
+            if (IsAllowed && WristCanLockInCurrentArea()) {
+                // create locked hand ; animation will start itself automatically
+                var wrist = GetWrist();
                 LockedHand = Instantiate(LockedHandPrefab, wrist.position, wrist.rotation);
-                return;
             }
-            if (!_animatingFail) {
+            else if (!_animatingFail) {  // couldn't lock, animate fail
                 StartCoroutine(HandLockFailColorChange());
             }
         }
@@ -78,6 +80,27 @@ public class VRHandLocker : MonoBehaviour {
         // destroy object
         Destroy(LockedHand);
         LockedHand = null;
+    }
+
+    private Transform GetWrist() {
+        return transform.Find(IsRight ? PathWristRight : PathWristLeft); 
+    }
+
+    private bool WristCanLockInCurrentArea() {
+        var wrist = GetWrist();
+        var colliders = wrist.GetComponentsInChildren<BoxCollider>();
+        foreach (var collider in colliders) {
+            var center = wrist.position + collider.transform.TransformPoint(collider.center);
+            var overlapping = Physics.OverlapBox(center, collider.bounds.extents, wrist.rotation);
+            if (overlapping.Any(coll => !CanLockInLayer(coll.gameObject.layer))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private bool CanLockInLayer(int layer) {
+        return CantLockInMask != (CantLockInMask | (1 << layer));
     }
 
 }
