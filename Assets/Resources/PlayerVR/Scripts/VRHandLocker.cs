@@ -83,20 +83,25 @@ public class VRHandLocker : MonoBehaviour {
     }
 
     private Transform GetWrist() {
-        return transform.Find(IsRight ? PathWristRight : PathWristLeft); 
+        return transform.Find(IsRight ? PathWristRight : PathWristLeft);
     }
 
     private bool WristCanLockInCurrentArea() {
         var wrist = GetWrist();
-        var colliders = wrist.GetComponentsInChildren<BoxCollider>();
+        var colliders = LockedHandPrefab.GetComponentsInChildren<BoxCollider>();
         foreach (var collider in colliders) {
+            Debug.Log(collider);
             var center = wrist.position + collider.transform.TransformPoint(collider.center);
-            var overlapping = Physics.OverlapBox(center, collider.bounds.extents, wrist.rotation);
+            Debug.Log("center " + center);
+            Debug.Log("wrist " + wrist.position);
+            Debug.Log("bounds " + collider.bounds.extents);
+            var overlapping = Physics.OverlapBox(center, new Vector3(), wrist.rotation);
+            Debug.Log("overlapping " + overlapping.Length);
             if (overlapping.Any(coll => !CanLockInLayer(coll.gameObject.layer))) {
-                return true;
+                return false;
             }
         }
-        return false;
+        return true;
     }
 
     private bool CanLockInLayer(int layer) {
