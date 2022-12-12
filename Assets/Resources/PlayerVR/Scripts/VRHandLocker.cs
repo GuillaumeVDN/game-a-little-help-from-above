@@ -3,8 +3,6 @@ using System.Linq;
 using UnityEngine;
 
 using Valve.VR;
-using Valve.VR.InteractionSystem;
-using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class VRHandLocker : MonoBehaviour {
 
@@ -91,37 +89,17 @@ public class VRHandLocker : MonoBehaviour {
     private bool WristCanLockInCurrentArea() {
         var collider = GameObject.Find(IsRight ? NameColliderRight : NameColliderLeft);
         var colliders = collider.GetComponentsInChildren<SphereCollider>();
-        Debug.Log("Sphere colliders : " + colliders.Length);
         foreach (var coll in colliders) {
             var lossyScale = coll.transform.lossyScale;
             var scale = Mathf.Max(lossyScale.x, lossyScale.y, lossyScale.z);
             var center = coll.transform.TransformPoint(coll.center);
             var radius = scale * coll.radius;
             var overlapping = Physics.OverlapSphere(center, radius);
-            Debug.Log("... checking " + coll.gameObject.name);
-            Debug.Log("- center " + center);
-            Debug.Log("- radius " + radius + " (scale " + scale + ")");
             if (overlapping.Any(coll => !CanLockInLayer(coll.gameObject.layer))) {
                 return false;
             }
         }
         return true;
-
-        /*var wrist = GetWrist();
-        var colliders = LockedHandPrefab.GetComponentsInChildren<BoxCollider>();
-        foreach (var collider in colliders) {
-            Debug.Log(collider);
-            var center = wrist.position + collider.transform.TransformPoint(collider.center);
-            Debug.Log("center " + center);
-            Debug.Log("wrist " + wrist.position);
-            Debug.Log("bounds " + collider.bounds.extents);
-            var overlapping = Physics.OverlapBox(center, new Vector3(), wrist.rotation);
-            Debug.Log("overlapping " + overlapping.Length);
-            if (overlapping.Any(coll => !CanLockInLayer(coll.gameObject.layer))) {
-                return false;
-            }
-        }
-        return true;*/
     }
 
     private bool CanLockInLayer(int layer) {
