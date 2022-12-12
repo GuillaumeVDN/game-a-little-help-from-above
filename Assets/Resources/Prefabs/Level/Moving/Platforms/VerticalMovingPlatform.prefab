@@ -129,7 +129,7 @@ GameObject:
   - component: {fileID: 8355719233482761428}
   - component: {fileID: 656864422104877570}
   - component: {fileID: 6897551491374051284}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: platformLowPoly
   m_TagString: Untagged
   m_Icon: {fileID: 0}

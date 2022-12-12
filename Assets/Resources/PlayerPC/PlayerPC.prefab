@@ -569,7 +569,7 @@ MonoBehaviour:
   MaxDampenSpeed: 3
   DampenSmoothTime: 0.7
   StepSmooth: 2
-  SlopeAngleLimit: 30
+  SlopeAngleLimit: 45
   JumpHeight: 0.05
   GravityIntensity: -20
   FallingAnimationYTreshold: 0.045
