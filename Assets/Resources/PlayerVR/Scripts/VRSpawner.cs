@@ -1,18 +1,29 @@
 using UnityEngine;
+using Valve.VR.InteractionSystem;
 
 public class VRSpawner : MonoBehaviour {
 
     void Start() {
-        var spawn = GameObject.Find("VRSpawn");
-        var playerVR = GameObject.Find("PlayerVR");
-        var camera = GameObject.Find("VRCamera");
+        var spawn = GameObject.Find("VRSpawn").transform;
+        var playerVR = GameObject.Find("PlayerVR").transform;
+        var camera = GameObject.Find("VRCamera").transform;
 
-        var cameraPos = camera.transform.position;
-        var playerPos = playerVR.transform.position;
+        // teleport player
+        var cameraPos = camera.position;
+        var playerPos = playerVR.position;
         var offsetCamPlayer = new Vector3(cameraPos.x - playerPos.x, 0, cameraPos.z - playerPos.z);
-        var newRigPos = new Vector3(spawn.transform.position.x - offsetCamPlayer.x, playerVR.transform.position.y, spawn.transform.position.z - offsetCamPlayer.z);
-        playerVR.transform.SetPositionAndRotation(newRigPos, spawn.transform.rotation);
-        camera.transform.rotation = spawn.transform.rotation;
+        var newRigPos = new Vector3(spawn.position.x - offsetCamPlayer.x, playerVR.position.y, spawn.position.z - offsetCamPlayer.z);
+        playerVR.SetPositionAndRotation(newRigPos, spawn.rotation);
+
+        // rotate 
+        var player = Player.instance;
+        var playerFeetOffset = player.trackingOriginTransform.position - player.feetPositionGuess;
+        player.trackingOriginTransform.position -= playerFeetOffset;
+        var angle = spawn.rotation.eulerAngles.y - player.transform.rotation.eulerAngles.y;
+        player.transform.Rotate(Vector3.up, angle);
+        playerFeetOffset = Quaternion.Euler(0.0f, angle, 0.0f) * playerFeetOffset;
+        player.trackingOriginTransform.position += playerFeetOffset;
+
     }
 
 }
