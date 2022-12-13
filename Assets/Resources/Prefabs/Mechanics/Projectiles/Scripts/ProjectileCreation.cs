@@ -5,7 +5,8 @@ using UnityEngine;
 public abstract class ProjectileCreation : MonoBehaviour {
 
     [Header("Dispensing")]
-    [SerializeField] protected float TimeBetweenProjectiles = 1f;
+    [SerializeField] protected float SpawnDelay = 1f;
+    [SerializeField] protected float SpawnDelayOffset = 0f;
 
     [Header("Projectiles")]
     [SerializeField] protected GameObject ProjectileSpawnPoint;
@@ -30,6 +31,7 @@ public abstract class ProjectileCreation : MonoBehaviour {
         // create projectile
         GameObject projectile = Instantiate(ProjectilePrefab, ProjectileSpawnPoint.transform.position, transform.rotation);
         projectile.transform.localScale = ProjectileScale;
+        projectile.transform.parent = transform;
 
         // ignore collisions between dispenser and projectile
         Physics.IgnoreCollision(projectile.GetComponent<Collider>(), GetComponent<Collider>());

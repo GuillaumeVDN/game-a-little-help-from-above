@@ -31,10 +31,8 @@ public class Dispenser : ProjectileCreation {
 
     protected override IEnumerator ShootProjectiles() {
         for (; ; ) {
-
             CreateProjectile(Direction);
-
-            yield return new WaitForSeconds(TimeBetweenProjectiles);
+            yield return new WaitForSeconds(SpawnDelay + Random.Range(0f, SpawnDelayOffset));
         }
     }
 }

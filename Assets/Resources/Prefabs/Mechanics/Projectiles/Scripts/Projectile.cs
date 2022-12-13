@@ -20,7 +20,7 @@ public class Projectile : MonoBehaviour {
         GetComponent<Rigidbody>().AddForce(Direction * Speed, ForceMode.VelocityChange);
         _startTime = Time.time;
         _parentDispenserPosition = ParentDispenser.transform.position;
-        StartCoroutine(CheckAlive());
+        StartCoroutine(Tick());
     }
 
     private void OnCollisionEnter(Collision collsion) {
@@ -35,13 +35,16 @@ public class Projectile : MonoBehaviour {
         Destroy(gameObject);
     }
 
-    private IEnumerator CheckAlive() {
+    private IEnumerator Tick() {
         for (;;) {
             // check if dead
             if (Time.time - _startTime >= TimeToLive || Vector3.Distance(_parentDispenserPosition, gameObject.transform.position) >= MaxDistance) {
                 Destroy(gameObject);
             }
-            yield return new WaitForSeconds(1f);
+            // rotate
+            transform.localRotation *= Quaternion.Euler(new(5f, 5f, 5f));
+            // wait
+            yield return new WaitForSeconds(.05f);
         }
     }
 
