@@ -13,17 +13,16 @@ public class VRSpawner : MonoBehaviour {
         var playerPos = playerVR.position;
         var offsetCamPlayer = new Vector3(cameraPos.x - playerPos.x, 0, cameraPos.z - playerPos.z);
         var newRigPos = new Vector3(spawn.position.x - offsetCamPlayer.x, playerVR.position.y, spawn.position.z - offsetCamPlayer.z);
-        playerVR.SetPositionAndRotation(newRigPos, spawn.rotation);
+        playerVR.transform.position = newRigPos;
 
         // rotate 
         var player = Player.instance;
         var playerFeetOffset = player.trackingOriginTransform.position - player.feetPositionGuess;
         player.trackingOriginTransform.position -= playerFeetOffset;
-        var angle = spawn.rotation.eulerAngles.y - player.transform.rotation.eulerAngles.y;
+        var angle = spawn.rotation.eulerAngles.y - camera.transform.rotation.eulerAngles.y;
         player.transform.Rotate(Vector3.up, angle);
         playerFeetOffset = Quaternion.Euler(0.0f, angle, 0.0f) * playerFeetOffset;
         player.trackingOriginTransform.position += playerFeetOffset;
-
     }
 
 }
