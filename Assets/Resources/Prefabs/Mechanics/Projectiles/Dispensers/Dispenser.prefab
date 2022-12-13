@@ -34,7 +34,7 @@ Transform:
   m_Children:
   - {fileID: 1209233030373292072}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &6341370982214878408
 MeshFilter:
@@ -119,13 +119,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8576bc3362c51f84193429e9e17f341a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ProjectilePrefab: {fileID: 8303462922952905289, guid: c90bfb98d8567ca4e939418e4483dac6, type: 3}
-  ProjectileSpeed: 1
+  TimeBetweenProjectiles: 0.3
+  ProjectileSpawnPoint: {fileID: 5700841237982781159}
+  ProjectilePrefab: {fileID: 8052730043508215209, guid: f8996919e7d97664297faf0dacc97267, type: 3}
+  ProjectileScale: {x: 0.3, y: 0.3, z: 0.3}
+  ProjectileSpeed: 5
+  ProjectileDamage: 1
   ProjectileTimeToLive: 10
   ProjectileMaxDistance: 10
-  TimeBetweenProjectiles: 1
-  ProjectileDamage: 1
-  ProjectileSpawnPoint: {fileID: 5700841237982781159}
 --- !u!1 &5700841237982781159
 GameObject:
   m_ObjectHideFlags: 0
@@ -153,8 +154,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5700841237982781159}
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 0.58, y: 0.02, z: 0}
-  m_LocalScale: {x: 0.37908885, y: 0.13584319, z: 0.37908885}
+  m_LocalPosition: {x: 0.532, y: 0.02, z: 0}
+  m_LocalScale: {x: 0.6, y: 0.13584319, z: 0.6}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7248986651794495217}

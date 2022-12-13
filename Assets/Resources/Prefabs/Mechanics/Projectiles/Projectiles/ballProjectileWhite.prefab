@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 4961312131106638006}
   - component: {fileID: 7972465689945616100}
   m_Layer: 10
-  m_Name: ballProjectileWhite
+  m_Name: BallProjectileWhite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
