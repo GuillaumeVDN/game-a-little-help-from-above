@@ -115,6 +115,8 @@ MonoBehaviour:
   MovementOutput: {fileID: 0}
   Gain: 1
   TranslationAxis: 2
+  InfiniteMovement: 1
+  PositiveMovement: 1
 --- !u!1 &6521533183991123782
 GameObject:
   m_ObjectHideFlags: 0
@@ -127,7 +129,6 @@ GameObject:
   - component: {fileID: 7378348477157857881}
   - component: {fileID: 4720299697789021843}
   - component: {fileID: 3816119531063294635}
-  - component: {fileID: 4783934611219313881}
   - component: {fileID: 3034022499267133192}
   - component: {fileID: 70734945335130996}
   m_Layer: 10
@@ -203,18 +204,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &3816119531063294635
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6521533183991123782}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c69a2a621bf992540aac43169dd6d5aa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &4783934611219313881
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

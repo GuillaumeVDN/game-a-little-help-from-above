@@ -4,7 +4,13 @@ public class EffectChangeColor : AbstractEffect {
 
     [SerializeField] private GameObject TargetObject;
     [SerializeField] private Material Material;
-    [SerializeField] private int Layer;
+    [SerializeField] private string Layer;
+
+    private int _layer;
+
+    void Start() {
+        _layer = Layer?.Length > 0 ? LayerMask.NameToLayer(Layer) : -1;
+    }
 
     public override void Apply(DoneCallback callback = null) {
         ApplyRec(TargetObject);
@@ -16,7 +22,9 @@ public class EffectChangeColor : AbstractEffect {
         if (renderer) {
             renderer.material = Material;
         }
-        obj.layer = Layer;
+        if (_layer != -1) {
+            obj.layer = _layer;
+        }
 
         foreach (Transform child in obj.transform) {
             ApplyRec(child.gameObject);
