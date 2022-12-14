@@ -276,9 +276,9 @@ MonoBehaviour:
   skeletonMainPose: {fileID: 11400000, guid: 2ff9dc18d72b1354b8043a90fd483fbb, type: 2}
   skeletonAdditionalPoses: []
   showLeftPreview: 0
-  showRightPreview: 1
+  showRightPreview: 0
   previewLeftInstance: {fileID: 0}
-  previewRightInstance: {fileID: 2263969001169755006, guid: 1d0e90825663a5a4c906625651b1a816, type: 3}
+  previewRightInstance: {fileID: 0}
   previewPoseSelection: 0
   blendingBehaviours: []
   scale: 1

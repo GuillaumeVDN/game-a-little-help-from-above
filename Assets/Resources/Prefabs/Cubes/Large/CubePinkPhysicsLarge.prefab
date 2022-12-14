@@ -275,8 +275,8 @@ MonoBehaviour:
   overridePreviewRightHandPrefab: {fileID: 1000010304998954, guid: 6def53d002137b747aec0b29551e0e25, type: 3}
   skeletonMainPose: {fileID: 11400000, guid: 7983430390853404d9d314a81cdc6014, type: 2}
   skeletonAdditionalPoses: []
-  showLeftPreview: 1
-  showRightPreview: 1
+  showLeftPreview: 0
+  showRightPreview: 0
   previewLeftInstance: {fileID: 0}
   previewRightInstance: {fileID: 0}
   previewPoseSelection: 0
