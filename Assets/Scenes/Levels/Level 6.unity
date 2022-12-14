@@ -253,6 +253,22 @@ PrefabInstance:
       propertyPath: EffectOnEnter
       value: 
       objectReference: {fileID: 75877038}
+    - target: {fileID: 3189970759038490386, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
+      propertyPath: EffectsOnExit.Effects.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3189970759038490386, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
+      propertyPath: EffectsOnEnter.Effects.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3189970759038490386, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
+      propertyPath: EffectsOnExit.Effects.Array.data[0]
+      value: 
+      objectReference: {fileID: 75877039}
+    - target: {fileID: 3189970759038490386, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
+      propertyPath: EffectsOnEnter.Effects.Array.data[0]
+      value: 
+      objectReference: {fileID: 75877038}
     - target: {fileID: 3508372339267538263, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
       propertyPath: m_RootOrder
       value: -1
@@ -628,6 +644,14 @@ PrefabInstance:
     - target: {fileID: 9199159935287356116, guid: 29c07f46aab34604295a485652f2b832, type: 3}
       propertyPath: Effect
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 9199159935287356116, guid: 29c07f46aab34604295a485652f2b832, type: 3}
+      propertyPath: PressEffects.Effects.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9199159935287356116, guid: 29c07f46aab34604295a485652f2b832, type: 3}
+      propertyPath: PressEffects.Effects.Array.data[0]
+      value: 
       objectReference: {fileID: 165393653}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -661,7 +685,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   TargetObject: {fileID: 1508389424}
   SetPosition: 1
-  TargetPosition: {x: -4.57, y: 2.43, z: 6.96}
+  TargetPosition: {x: -4.49, y: 2.26, z: 6.85}
   SetRotation: 0
   TargetRotation: {x: 0, y: 0, z: 0}
 --- !u!1001 &205210699
@@ -4779,7 +4803,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3535159843586066690, guid: f6669a21eac2881499c20c996e5c9fb1, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.47853366
+      value: 0.53801537
       objectReference: {fileID: 0}
     - target: {fileID: 3535159843586066690, guid: f6669a21eac2881499c20c996e5c9fb1, type: 3}
       propertyPath: m_LocalPosition.x

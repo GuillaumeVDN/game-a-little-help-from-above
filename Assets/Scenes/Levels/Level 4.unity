@@ -1315,6 +1315,22 @@ PrefabInstance:
       propertyPath: EffectOnEnter
       value: 
       objectReference: {fileID: 741868925}
+    - target: {fileID: 3189970759038490386, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
+      propertyPath: EffectsOnExit.Effects.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3189970759038490386, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
+      propertyPath: EffectsOnEnter.Effects.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3189970759038490386, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
+      propertyPath: EffectsOnExit.Effects.Array.data[0]
+      value: 
+      objectReference: {fileID: 741868924}
+    - target: {fileID: 3189970759038490386, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
+      propertyPath: EffectsOnEnter.Effects.Array.data[0]
+      value: 
+      objectReference: {fileID: 741868925}
     - target: {fileID: 3508372339267538263, guid: b20bcc9b887499240a91660d9c2daacf, type: 3}
       propertyPath: m_RootOrder
       value: -1

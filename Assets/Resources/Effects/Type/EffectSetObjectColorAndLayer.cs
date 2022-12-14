@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EffectChangeColor : AbstractEffect {
+public class EffectSetObjectColorAndLayer : AbstractEffect {
 
     [SerializeField] private GameObject TargetObject;
     [SerializeField] private Material Material;
