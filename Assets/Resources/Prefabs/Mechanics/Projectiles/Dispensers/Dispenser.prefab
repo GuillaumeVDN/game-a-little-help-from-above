@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8641792407143046605}
   - component: {fileID: 1913676904995542507}
   - component: {fileID: 499347640470837584}
-  m_Layer: 10
+  m_Layer: 9
   m_Name: Dispenser
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -64,7 +64,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: cf94a750ff8131146a3a1b363392c137, type: 2}
+  - {fileID: 2100000, guid: b34c6f52070a43546a6bf2e3c662e2d3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -119,7 +119,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8576bc3362c51f84193429e9e17f341a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  TimeBetweenProjectiles: 0.3
+  SpawnDelay: 1
+  SpawnDelayOffset: 0
   ProjectileSpawnPoint: {fileID: 5700841237982781159}
   ProjectilePrefab: {fileID: 8052730043508215209, guid: f8996919e7d97664297faf0dacc97267, type: 3}
   ProjectileScale: {x: 0.3, y: 0.3, z: 0.3}
@@ -139,7 +140,7 @@ GameObject:
   - component: {fileID: 7966691581737488216}
   - component: {fileID: 1472158722103513811}
   - component: {fileID: 5124083158624146895}
-  m_Layer: 10
+  m_Layer: 9
   m_Name: ProjectileSpawnPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -189,7 +190,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: cf94a750ff8131146a3a1b363392c137, type: 2}
+  - {fileID: 2100000, guid: b34c6f52070a43546a6bf2e3c662e2d3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
