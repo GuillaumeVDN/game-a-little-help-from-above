@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Valve.VR.InteractionSystem;
-using static AbstractEffect;
 
 [Serializable]
 public class EffectList {

@@ -44,7 +44,6 @@ GameObject:
   - component: {fileID: 395982205409645159}
   - component: {fileID: 8972188774998746361}
   - component: {fileID: 686117024988952614}
-  - component: {fileID: 5623560773363260927}
   m_Layer: 9
   m_Name: Cube
   m_TagString: Untagged
@@ -117,28 +116,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &5623560773363260927
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4398244237273144461}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -5495902117074765545, guid: 85186659d3245ee41a8b107b050cfca7, type: 3}
 --- !u!1 &5644034933044702969
 GameObject:
   m_ObjectHideFlags: 0
@@ -150,6 +127,7 @@ GameObject:
   - component: {fileID: 1021845363738900292}
   - component: {fileID: 2001244456231933289}
   - component: {fileID: 6718726885173300472}
+  - component: {fileID: 704939097494007830}
   m_Layer: 9
   m_Name: Cube.001
   m_TagString: Untagged
@@ -222,3 +200,25 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &704939097494007830
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5644034933044702969}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4493585093827132993, guid: 85186659d3245ee41a8b107b050cfca7, type: 3}
