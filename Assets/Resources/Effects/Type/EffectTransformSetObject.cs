@@ -14,7 +14,7 @@ public class EffectTransformSetObject : AbstractEffect {
 
     public override void Apply(DoneCallback callback = null) {
         if (SetPosition) {
-            TargetObject.position = TargetPosition;
+            TargetObject.position = TargetObject.parent.TransformPoint(TargetPosition);
         }
         if (SetRotation) {
             TargetObject.rotation = Quaternion.Euler(TargetRotation.x, TargetRotation.y, TargetRotation.z);
