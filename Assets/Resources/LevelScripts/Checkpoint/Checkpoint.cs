@@ -4,6 +4,15 @@ using UnityEngine;
 public class Checkpoint {
 
     [field: SerializeField] public Transform Point { get; set; }
-    [field: SerializeField] public bool AlreadyActivated { get; set; } = false;
+    [field: SerializeField] public CheckpointType Type { get; set; } = CheckpointType.PLATFORM;
 
+    public override string ToString() {
+        return "(" + Type + ", " + Point.position + ")";
+    }
+
+}
+
+public enum CheckpointType {
+    PUZZLE,
+    PLATFORM
 }

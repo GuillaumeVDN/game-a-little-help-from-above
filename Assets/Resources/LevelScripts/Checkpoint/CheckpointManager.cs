@@ -4,44 +4,51 @@ using UnityEngine;
 [Serializable]
 public class CheckpointManager : MonoBehaviour {
 
-    [field: SerializeField] public Checkpoint CurrentCheckpoint { get; set; }
-    [SerializeField] private int ResetDelaySeconds = 1;
-
-    private DateTime _lastReset = DateTime.Now;
+    public Checkpoint CurrentCheckpointPuzzle { get; private set; } = null;
+    public Checkpoint CurrentCheckpointPlatform { get; private set; } = null;
 
     void Update() {
-        if (Input.GetButtonDown("Reset") && CurrentCheckpoint != null) {
-            if ((DateTime.Now - _lastReset).TotalSeconds >= ResetDelaySeconds) {
-                ResetCheckpoint(true, true);
-                _lastReset = DateTime.Now;
-            }
+        if (Input.GetButtonDown("Reset")) {
+            ResetCheckpoint(CheckpointType.PUZZLE);
         }
     }
 
-    public void ResetCheckpoint(bool resetPlayer, bool resetObjects) {
-        if (CurrentCheckpoint == null) {
+    public void SetCurrentCheckpoint(Checkpoint checkpoint) {
+        if (checkpoint.Type == CheckpointType.PUZZLE) {
+            CurrentCheckpointPuzzle = checkpoint;
+        } else if (checkpoint.Type == CheckpointType.PLATFORM) {
+            CurrentCheckpointPlatform = checkpoint;
+        }
+    }
+
+    public void ResetCheckpoint(CheckpointType restriction) {
+        // find allowed checkpoint
+        var checkpoint = restriction switch {
+            CheckpointType.PUZZLE => CurrentCheckpointPuzzle,
+            _ => CurrentCheckpointPlatform ?? CurrentCheckpointPuzzle
+        };
+        Debug.Log("reset to " + restriction + ", checkpoint " + checkpoint + ", CurrentCheckpointPuzzle " + CurrentCheckpointPuzzle + ", CurrentCheckpointPlatform " + CurrentCheckpointPlatform);
+        if (checkpoint == null) {
             return;
         }
 
         // teleport player
-        if (resetPlayer) {
-            var playerPC = GameObject.Find("PlayerPC");
-            var point = CurrentCheckpoint.Point.transform;
-            var rot = point.rotation;
+        var playerPC = GameObject.Find("PlayerPC");
+        var point = checkpoint.Point.transform;
+        var rot = point.rotation;
 
-            playerPC.transform.SetPositionAndRotation(point.position, rot);
-            playerPC.GetComponent<PlayerPCCamera>().SetRotation(rot);
+        playerPC.transform.SetPositionAndRotation(point.position, rot);
+        playerPC.GetComponent<PlayerPCCamera>().SetRotation(rot);
 
-            // reset grabbed objects
-            var pickup = playerPC.GetComponent<PlayerPCPickUp>();
-            var releasedData = pickup.ReleaseObject()?.GetComponent<ObjectCheckpointData>();
-            if (releasedData) {
-                releasedData.ResetPositionAndRotation();
-            }
+        // reset grabbed objects
+        var pickup = playerPC.GetComponent<PlayerPCPickUp>();
+        var releasedData = pickup.ReleaseObject()?.GetComponent<ObjectCheckpointData>();
+        if (releasedData) {
+            releasedData.ResetPositionAndRotation();
         }
 
         // teleport objects
-        if (resetObjects) {
+        if (restriction == CheckpointType.PUZZLE) {
             var datas = FindObjectsOfType<ObjectCheckpointData>();
             foreach (var data in datas) {
                 data.ResetPositionAndRotation();

@@ -4,6 +4,8 @@ using Valve.VR.InteractionSystem;
 public class VRSpawner : MonoBehaviour {
 
     void Start() {
+        if (GameObject.Find("PlayerVR") == null) return;  // testing
+
         var spawn = GameObject.Find("VRSpawn").transform;
         var playerVR = GameObject.Find("PlayerVR").transform;
         var camera = GameObject.Find("VRCamera").transform;
