@@ -51,6 +51,7 @@ public class PlayerPCMovement : MonoBehaviour {
     public DateTime LastLanding { get; private set; } = DateTime.Now;
     public float VelocityYBeforeLastLanding { get; private set; } = 0f;
     private float _inAirTimer = 0;
+    private bool _inAirBecauseJump = false;
     private Vector3 _jumpDampenVelocity = Vector3.zero;
     private BoxCollider _groundColliderComp;
 
@@ -64,13 +65,18 @@ public class PlayerPCMovement : MonoBehaviour {
     void Update() {
         // jump here since FixedUpdate is not called every frame
         if (State == PlayerMovementState.GROUNDED && Input.GetButtonDown("Jump")) {
-            State = PlayerMovementState.JUMPING;
-            _lastJump = DateTime.Now;
-
-            var vel = Rigidbody.velocity;
-            vel.y = Mathf.Sqrt(-2f * GravityIntensity * JumpHeight);
-            Rigidbody.velocity = vel;
+            Jump();
         }
+    }
+
+    private void Jump() {
+        State = PlayerMovementState.JUMPING;
+        _lastJump = DateTime.Now;
+        _inAirBecauseJump = true;
+
+        var vel = Rigidbody.velocity;
+        vel.y = Mathf.Sqrt(-2f * GravityIntensity * JumpHeight);
+        Rigidbody.velocity = vel;
     }
 
     // ... shared variables used in FixedUpdate() and its subfunctions
@@ -138,6 +144,7 @@ public class PlayerPCMovement : MonoBehaviour {
                     Animator.SetBool("IsJumping", false);
                     State = PlayerMovementState.GROUNDED;
                     _inAirTimer = 0f;
+                    _inAirBecauseJump = false;
                     _jumpDampenVelocity = Vector3.zero;  // reset dampening
 
                     LastLanding = DateTime.Now;
@@ -232,8 +239,11 @@ public class PlayerPCMovement : MonoBehaviour {
 
     private void HandleFall() {
         _inAirTimer += Time.deltaTime;
-        Rigidbody.AddForce(transform.forward * LeapingVelocity);  // when running from edge, keep going a bit toward that direction
         Rigidbody.AddForce(Vector3.down * (_inAirTimer * FallingVelocity));
+
+        if (!_inAirBecauseJump) {
+            Rigidbody.AddForce(transform.forward * LeapingVelocity);  // when running from edge, keep going a bit toward that direction
+        }
     }
 
     private void SetAnimation(string animation) {
