@@ -10,7 +10,7 @@ public class Spawner : MonoBehaviour {
 
     void Start() {
         _checkpointManager = FindObjectOfType<CheckpointManager>();
-        _checkpointManager.CurrentCheckpoint = InitialCheckpoint;
+        _checkpointManager.SetCurrentCheckpoint(InitialCheckpoint);
 
         GameObject player = Instantiate(PlayerPrefab, SpawnPoint);
         player.name = "PlayerPC";

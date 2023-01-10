@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Checkpoint:
     <Point>k__BackingField: {fileID: 4521945474847912172}
-    <AlreadyActivated>k__BackingField: 0
+    <Type>k__BackingField: 0
 --- !u!65 &3000810886941778725
 BoxCollider:
   m_ObjectHideFlags: 0

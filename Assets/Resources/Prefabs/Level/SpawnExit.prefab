@@ -47,10 +47,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3362145dffb78541872765092d4e393, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <CurrentCheckpoint>k__BackingField:
-    <Point>k__BackingField: {fileID: 0}
-    <AlreadyActivated>k__BackingField: 0
-  ResetDelaySeconds: 5
 --- !u!114 &708727061957151799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67,7 +63,7 @@ MonoBehaviour:
   SpawnPoint: {fileID: 789994738588993729}
   InitialCheckpoint:
     <Point>k__BackingField: {fileID: 789994738588993729}
-    <AlreadyActivated>k__BackingField: 1
+    <Type>k__BackingField: 0
 --- !u!1 &3910384586093805654
 GameObject:
   m_ObjectHideFlags: 0

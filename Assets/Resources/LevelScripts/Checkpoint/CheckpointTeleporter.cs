@@ -10,7 +10,7 @@ public class CheckpointTeleporter : MonoBehaviour {
 
     void OnCollisionEnter(Collision collision) {
         if (collision.gameObject.name == "PlayerPC") {
-            _checkpointManager.ResetCheckpoint(true, false);
+            _checkpointManager.ResetCheckpoint(CheckpointType.PLATFORM);
         }
     }
 

@@ -22,15 +22,16 @@ public class PlayerPCPickUp : MonoBehaviour {
     }
 
     void Update() {
-        if (Input.GetButtonDown("PickUp") && _pickedUpObject == null) {
-            var colliders = Physics.OverlapSphere(gameObject.transform.position, PickUpRadius, PickUpMasks);
-            var obj = colliders.FirstOrDefault(c => c.GetComponent<PCGrabbable>() != null);
-            if (obj != null) {
-                PickupObject(obj.gameObject);
+        if (Input.GetButtonDown("PickUp")) {
+            if (_pickedUpObject == null) {
+                var colliders = Physics.OverlapSphere(gameObject.transform.position, PickUpRadius, PickUpMasks);
+                var obj = colliders.FirstOrDefault(c => c.GetComponent<PCGrabbable>() != null);
+                if (obj != null) {
+                    PickupObject(obj.gameObject);
+                }
+            } else {
+                ReleaseObject();
             }
-        }
-        else if (Input.GetButtonUp("PickUp")) {
-            ReleaseObject();
         }
     }
 

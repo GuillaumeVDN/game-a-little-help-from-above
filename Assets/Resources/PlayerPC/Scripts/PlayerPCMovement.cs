@@ -51,6 +51,7 @@ public class PlayerPCMovement : MonoBehaviour {
     public DateTime LastLanding { get; private set; } = DateTime.Now;
     public float VelocityYBeforeLastLanding { get; private set; } = 0f;
     private float _inAirTimer = 0;
+    private bool _inAirBecauseJump = false;
     private Vector3 _jumpDampenVelocity = Vector3.zero;
     private BoxCollider _groundColliderComp;
 
@@ -61,19 +62,28 @@ public class PlayerPCMovement : MonoBehaviour {
         _stairsRaycastMaxDistance = _playerHeight * 0.1f;
     }
 
-    // ... shared variables used in the "Update() + FixedUpdate()" lifecycle subfunctions
-    private float __inputAxisZ;
-    private float __inputAxisX;
-    private DateTime __lastJumpInput;
-    private bool __movingXZ;
-    private Vector3 __move;
-
     void Update() {
-        // get key down here and process it in FixedUpdate() to be in sync with the physics engine
-        if (Input.GetButtonDown("Jump")) {
-            __lastJumpInput = DateTime.Now;
+        // jump here since FixedUpdate is not called every frame
+        if (State == PlayerMovementState.GROUNDED && Input.GetButtonDown("Jump")) {
+            Jump();
         }
     }
+
+    private void Jump() {
+        State = PlayerMovementState.JUMPING;
+        _lastJump = DateTime.Now;
+        _inAirBecauseJump = true;
+
+        var vel = Rigidbody.velocity;
+        vel.y = Mathf.Sqrt(-2f * GravityIntensity * JumpHeight);
+        Rigidbody.velocity = vel;
+    }
+
+    // ... shared variables used in FixedUpdate() and its subfunctions
+    private float __inputAxisZ;
+    private float __inputAxisX;
+    private bool __movingXZ;
+    private Vector3 __move;
 
     void FixedUpdate() {
         __inputAxisZ = Input.GetAxis("Vertical");  // get values for movement on axes
@@ -85,24 +95,23 @@ public class PlayerPCMovement : MonoBehaviour {
 
         // handle grounded movements
         if (State == PlayerMovementState.GROUNDED) {
-            bool movedFromInputs = MoveXZFromInputs();
 
-            if (JumpFromInput()) {
-                Animator.SetBool("IsJumping", true);
-                Animator.SetBool("IsIdle", false);
-                Animator.SetBool("IsFalling", false);
-            } else if (movedFromInputs) {
+            // call various subfunctions for different scenarios (normal, slope, etc.)
+            bool movedFromInputs = CalculateMoveXZFromInputs();
+            if (movedFromInputs) {
                 if (!HandleSlope()) {
                     HandleSteps();
                 }
-                Animator.SetBool("IsIdle", false);
-            } else {
-                Animator.SetBool("IsIdle", true);
             }
 
-            Rigidbody.velocity = __move;  // apply velocity after inputs
+            // apply velocity after inputs
+            Rigidbody.velocity = __move;
 
-            if (__movingXZ) {  // rotate model according to inputs
+            // set idle animation if moved
+            Animator.SetBool("IsIdle", !movedFromInputs);
+
+            // rotate model according to inputs
+            if (__movingXZ) {
                 PlayerModel.transform.rotation = Quaternion.LookRotation(_velocityXZ, Vector3.up);
             }
         }
@@ -135,6 +144,7 @@ public class PlayerPCMovement : MonoBehaviour {
                     Animator.SetBool("IsJumping", false);
                     State = PlayerMovementState.GROUNDED;
                     _inAirTimer = 0f;
+                    _inAirBecauseJump = false;
                     _jumpDampenVelocity = Vector3.zero;  // reset dampening
 
                     LastLanding = DateTime.Now;
@@ -156,19 +166,7 @@ public class PlayerPCMovement : MonoBehaviour {
         }
     }
 
-    private bool JumpFromInput() {
-        if ((DateTime.Now - __lastJumpInput).TotalMilliseconds > 50) {
-            return false;
-        }
-
-        State = PlayerMovementState.JUMPING;
-        _lastJump = DateTime.Now;
-        __move.y = Mathf.Sqrt(-2f * GravityIntensity * JumpHeight);
-
-        return true;
-    }
-
-    private bool MoveXZFromInputs() {
+    private bool CalculateMoveXZFromInputs() {
         // increase velocity from inputs
         if (__movingXZ) {
             _velocityXZ = new Vector3(__inputAxisX, 0, __inputAxisZ).normalized * MovingVelocity;
@@ -241,8 +239,11 @@ public class PlayerPCMovement : MonoBehaviour {
 
     private void HandleFall() {
         _inAirTimer += Time.deltaTime;
-        Rigidbody.AddForce(transform.forward * LeapingVelocity);  // when running from edge, keep going a bit toward that direction
         Rigidbody.AddForce(Vector3.down * (_inAirTimer * FallingVelocity));
+
+        if (!_inAirBecauseJump) {
+            Rigidbody.AddForce(transform.forward * LeapingVelocity);  // when running from edge, keep going a bit toward that direction
+        }
     }
 
     private void SetAnimation(string animation) {
