@@ -36,6 +36,8 @@ public class VRHandLocker : MonoBehaviour {
     private bool _animatingFail = false;
     private float _handDisappearLength;
 
+    private float _disableHandCollisionsTime = 0.4f;
+
     void Update() {
         // trying to lock hand
         if (LockInput.stateDown && LockedHand == null) {
@@ -43,6 +45,8 @@ public class VRHandLocker : MonoBehaviour {
                 // create locked hand ; animation will start itself automatically
                 var wrist = GetWrist();
                 LockedHand = Instantiate(LockedHandPrefab, wrist.position, wrist.rotation);
+                //deactivate colliders to avoid collisions when spawning
+                StartCoroutine(HandSpawnAvoidCollisions(LockedHand));
             }
             else if (!_animatingFail) {  // couldn't lock, animate fail
                 StartCoroutine(HandLockFailColorChange());
@@ -55,11 +59,33 @@ public class VRHandLocker : MonoBehaviour {
         // trying to unlock
         else if (LockInput.stateUp) {
             if (LockedHand != null) {
+                //deactivate colliders to avoid collisions when destroying hand
+                foreach (BoxCollider box in LockedHand.GetComponents<BoxCollider>()) {
+                    box.enabled = false;
+                }
                 LockedHand.GetComponent<Animator>().Play("LockedHandDisappear");
                 _handDisappearLength = LockedHand.GetComponent<Animator>().GetCurrentAnimatorStateInfo(0).length;  // get animation length to wait for it to finish
                 StartCoroutine(HandLockDisappear());
             }
         }
+    }
+
+    private IEnumerator HandSpawnAvoidCollisions(GameObject hand) {
+        foreach(BoxCollider box in hand.GetComponents<BoxCollider>()) {
+            box.enabled = false;
+        }
+        Debug.Log("collider disabled");
+        float time = 0;
+        while(time < _disableHandCollisionsTime) {
+            yield return null;
+            time += Time.deltaTime;
+        }
+        if(hand != null) {
+            foreach (BoxCollider box in hand.GetComponents<BoxCollider>()) {
+                box.enabled = true;
+            }
+        }
+        Debug.Log("collider enabled");
     }
 
     private IEnumerator HandLockFailColorChange() {
