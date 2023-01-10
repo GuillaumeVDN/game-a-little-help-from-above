@@ -29,6 +29,7 @@ public class PlayerPCMovement : MonoBehaviour {
     [SerializeField] private Rigidbody Rigidbody;
     [SerializeField] private CapsuleCollider Collider;
     [SerializeField] private GameObject GroundCollider;
+    [SerializeField] private GameObject JumpGroundToleranceCollider;
     [SerializeField] private GameObject[] StepRayUpper;
     [SerializeField] private GameObject[] StepRayLower;
     [SerializeField] private GameObject PlayerModel;
@@ -47,25 +48,40 @@ public class PlayerPCMovement : MonoBehaviour {
     private Vector3 _velocityXZ = new();
     private Vector3 _velocityXZSlope = new();
 
-    private DateTime _lastJump = DateTime.Now;
-    public DateTime LastLanding { get; private set; } = DateTime.Now;
+    private DateTime _lastJump = DateTime.MinValue;
+    private DateTime _lastFallStart = DateTime.MinValue;
+    public DateTime LastLanding { get; private set; } = DateTime.MinValue;
     public float VelocityYBeforeLastLanding { get; private set; } = 0f;
     private float _inAirTimer = 0;
     private bool _inAirBecauseJump = false;
     private Vector3 _jumpDampenVelocity = Vector3.zero;
     private BoxCollider _groundColliderComp;
-
+    private BoxCollider _jumpToleranceGroundColliderComp;
+    
     void Start() {
         Rigidbody.freezeRotation = true;
         _groundColliderComp = GroundCollider.GetComponent<BoxCollider>();
+        _jumpToleranceGroundColliderComp = JumpGroundToleranceCollider.GetComponent<BoxCollider>();
         _playerHeight = transform.TransformVector(0f, Collider.height, 0f).y;
         _stairsRaycastMaxDistance = _playerHeight * 0.1f;
     }
 
     void Update() {
         // jump here since FixedUpdate is not called every frame
-        if (State == PlayerMovementState.GROUNDED && Input.GetButtonDown("Jump")) {
-            Jump();
+        if (Input.GetButtonDown("Jump")) {
+            // jump because is on the ground
+            if (State == PlayerMovementState.GROUNDED) {
+                Jump();
+            }
+            // jump because tolerance of small falling (such as when going down stairs or down a slope)
+            else {
+                if (!DelaySince(_lastFallStart, 500)) {  // make sure we just only started falling (to avoid falling for a while and then jumping on an object that's not supposed to be ground)
+                    int overlapping = Physics.OverlapBox(JumpGroundToleranceCollider.transform.position, _jumpToleranceGroundColliderComp.bounds.extents, JumpGroundToleranceCollider.transform.rotation, GroundMask).Where(x => !x.isTrigger).Count();
+                    if (overlapping > 0) {  // make sure there's something below our feet (to avoid jumping mid-air)
+                        Jump();
+                    }
+                }
+            }
         }
     }
 
@@ -131,13 +147,9 @@ public class PlayerPCMovement : MonoBehaviour {
 
     private void DetectGroundedAndSlope() {
         if (DelaySince(_lastJump, 50)) {  // small delay because of our colliding box
-            var overlapping = Physics
-                .OverlapBox(GroundCollider.transform.position, _groundColliderComp.bounds.extents, GroundCollider.transform.rotation, GroundMask)
-                .Where(x => !x.isTrigger)
-                .ToList();
-            
             // box overlaps : we're grounded
-            if (overlapping.Count > 0) {
+            int overlapping = Physics.OverlapBox(GroundCollider.transform.position, _groundColliderComp.bounds.extents, GroundCollider.transform.rotation, GroundMask).Where(x => !x.isTrigger).Count();
+            if (overlapping > 0) {
                 if (State != PlayerMovementState.GROUNDED) {
                     Animator.SetBool("IsFalling", false);
                     Animator.SetBool("IsIdle", true);
@@ -161,6 +173,7 @@ public class PlayerPCMovement : MonoBehaviour {
             else {
                 if (State == PlayerMovementState.GROUNDED) {
                     State = PlayerMovementState.FALLING;
+                    _lastFallStart = DateTime.Now;
                 }
             }
         }
