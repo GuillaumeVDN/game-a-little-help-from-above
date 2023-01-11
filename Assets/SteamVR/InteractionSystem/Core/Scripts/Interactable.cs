@@ -91,6 +91,7 @@ namespace Valve.VR.InteractionSystem
         public bool isDestroying { get; protected set; }
         public bool isHovering { get; protected set; }
         public bool wasHovering { get; protected set; }
+        public bool isPinged { get; protected set; }
 
 
         private void Awake()
@@ -145,10 +146,9 @@ namespace Valve.VR.InteractionSystem
             for (int skinnedIndex = 0; skinnedIndex < existingSkinnedRenderers.Length; skinnedIndex++)
             {
                 SkinnedMeshRenderer existingSkinned = existingSkinnedRenderers[skinnedIndex];
-
                 if (ShouldIgnoreHighlight(existingSkinned))
                     continue;
-
+                
                 GameObject newSkinnedHolder = new GameObject("SkinnedHolder");
                 newSkinnedHolder.transform.parent = highlightHolder.transform;
                 SkinnedMeshRenderer newSkinned = newSkinnedHolder.AddComponent<SkinnedMeshRenderer>();
@@ -236,7 +236,7 @@ namespace Valve.VR.InteractionSystem
                     highlightRenderer.transform.position = existingRenderer.transform.position;
                     highlightRenderer.transform.rotation = existingRenderer.transform.rotation;
                     highlightRenderer.transform.localScale = existingRenderer.transform.lossyScale;
-                    highlightRenderer.enabled = isHovering && existingRenderer.enabled && existingRenderer.gameObject.activeInHierarchy;
+                    highlightRenderer.enabled = (isHovering || isPinged) && existingRenderer.enabled && existingRenderer.gameObject.activeInHierarchy;
                 }
                 else if (highlightRenderer != null)
                     highlightRenderer.enabled = false;
@@ -285,7 +285,7 @@ namespace Valve.VR.InteractionSystem
             {
                 UpdateHighlightRenderers();
 
-                if (isHovering == false && highlightHolder != null)
+                if (isHovering == false && highlightHolder != null && isPinged == false)
                     Destroy(highlightHolder);
             }
         }
@@ -366,6 +366,17 @@ namespace Valve.VR.InteractionSystem
 
             if (highlightHolder != null)
                 Destroy(highlightHolder);
+        }
+
+        public void StartHighlight() {
+            isPinged = true;
+            CreateHighlightRenderers();
+        }
+
+        public void StopHighlight() {
+            if(highlightHolder != null) {
+                isPinged = false;
+            }
         }
     }
 }

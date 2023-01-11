@@ -74,7 +74,6 @@ public class VRHandLocker : MonoBehaviour {
         foreach(BoxCollider box in hand.GetComponents<BoxCollider>()) {
             box.enabled = false;
         }
-        Debug.Log("collider disabled");
         float time = 0;
         while(time < _disableHandCollisionsTime) {
             yield return null;
@@ -85,7 +84,6 @@ public class VRHandLocker : MonoBehaviour {
                 box.enabled = true;
             }
         }
-        Debug.Log("collider enabled");
     }
 
     private IEnumerator HandLockFailColorChange() {
