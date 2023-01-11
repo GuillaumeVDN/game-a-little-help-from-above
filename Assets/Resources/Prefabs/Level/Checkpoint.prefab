@@ -149,8 +149,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Checkpoint:
-    <Point>k__BackingField: {fileID: 4521945474847912172}
-    <Type>k__BackingField: 0
+    Point: {fileID: 4521945474847912172}
+    Type: 0
+    RemoveObjectsOnActivate: []
 --- !u!65 &3000810886941778725
 BoxCollider:
   m_ObjectHideFlags: 0

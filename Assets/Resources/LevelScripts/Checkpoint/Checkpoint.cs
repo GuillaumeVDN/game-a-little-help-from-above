@@ -3,8 +3,9 @@ using UnityEngine;
 [System.Serializable]
 public class Checkpoint {
 
-    [field: SerializeField] public Transform Point { get; set; }
-    [field: SerializeField] public CheckpointType Type { get; set; } = CheckpointType.PLATFORM;
+    [SerializeField] public Transform Point;
+    [SerializeField] public CheckpointType Type = CheckpointType.PLATFORM;
+    [SerializeField] public GameObject[] RemoveObjectsOnActivate = new GameObject[0];
 
     public override string ToString() {
         return "(" + Type + ", " + Point.position + ")";

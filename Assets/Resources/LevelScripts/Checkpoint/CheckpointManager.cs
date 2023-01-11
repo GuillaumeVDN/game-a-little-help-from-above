@@ -14,10 +14,16 @@ public class CheckpointManager : MonoBehaviour {
     }
 
     public void SetCurrentCheckpoint(Checkpoint checkpoint) {
+        // set correct checkpoint
         if (checkpoint.Type == CheckpointType.PUZZLE) {
             CurrentCheckpointPuzzle = checkpoint;
         } else if (checkpoint.Type == CheckpointType.PLATFORM) {
             CurrentCheckpointPlatform = checkpoint;
+        }
+
+        // remove objects if needed
+        foreach (var obj in checkpoint.RemoveObjectsOnActivate) {
+            Destroy(obj);
         }
     }
 
@@ -27,7 +33,6 @@ public class CheckpointManager : MonoBehaviour {
             CheckpointType.PUZZLE => CurrentCheckpointPuzzle,
             _ => CurrentCheckpointPlatform ?? CurrentCheckpointPuzzle
         };
-        Debug.Log("reset to " + restriction + ", checkpoint " + checkpoint + ", CurrentCheckpointPuzzle " + CurrentCheckpointPuzzle + ", CurrentCheckpointPlatform " + CurrentCheckpointPlatform);
         if (checkpoint == null) {
             return;
         }
@@ -42,12 +47,16 @@ public class CheckpointManager : MonoBehaviour {
 
         // reset grabbed objects
         var pickup = playerPC.GetComponent<PlayerPCPickUp>();
-        var releasedData = pickup.ReleaseObject()?.GetComponent<ObjectCheckpointData>();
+
+        if (pickup.ReleaseObject()?.GetComponent<ObjectCheckpointData>() is var released) {
+            released.ResetPositionAndRotation();
+        }
+        /*var releasedData = pickup.ReleaseObject()?.GetComponent<ObjectCheckpointData>();
         if (releasedData) {
             releasedData.ResetPositionAndRotation();
-        }
+        }*/
 
-        // teleport objects
+        // teleport objects back to their initial position
         if (restriction == CheckpointType.PUZZLE) {
             var datas = FindObjectsOfType<ObjectCheckpointData>();
             foreach (var data in datas) {

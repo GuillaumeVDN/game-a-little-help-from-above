@@ -62,8 +62,9 @@ MonoBehaviour:
   PlayerPrefab: {fileID: 7709257181168753790, guid: 10965fde9cf8074428e59a8ea518aeb3, type: 3}
   SpawnPoint: {fileID: 789994738588993729}
   InitialCheckpoint:
-    <Point>k__BackingField: {fileID: 789994738588993729}
-    <Type>k__BackingField: 0
+    Point: {fileID: 789994738588993729}
+    Type: 0
+    RemoveObjectsOnActivate: []
 --- !u!1 &3910384586093805654
 GameObject:
   m_ObjectHideFlags: 0
