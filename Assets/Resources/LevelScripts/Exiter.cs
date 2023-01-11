@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Valve.VR;
+using Valve.VR.InteractionSystem;
 
 public class Exiter : MonoBehaviour {
 
@@ -8,6 +9,12 @@ public class Exiter : MonoBehaviour {
 
     void OnCollisionEnter(Collision collision) {
         if (collision.collider.gameObject.name == "PlayerPC") {
+            //destroying interactable objects from current scene
+            Throwable[] throwables = (Throwable[]) GameObject.FindObjectsOfType<Throwable>();
+            foreach(Throwable throwable in throwables) {
+                Destroy(throwable.gameObject);
+            }
+
             Debug.Log("Done! Loading scene: " + NextSceneName);
             //SceneManager.LoadSceneAsync(NextSceneName);
             SteamVR_LoadLevel.Begin(NextSceneName);
