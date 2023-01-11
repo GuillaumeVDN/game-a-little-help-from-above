@@ -9,21 +9,21 @@ public enum PlayerMovementState {
 public class PlayerPCMovement : MonoBehaviour {
 
     [Header("Velocity")]
-    [SerializeField] private float MovingVelocity = 1f;
+    [SerializeField] private float MovingVelocity = 0.65f;
     [SerializeField] private float FallingVelocity = 4f;
-    [SerializeField] private float LeapingVelocity = 1f;
+    [SerializeField] private float LeapingVelocity = 0.65f;
 
-    [Header("Gravity")]
+    [Header("Gravity/jump")]
     [SerializeField] private LayerMask GroundMask;
-    [SerializeField] private float MaxDampenSpeed = 3f;
-    [SerializeField] private float DampenSmoothTime = 0.7f;
     [SerializeField] private float StepSmooth = 2f;
     [SerializeField] private float SlopeAngleLimit = 30f;
-
-    [Header("Air")]
     [SerializeField] private float JumpHeight = 0.05f;
+
+    [Header("In-air")]
     [SerializeField] private float GravityIntensity = -20f;
     [SerializeField] private float FallingAnimationYTreshold = 0.045f;
+    [SerializeField] private float DampenXZSmoothTime = 0.5f;
+    [SerializeField] private float DampenXZSmoothTimeNoInput = 0.2f;
 
     [Header("References")]
     [SerializeField] private Rigidbody Rigidbody;
@@ -98,13 +98,13 @@ public class PlayerPCMovement : MonoBehaviour {
     // ... shared variables used in FixedUpdate() and its subfunctions
     private float __inputAxisZ;
     private float __inputAxisX;
-    private bool __movingXZ;
+    private bool __hasInputXZ;
     private Vector3 __move;
 
     void FixedUpdate() {
         __inputAxisZ = Input.GetAxis("Vertical");  // get values for movement on axes
         __inputAxisX = Input.GetAxis("Horizontal");
-        __movingXZ = __inputAxisZ != 0f || __inputAxisX != 0f;
+        __hasInputXZ = __inputAxisZ != 0f || __inputAxisX != 0f;
         __move = new();
 
         DetectGroundedAndSlope();
@@ -127,13 +127,13 @@ public class PlayerPCMovement : MonoBehaviour {
             Animator.SetBool("IsIdle", !movedFromInputs);
 
             // rotate model according to inputs
-            if (__movingXZ) {
+            if (__hasInputXZ) {
                 PlayerModel.transform.rotation = Quaternion.LookRotation(_velocityXZ, Vector3.up);
             }
         }
         // handle in-air movements
         else {
-            DampenVelocityAndRotateModel();
+            DampenVelocityXZAndRotateModel();
             HandleFall();
 
             //if (DelaySince(_lastGrounded, 50) && DelaySince(_lastStepped, 250)) { // TODO: rework steps
@@ -181,7 +181,7 @@ public class PlayerPCMovement : MonoBehaviour {
 
     private bool CalculateMoveXZFromInputs() {
         // increase velocity from inputs
-        if (__movingXZ) {
+        if (__hasInputXZ) {
             _velocityXZ = new Vector3(__inputAxisX, 0, __inputAxisZ).normalized * MovingVelocity;
             _velocityXZ = transform.rotation * _velocityXZ;  // rotate the whole thing to match transform orientation
             __move = _velocityXZ;
@@ -230,11 +230,12 @@ public class PlayerPCMovement : MonoBehaviour {
         return false;
     }
 
-    private void DampenVelocityAndRotateModel() {
-        _velocityXZ = Vector3.SmoothDamp(_velocityXZ, Vector3.zero, ref _jumpDampenVelocity, DampenSmoothTime, MaxDampenSpeed);
+    private void DampenVelocityXZAndRotateModel() {
+        var smoothTime = __hasInputXZ ? DampenXZSmoothTime : DampenXZSmoothTimeNoInput;
+        _velocityXZ = Vector3.SmoothDamp(_velocityXZ, Vector3.zero, ref _jumpDampenVelocity, smoothTime);
 
         // rotate model rotation from input
-        if (__movingXZ) {
+        if (__hasInputXZ) {
             var dir = transform.rotation * new Vector3(__inputAxisX, 0, __inputAxisZ).normalized;  // rotate the whole thing to match transform orientation
             _velocityXZ = Vector3.RotateTowards(_velocityXZ, dir, Mathf.Infinity, Mathf.Infinity);
 
