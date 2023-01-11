@@ -9,26 +9,27 @@ public enum PlayerMovementState {
 public class PlayerPCMovement : MonoBehaviour {
 
     [Header("Velocity")]
-    [SerializeField] private float MovingVelocity = 1f;
+    [SerializeField] private float MovingVelocity = 0.65f;
     [SerializeField] private float FallingVelocity = 4f;
-    [SerializeField] private float LeapingVelocity = 1f;
+    [SerializeField] private float LeapingVelocity = 0.65f;
 
-    [Header("Gravity")]
+    [Header("Gravity/jump")]
     [SerializeField] private LayerMask GroundMask;
-    [SerializeField] private float MaxDampenSpeed = 3f;
-    [SerializeField] private float DampenSmoothTime = 0.7f;
     [SerializeField] private float StepSmooth = 2f;
     [SerializeField] private float SlopeAngleLimit = 30f;
-
-    [Header("Air")]
     [SerializeField] private float JumpHeight = 0.05f;
+
+    [Header("In-air")]
     [SerializeField] private float GravityIntensity = -20f;
     [SerializeField] private float FallingAnimationYTreshold = 0.045f;
+    [SerializeField] private float DampenXZSmoothTime = 0.5f;
+    [SerializeField] private float DampenXZSmoothTimeNoInput = 0.2f;
 
     [Header("References")]
     [SerializeField] private Rigidbody Rigidbody;
     [SerializeField] private CapsuleCollider Collider;
     [SerializeField] private GameObject GroundCollider;
+    [SerializeField] private GameObject JumpGroundToleranceCollider;
     [SerializeField] private GameObject[] StepRayUpper;
     [SerializeField] private GameObject[] StepRayLower;
     [SerializeField] private GameObject PlayerModel;
@@ -47,25 +48,40 @@ public class PlayerPCMovement : MonoBehaviour {
     private Vector3 _velocityXZ = new();
     private Vector3 _velocityXZSlope = new();
 
-    private DateTime _lastJump = DateTime.Now;
-    public DateTime LastLanding { get; private set; } = DateTime.Now;
+    private DateTime _lastJump = DateTime.MinValue;
+    private DateTime _lastFallStart = DateTime.MinValue;
+    public DateTime LastLanding { get; private set; } = DateTime.MinValue;
     public float VelocityYBeforeLastLanding { get; private set; } = 0f;
     private float _inAirTimer = 0;
     private bool _inAirBecauseJump = false;
     private Vector3 _jumpDampenVelocity = Vector3.zero;
     private BoxCollider _groundColliderComp;
-
+    private BoxCollider _jumpToleranceGroundColliderComp;
+    
     void Start() {
         Rigidbody.freezeRotation = true;
         _groundColliderComp = GroundCollider.GetComponent<BoxCollider>();
+        _jumpToleranceGroundColliderComp = JumpGroundToleranceCollider.GetComponent<BoxCollider>();
         _playerHeight = transform.TransformVector(0f, Collider.height, 0f).y;
         _stairsRaycastMaxDistance = _playerHeight * 0.1f;
     }
 
     void Update() {
         // jump here since FixedUpdate is not called every frame
-        if (State == PlayerMovementState.GROUNDED && Input.GetButtonDown("Jump")) {
-            Jump();
+        if (Input.GetButtonDown("Jump")) {
+            // jump because is on the ground
+            if (State == PlayerMovementState.GROUNDED) {
+                Jump();
+            }
+            // jump because tolerance of small falling (such as when going down stairs or down a slope)
+            else {
+                if (!DelaySince(_lastFallStart, 500)) {  // make sure we just only started falling (to avoid falling for a while and then jumping on an object that's not supposed to be ground)
+                    int overlapping = Physics.OverlapBox(JumpGroundToleranceCollider.transform.position, _jumpToleranceGroundColliderComp.bounds.extents, JumpGroundToleranceCollider.transform.rotation, GroundMask).Where(x => !x.isTrigger).Count();
+                    if (overlapping > 0) {  // make sure there's something below our feet (to avoid jumping mid-air)
+                        Jump();
+                    }
+                }
+            }
         }
     }
 
@@ -82,13 +98,13 @@ public class PlayerPCMovement : MonoBehaviour {
     // ... shared variables used in FixedUpdate() and its subfunctions
     private float __inputAxisZ;
     private float __inputAxisX;
-    private bool __movingXZ;
+    private bool __hasInputXZ;
     private Vector3 __move;
 
     void FixedUpdate() {
         __inputAxisZ = Input.GetAxis("Vertical");  // get values for movement on axes
         __inputAxisX = Input.GetAxis("Horizontal");
-        __movingXZ = __inputAxisZ != 0f || __inputAxisX != 0f;
+        __hasInputXZ = __inputAxisZ != 0f || __inputAxisX != 0f;
         __move = new();
 
         DetectGroundedAndSlope();
@@ -111,13 +127,13 @@ public class PlayerPCMovement : MonoBehaviour {
             Animator.SetBool("IsIdle", !movedFromInputs);
 
             // rotate model according to inputs
-            if (__movingXZ) {
+            if (__hasInputXZ) {
                 PlayerModel.transform.rotation = Quaternion.LookRotation(_velocityXZ, Vector3.up);
             }
         }
         // handle in-air movements
         else {
-            DampenVelocityAndRotateModel();
+            DampenVelocityXZAndRotateModel();
             HandleFall();
 
             //if (DelaySince(_lastGrounded, 50) && DelaySince(_lastStepped, 250)) { // TODO: rework steps
@@ -131,13 +147,9 @@ public class PlayerPCMovement : MonoBehaviour {
 
     private void DetectGroundedAndSlope() {
         if (DelaySince(_lastJump, 50)) {  // small delay because of our colliding box
-            var overlapping = Physics
-                .OverlapBox(GroundCollider.transform.position, _groundColliderComp.bounds.extents, GroundCollider.transform.rotation, GroundMask)
-                .Where(x => !x.isTrigger)
-                .ToList();
-            
             // box overlaps : we're grounded
-            if (overlapping.Count > 0) {
+            int overlapping = Physics.OverlapBox(GroundCollider.transform.position, _groundColliderComp.bounds.extents, GroundCollider.transform.rotation, GroundMask).Where(x => !x.isTrigger).Count();
+            if (overlapping > 0) {
                 if (State != PlayerMovementState.GROUNDED) {
                     Animator.SetBool("IsFalling", false);
                     Animator.SetBool("IsIdle", true);
@@ -161,6 +173,7 @@ public class PlayerPCMovement : MonoBehaviour {
             else {
                 if (State == PlayerMovementState.GROUNDED) {
                     State = PlayerMovementState.FALLING;
+                    _lastFallStart = DateTime.Now;
                 }
             }
         }
@@ -168,7 +181,7 @@ public class PlayerPCMovement : MonoBehaviour {
 
     private bool CalculateMoveXZFromInputs() {
         // increase velocity from inputs
-        if (__movingXZ) {
+        if (__hasInputXZ) {
             _velocityXZ = new Vector3(__inputAxisX, 0, __inputAxisZ).normalized * MovingVelocity;
             _velocityXZ = transform.rotation * _velocityXZ;  // rotate the whole thing to match transform orientation
             __move = _velocityXZ;
@@ -217,11 +230,12 @@ public class PlayerPCMovement : MonoBehaviour {
         return false;
     }
 
-    private void DampenVelocityAndRotateModel() {
-        _velocityXZ = Vector3.SmoothDamp(_velocityXZ, Vector3.zero, ref _jumpDampenVelocity, DampenSmoothTime, MaxDampenSpeed);
+    private void DampenVelocityXZAndRotateModel() {
+        var smoothTime = __hasInputXZ ? DampenXZSmoothTime : DampenXZSmoothTimeNoInput;
+        _velocityXZ = Vector3.SmoothDamp(_velocityXZ, Vector3.zero, ref _jumpDampenVelocity, smoothTime);
 
         // rotate model rotation from input
-        if (__movingXZ) {
+        if (__hasInputXZ) {
             var dir = transform.rotation * new Vector3(__inputAxisX, 0, __inputAxisZ).normalized;  // rotate the whole thing to match transform orientation
             _velocityXZ = Vector3.RotateTowards(_velocityXZ, dir, Mathf.Infinity, Mathf.Infinity);
 
