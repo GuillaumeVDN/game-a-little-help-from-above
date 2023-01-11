@@ -558,7 +558,7 @@ Transform:
   - {fileID: 6996177292979326256}
   - {fileID: 6385000456922091200}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &7502151418255327382
 Rigidbody:
@@ -622,9 +622,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da854b7d8c1b22249ab692ba550531c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  MovingVelocity: 0.65
+  MovingVelocity: 0.8
   FallingVelocity: 4
-  LeapingVelocity: 0.65
+  LeapingVelocity: 0.8
   GroundMask:
     serializedVersion: 2
     m_Bits: 9984
@@ -633,8 +633,8 @@ MonoBehaviour:
   JumpHeight: 0.05
   GravityIntensity: -20
   FallingAnimationYTreshold: 0.045
-  DampenXZSmoothTime: 0.5
-  DampenXZSmoothTimeNoInput: 0.2
+  DampenXZSmoothTime: 1
+  DampenXZSmoothTimeNoInput: 0.4
   Rigidbody: {fileID: 7502151418255327382}
   Collider: {fileID: 2115392211145023595}
   GroundCollider: {fileID: 6362182117207744158}

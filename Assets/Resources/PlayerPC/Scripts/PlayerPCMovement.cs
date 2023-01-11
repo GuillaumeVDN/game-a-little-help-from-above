@@ -9,9 +9,9 @@ public enum PlayerMovementState {
 public class PlayerPCMovement : MonoBehaviour {
 
     [Header("Velocity")]
-    [SerializeField] private float MovingVelocity = 0.65f;
+    [SerializeField] private float MovingVelocity = 0.8f;
     [SerializeField] private float FallingVelocity = 4f;
-    [SerializeField] private float LeapingVelocity = 0.65f;
+    [SerializeField] private float LeapingVelocity = 0.8f;
 
     [Header("Gravity/jump")]
     [SerializeField] private LayerMask GroundMask;
@@ -22,8 +22,8 @@ public class PlayerPCMovement : MonoBehaviour {
     [Header("In-air")]
     [SerializeField] private float GravityIntensity = -20f;
     [SerializeField] private float FallingAnimationYTreshold = 0.045f;
-    [SerializeField] private float DampenXZSmoothTime = 0.5f;
-    [SerializeField] private float DampenXZSmoothTimeNoInput = 0.2f;
+    [SerializeField] private float DampenXZSmoothTime = 1f;
+    [SerializeField] private float DampenXZSmoothTimeNoInput = 0.4f;
 
     [Header("References")]
     [SerializeField] private Rigidbody Rigidbody;
@@ -234,18 +234,16 @@ public class PlayerPCMovement : MonoBehaviour {
         var smoothTime = __hasInputXZ ? DampenXZSmoothTime : DampenXZSmoothTimeNoInput;
         _velocityXZ = Vector3.SmoothDamp(_velocityXZ, Vector3.zero, ref _jumpDampenVelocity, smoothTime);
 
-        // rotate model rotation from input
+        // rotate direction from input and rotate model
         if (__hasInputXZ) {
             var dir = transform.rotation * new Vector3(__inputAxisX, 0, __inputAxisZ).normalized;  // rotate the whole thing to match transform orientation
-            _velocityXZ = Vector3.RotateTowards(_velocityXZ, dir, Mathf.Infinity, Mathf.Infinity);
+            _velocityXZ = Vector3.RotateTowards(_velocityXZ, dir, Mathf.Infinity, 0f);
 
             if (float.IsNaN(_velocityXZ.x)) _velocityXZ.x = 0f;
             if (float.IsNaN(_velocityXZ.y)) _velocityXZ.y = 0f;
             if (float.IsNaN(_velocityXZ.z)) _velocityXZ.z = 0f;
 
-            if (_velocityXZ != Vector3.zero) {
-                PlayerModel.transform.rotation = Quaternion.LookRotation(_velocityXZ, Vector3.up);
-            }
+            PlayerModel.transform.rotation = Quaternion.LookRotation(dir, Vector3.up);
         }
 
         Rigidbody.velocity = new(_velocityXZ.x, Rigidbody.velocity.y, _velocityXZ.z);
