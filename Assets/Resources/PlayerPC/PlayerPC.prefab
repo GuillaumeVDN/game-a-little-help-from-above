@@ -42,6 +42,7 @@ GameObject:
   - component: {fileID: 1605568070850975793}
   - component: {fileID: 8475765442408279180}
   - component: {fileID: 4370025749893213553}
+  - component: {fileID: 2194211927677299507}
   m_Layer: 17
   m_Name: Camera
   m_TagString: Untagged
@@ -123,6 +124,22 @@ AudioListener:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2351191064433371951}
   m_Enabled: 0
+--- !u!114 &2194211927677299507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2351191064433371951}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f036406c35ea2f4ba2f259013a446a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  PingPrefab: {fileID: 3008257339215808450, guid: c4004014dfa415742a030270cb174fc0, type: 3}
+  PingLayerMask:
+    serializedVersion: 2
+    m_Bits: 3840
 --- !u!1 &2629342202634697065
 GameObject:
   m_ObjectHideFlags: 0
@@ -558,7 +575,7 @@ Transform:
   - {fileID: 6996177292979326256}
   - {fileID: 6385000456922091200}
   m_Father: {fileID: 0}
-  m_RootOrder: 1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &7502151418255327382
 Rigidbody:
