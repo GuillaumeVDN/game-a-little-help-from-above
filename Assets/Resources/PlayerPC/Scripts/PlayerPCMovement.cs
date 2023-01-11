@@ -9,9 +9,9 @@ public enum PlayerMovementState {
 public class PlayerPCMovement : MonoBehaviour {
 
     [Header("Velocity")]
-    [SerializeField] private float MovingVelocity = 0.8f;
+    [SerializeField] private float MovingVelocity = 0.9f;
     [SerializeField] private float FallingVelocity = 4f;
-    [SerializeField] private float LeapingVelocity = 0.8f;
+    [SerializeField] private float LeapingVelocity = 0.9f;
 
     [Header("Gravity/jump")]
     [SerializeField] private LayerMask GroundMask;
@@ -22,7 +22,7 @@ public class PlayerPCMovement : MonoBehaviour {
     [Header("In-air")]
     [SerializeField] private float GravityIntensity = -20f;
     [SerializeField] private float FallingAnimationYTreshold = 0.045f;
-    [SerializeField] private float DampenXZSmoothTime = 1f;
+    [SerializeField] private float DampenXZSmoothTime = 2f;
     [SerializeField] private float DampenXZSmoothTimeNoInput = 0.4f;
 
     [Header("References")]
@@ -54,6 +54,7 @@ public class PlayerPCMovement : MonoBehaviour {
     public float VelocityYBeforeLastLanding { get; private set; } = 0f;
     private float _inAirTimer = 0;
     private bool _inAirBecauseJump = false;
+    private bool _hadInputAtTimeOfJump = false;
     private Vector3 _jumpDampenVelocity = Vector3.zero;
     private BoxCollider _groundColliderComp;
     private BoxCollider _jumpToleranceGroundColliderComp;
@@ -89,6 +90,7 @@ public class PlayerPCMovement : MonoBehaviour {
         State = PlayerMovementState.JUMPING;
         _lastJump = DateTime.Now;
         _inAirBecauseJump = true;
+        _hadInputAtTimeOfJump = Input.GetAxis("Vertical") != 0f || Input.GetAxis("Horizontal") != 0f;
 
         var vel = Rigidbody.velocity;
         vel.y = Mathf.Sqrt(-2f * GravityIntensity * JumpHeight);
@@ -113,7 +115,7 @@ public class PlayerPCMovement : MonoBehaviour {
         if (State == PlayerMovementState.GROUNDED) {
 
             // call various subfunctions for different scenarios (normal, slope, etc.)
-            bool movedFromInputs = CalculateMoveXZFromInputs();
+            bool movedFromInputs = CalculateVelocityXZFromInputs();
             if (movedFromInputs) {
                 if (!HandleSlope()) {
                     HandleSteps();
@@ -157,6 +159,7 @@ public class PlayerPCMovement : MonoBehaviour {
                     State = PlayerMovementState.GROUNDED;
                     _inAirTimer = 0f;
                     _inAirBecauseJump = false;
+                    _hadInputAtTimeOfJump = false;
                     _jumpDampenVelocity = Vector3.zero;  // reset dampening
 
                     LastLanding = DateTime.Now;
@@ -179,8 +182,8 @@ public class PlayerPCMovement : MonoBehaviour {
         }
     }
 
-    private bool CalculateMoveXZFromInputs() {
-        // increase velocity from inputs
+    private bool CalculateVelocityXZFromInputs() {
+        // calculate velocity from inputs
         if (__hasInputXZ) {
             _velocityXZ = new Vector3(__inputAxisX, 0, __inputAxisZ).normalized * MovingVelocity;
             _velocityXZ = transform.rotation * _velocityXZ;  // rotate the whole thing to match transform orientation
@@ -231,6 +234,12 @@ public class PlayerPCMovement : MonoBehaviour {
     }
 
     private void DampenVelocityXZAndRotateModel() {
+        // has input now and didn't have it at time of jump ? calculate XZ movement
+        if (_inAirBecauseJump && !_hadInputAtTimeOfJump && __hasInputXZ) {
+            _hadInputAtTimeOfJump = true;
+            CalculateVelocityXZFromInputs();
+        }
+
         var smoothTime = __hasInputXZ ? DampenXZSmoothTime : DampenXZSmoothTimeNoInput;
         _velocityXZ = Vector3.SmoothDamp(_velocityXZ, Vector3.zero, ref _jumpDampenVelocity, smoothTime);
 

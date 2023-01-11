@@ -622,9 +622,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da854b7d8c1b22249ab692ba550531c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  MovingVelocity: 0.8
+  MovingVelocity: 0.9
   FallingVelocity: 4
-  LeapingVelocity: 0.8
+  LeapingVelocity: 0.9
   GroundMask:
     serializedVersion: 2
     m_Bits: 9984
@@ -633,7 +633,7 @@ MonoBehaviour:
   JumpHeight: 0.05
   GravityIntensity: -20
   FallingAnimationYTreshold: 0.045
-  DampenXZSmoothTime: 1
+  DampenXZSmoothTime: 2
   DampenXZSmoothTimeNoInput: 0.4
   Rigidbody: {fileID: 7502151418255327382}
   Collider: {fileID: 2115392211145023595}
