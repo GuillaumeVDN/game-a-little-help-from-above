@@ -159,8 +159,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2651223386675892217}
   m_LocalRotation: {x: -0, y: -0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 15, y: 2, z: 0}
-  m_LocalScale: {x: 0.4, y: 1, z: 3}
+  m_LocalPosition: {x: 15, y: 3.8, z: 0}
+  m_LocalScale: {x: 0.8, y: 1, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2651223387131993062}
@@ -268,11 +268,11 @@ Transform:
   m_Children:
   - {fileID: 2651223386363546402}
   - {fileID: 2651223388149429731}
+  - {fileID: 7466991687256636015}
   - {fileID: 2651223386675892216}
   - {fileID: 2651223387925368192}
   - {fileID: 2651223387835931785}
   - {fileID: 2651223388300604525}
-  - {fileID: 7466991687256636015}
   - {fileID: 400736277657753591}
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -304,8 +304,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2651223387835931786}
   m_LocalRotation: {x: 0.7071068, y: 0.7071068, z: 0, w: 0}
-  m_LocalPosition: {x: -15, y: 2, z: 0}
-  m_LocalScale: {x: 0.4, y: 1, z: 3}
+  m_LocalPosition: {x: -15, y: 3.8, z: 0}
+  m_LocalScale: {x: 0.8, y: 1, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2651223387131993062}
@@ -410,8 +410,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2651223387925368193}
   m_LocalRotation: {x: 0.5, y: 0.5, z: -0.5, w: -0.5}
-  m_LocalPosition: {x: 0, y: 2, z: 15}
-  m_LocalScale: {x: 0.4, y: 1, z: 3}
+  m_LocalPosition: {x: 0, y: 3.8, z: 15}
+  m_LocalScale: {x: 0.8, y: 1, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2651223387131993062}
@@ -637,8 +637,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2651223388300604526}
   m_LocalRotation: {x: 0.5, y: 0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: 0, y: 2, z: -15}
-  m_LocalScale: {x: 0.4, y: 1, z: 3}
+  m_LocalPosition: {x: 0, y: 3.8, z: -15}
+  m_LocalScale: {x: 0.8, y: 1, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2651223387131993062}
@@ -730,7 +730,7 @@ GameObject:
   - component: {fileID: 355014931023526701}
   - component: {fileID: 222627255443237512}
   - component: {fileID: 1546484903706721579}
-  m_Layer: 9
+  m_Layer: 23
   m_Name: Ceiling
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -745,7 +745,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5055895283999701607}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 3.994, z: 0}
+  m_LocalPosition: {x: 0, y: 7.7, z: 0}
   m_LocalScale: {x: 3, y: 1, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children: []
