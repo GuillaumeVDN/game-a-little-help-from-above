@@ -27,8 +27,8 @@ TagManager:
   - PlayerPC
   - PlayerVR
   - 
-  - PlayerPCText
-  - PlayerVRText
+  - PlayerPCUI
+  - PlayerVRUI
   - 
   - RoomCeiling
   - 
@@ -38,7 +38,7 @@ TagManager:
   - 
   - 
   - 
-  - 
+  - ObjectPing
   m_SortingLayers:
   - name: Default
     uniqueID: 0
