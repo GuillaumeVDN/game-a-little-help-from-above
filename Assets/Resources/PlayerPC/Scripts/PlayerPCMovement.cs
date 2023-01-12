@@ -33,7 +33,9 @@ public class PlayerPCMovement : MonoBehaviour {
     [SerializeField] private GameObject[] StepRayUpper;
     [SerializeField] private GameObject[] StepRayLower;
     [SerializeField] private GameObject PlayerModel;
+    [SerializeField] private GameObject PlayerModelOutline;
     [SerializeField] private Animator Animator;
+    [SerializeField] private Animator OutlineAnimator;
 
     public PlayerMovementState State { get; private set; }
     public bool IsOnSlope { get; private set; }
@@ -127,10 +129,12 @@ public class PlayerPCMovement : MonoBehaviour {
 
             // set idle animation if moved
             Animator.SetBool("IsIdle", !movedFromInputs);
+            OutlineAnimator.SetBool("IsIdle", !movedFromInputs);
 
             // rotate model according to inputs
             if (__hasInputXZ) {
                 PlayerModel.transform.rotation = Quaternion.LookRotation(_velocityXZ, Vector3.up);
+                PlayerModelOutline.transform.rotation = Quaternion.LookRotation(_velocityXZ, Vector3.up);
             }
         }
         // handle in-air movements
@@ -143,6 +147,9 @@ public class PlayerPCMovement : MonoBehaviour {
                 Animator.SetBool("IsFalling", true);
                 Animator.SetBool("IsIdle", false);
                 Animator.SetBool("IsJumping", false);
+                OutlineAnimator.SetBool("IsFalling", true);
+                OutlineAnimator.SetBool("IsIdle", false);
+                OutlineAnimator.SetBool("IsJumping", false);
             }
         }
     }
@@ -156,6 +163,9 @@ public class PlayerPCMovement : MonoBehaviour {
                     Animator.SetBool("IsFalling", false);
                     Animator.SetBool("IsIdle", true);
                     Animator.SetBool("IsJumping", false);
+                    OutlineAnimator.SetBool("IsFalling", false);
+                    OutlineAnimator.SetBool("IsIdle", true);
+                    OutlineAnimator.SetBool("IsJumping", false);
                     State = PlayerMovementState.GROUNDED;
                     _inAirTimer = 0f;
                     _inAirBecauseJump = false;
@@ -253,6 +263,7 @@ public class PlayerPCMovement : MonoBehaviour {
             if (float.IsNaN(_velocityXZ.z)) _velocityXZ.z = 0f;
 
             PlayerModel.transform.rotation = Quaternion.LookRotation(dir, Vector3.up);
+            PlayerModelOutline.transform.rotation = Quaternion.LookRotation(dir, Vector3.up);
         }
 
         Rigidbody.velocity = new(_velocityXZ.x, Rigidbody.velocity.y, _velocityXZ.z);
@@ -270,6 +281,7 @@ public class PlayerPCMovement : MonoBehaviour {
     private void SetAnimation(string animation) {
         if (!Animator.GetCurrentAnimatorStateInfo(0).IsName(animation)) {
             Animator.Play(animation);
+            OutlineAnimator.Play(animation);
         }
     }
 
