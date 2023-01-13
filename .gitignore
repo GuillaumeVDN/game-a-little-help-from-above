@@ -74,3 +74,6 @@ crashlytics-build.properties
 # Random things
 Assets/GhostlyHand/URP/Ghostly Hands For URP.unitypackage.meta
 Assets/GhostlyHand/Built-In Render Pipeline/Ghostly Hands For Built-In Renderer.unitypackage.meta
+
+# Blender
+*.blend1
