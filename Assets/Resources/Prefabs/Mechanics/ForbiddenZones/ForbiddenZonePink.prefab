@@ -1412,6 +1412,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 673666025933469050}
+  - component: {fileID: 2349809492346641898}
   m_Layer: 13
   m_Name: ForbiddenZonePink
   m_TagString: Untagged
@@ -1436,6 +1437,21 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2349809492346641898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7661195003210867250}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63aed3f2d5b197d46b36042fb12014bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Transparent: {fileID: 2100000, guid: 6faf4f3dc70a63a4b964a271988ca93b, type: 2}
+  Color: {fileID: 2100000, guid: 712fb2ee0c99bbf41a0392b6adeb947a, type: 2}
+  ColorChangeDistance: 0.5
 --- !u!1 &8427992788129633210
 GameObject:
   m_ObjectHideFlags: 0
@@ -1485,7 +1501,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8427992788129633210}
-  m_Enabled: 0
+  m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -1498,7 +1514,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 712fb2ee0c99bbf41a0392b6adeb947a, type: 2}
+  - {fileID: 2100000, guid: 6faf4f3dc70a63a4b964a271988ca93b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
