@@ -128,8 +128,7 @@ public class PlayerPCMovement : MonoBehaviour {
             Rigidbody.velocity = __move;
 
             // set idle animation if moved
-            Animator.SetBool("IsIdle", !movedFromInputs);
-            OutlineAnimator.SetBool("IsIdle", !movedFromInputs);
+            SetAnimationBool("IsIdle", !movedFromInputs);
 
             // rotate model according to inputs
             if (__hasInputXZ) {
@@ -144,12 +143,9 @@ public class PlayerPCMovement : MonoBehaviour {
 
             //if (DelaySince(_lastGrounded, 50) && DelaySince(_lastStepped, 250)) { // TODO: rework steps
             if (Mathf.Abs(_lastGroundedY - transform.position.y) > FallingAnimationYTreshold) {
-                Animator.SetBool("IsFalling", true);
-                Animator.SetBool("IsIdle", false);
-                Animator.SetBool("IsJumping", false);
-                OutlineAnimator.SetBool("IsFalling", true);
-                OutlineAnimator.SetBool("IsIdle", false);
-                OutlineAnimator.SetBool("IsJumping", false);
+                SetAnimationBool("IsFalling", true);
+                SetAnimationBool("IsIdle", false);
+                SetAnimationBool("IsJumping", false);
             }
         }
     }
@@ -160,12 +156,10 @@ public class PlayerPCMovement : MonoBehaviour {
             int overlapping = Physics.OverlapBox(GroundCollider.transform.position, _groundColliderComp.bounds.extents, GroundCollider.transform.rotation, GroundMask).Where(x => !x.isTrigger).Count();
             if (overlapping > 0) {
                 if (State != PlayerMovementState.GROUNDED) {
-                    Animator.SetBool("IsFalling", false);
-                    Animator.SetBool("IsIdle", true);
-                    Animator.SetBool("IsJumping", false);
-                    OutlineAnimator.SetBool("IsFalling", false);
-                    OutlineAnimator.SetBool("IsIdle", true);
-                    OutlineAnimator.SetBool("IsJumping", false);
+                    SetAnimationBool("IsFalling", false);
+                    SetAnimationBool("IsIdle", true);
+                    SetAnimationBool("IsJumping", false);
+
                     State = PlayerMovementState.GROUNDED;
                     _inAirTimer = 0f;
                     _inAirBecauseJump = false;
@@ -278,11 +272,9 @@ public class PlayerPCMovement : MonoBehaviour {
         }
     }
 
-    private void SetAnimation(string animation) {
-        if (!Animator.GetCurrentAnimatorStateInfo(0).IsName(animation)) {
-            Animator.Play(animation);
-            OutlineAnimator.Play(animation);
-        }
+    private void SetAnimationBool(string name, bool value) {
+        Animator.SetBool(name, value);
+        OutlineAnimator.SetBool(name, value);
     }
 
     public void AddForceY(float y) {
@@ -292,15 +284,5 @@ public class PlayerPCMovement : MonoBehaviour {
     private static bool DelaySince(DateTime date, double delayMillis) {
         return (DateTime.Now - date).TotalMilliseconds >= delayMillis;
     }
-
-    /*
-    public IEnumerator KnockbackPlayer(Vector3 direction) {
-        KnockbackVector = direction * Time.deltaTime;
-        while(!Grounded) {
-            yield return null;
-        }
-        KnockbackVector = Vector3.zero;
-    }
-    */
 
 }
