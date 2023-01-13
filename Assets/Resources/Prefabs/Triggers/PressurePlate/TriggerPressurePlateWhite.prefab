@@ -257,6 +257,7 @@ GameObject:
   - component: {fileID: 7778393141966054397}
   - component: {fileID: 3189970759038490386}
   - component: {fileID: 8791420200801984502}
+  - component: {fileID: 1012059086711402973}
   m_Layer: 10
   m_Name: TriggerPressurePlateWhite
   m_TagString: Untagged
@@ -338,6 +339,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c69a2a621bf992540aac43169dd6d5aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1012059086711402973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2376639274415116981}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 3
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &4939488440009035241
 GameObject:
   m_ObjectHideFlags: 0

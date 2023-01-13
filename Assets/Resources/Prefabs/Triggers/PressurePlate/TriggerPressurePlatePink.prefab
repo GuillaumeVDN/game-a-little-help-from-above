@@ -256,6 +256,7 @@ GameObject:
   - component: {fileID: 3508372339267538263}
   - component: {fileID: 7778393141966054397}
   - component: {fileID: 3189970759038490386}
+  - component: {fileID: 2277335719542717244}
   m_Layer: 11
   m_Name: TriggerPressurePlatePink
   m_TagString: Untagged
@@ -315,10 +316,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PressYMin: 0
   PressYMax: 0.0065
-  EffectOnEnter: {fileID: 0}
-  EffectOnStay: {fileID: 0}
-  EffectOnExit: {fileID: 0}
+  EffectsOnEnter:
+    Effects: []
+    Sequential: 0
+  EffectsOnStay:
+    Effects: []
+    Sequential: 0
+  EffectsOnExit:
+    Effects: []
+    Sequential: 0
   CancelOnExit: 1
+--- !u!114 &2277335719542717244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2376639274415116981}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 0.58431375, g: 0.38431376, b: 0.654902, a: 1}
+  outlineWidth: 3
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &4939488440009035241
 GameObject:
   m_ObjectHideFlags: 0
