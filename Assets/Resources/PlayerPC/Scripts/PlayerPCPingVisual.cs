@@ -9,6 +9,7 @@ public class PlayerPCPingVisual : MonoBehaviour
     [SerializeField] private float UpDownSpeed;
     [SerializeField] private float TimeToLive = 3;
     public Interactable Interactable;
+    public Outline Outline;
 
     private float _currentTime = 0;
 
@@ -19,6 +20,9 @@ public class PlayerPCPingVisual : MonoBehaviour
         if(_currentTime > TimeToLive) {
             if (Interactable) {
                 Interactable.StopHighlight();
+            }
+            if (Outline) {
+                Outline.enabled = false;
             }
             Destroy(this.gameObject);
         }
