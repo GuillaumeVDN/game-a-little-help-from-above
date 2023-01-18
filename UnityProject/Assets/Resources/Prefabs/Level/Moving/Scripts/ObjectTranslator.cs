@@ -16,7 +16,6 @@ public class ObjectTranslator : MonoBehaviour {
     private float _directionMultiplierX = 1f;
     private float _directionMultiplierY = 1f;
     private float _directionMultiplierZ = 1f;
-    private float _absoluteDirectionMultilpier = 1;
 
     void Start() {
         _startPosition = StartPoint != null ? StartPoint.transform.position : Vector3.negativeInfinity;
