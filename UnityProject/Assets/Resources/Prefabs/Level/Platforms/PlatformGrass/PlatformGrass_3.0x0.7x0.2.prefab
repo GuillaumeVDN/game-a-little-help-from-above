@@ -56,6 +56,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlatformGrass_3.0x0.7x0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 292d51c2b53e8f14a9c80239ec0a2375, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

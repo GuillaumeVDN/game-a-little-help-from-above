@@ -16,6 +16,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlatformThin_0.7x0.7x0.1_White
       objectReference: {fileID: 0}
+    - target: {fileID: 6168358816483842155, guid: eb07631ec55da0943a2cab0ffb08462d, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 6832445541312053969, guid: eb07631ec55da0943a2cab0ffb08462d, type: 3}
       propertyPath: m_RootOrder
       value: 0
