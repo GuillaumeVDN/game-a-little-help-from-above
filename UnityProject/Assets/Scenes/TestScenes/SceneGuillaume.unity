@@ -1086,6 +1086,79 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3270088629680467031, guid: d837cd568d7032b42a073f199dcf04cf, type: 3}
   m_PrefabInstance: {fileID: 1866138643}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &329645458
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1465530171498335940, guid: 0413ac1c84550254fbe80c358bb12c92, type: 3}
+      propertyPath: ProjectileScale.x
+      value: 0.175
+      objectReference: {fileID: 0}
+    - target: {fileID: 1465530171498335940, guid: 0413ac1c84550254fbe80c358bb12c92, type: 3}
+      propertyPath: ProjectileScale.y
+      value: 0.175
+      objectReference: {fileID: 0}
+    - target: {fileID: 1465530171498335940, guid: 0413ac1c84550254fbe80c358bb12c92, type: 3}
+      propertyPath: ProjectileScale.z
+      value: 0.175
+      objectReference: {fileID: 0}
+    - target: {fileID: 8465001112548068274, guid: 0413ac1c84550254fbe80c358bb12c92, type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8465001112548068274, guid: 0413ac1c84550254fbe80c358bb12c92, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.6210003
+      objectReference: {fileID: 0}
+    - target: {fileID: 8465001112548068274, guid: 0413ac1c84550254fbe80c358bb12c92, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 6.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8465001112548068274, guid: 0413ac1c84550254fbe80c358bb12c92, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -14.375
+      objectReference: {fileID: 0}
+    - target: {fileID: 8465001112548068274, guid: 0413ac1c84550254fbe80c358bb12c92, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8465001112548068274, guid: 0413ac1c84550254fbe80c358bb12c92, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8465001112548068274, guid: 0413ac1c84550254fbe80c358bb12c92, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8465001112548068274, guid: 0413ac1c84550254fbe80c358bb12c92, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8465001112548068274, guid: 0413ac1c84550254fbe80c358bb12c92, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8465001112548068274, guid: 0413ac1c84550254fbe80c358bb12c92, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 8465001112548068274, guid: 0413ac1c84550254fbe80c358bb12c92, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9093446067978408200, guid: 0413ac1c84550254fbe80c358bb12c92, type: 3}
+      propertyPath: m_Name
+      value: Dispenser_BallProjectile_NoGravity_Blue
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0413ac1c84550254fbe80c358bb12c92, type: 3}
 --- !u!1 &359323239
 GameObject:
   m_ObjectHideFlags: 0
@@ -4567,11 +4640,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8466382414503706668, guid: 10965fde9cf8074428e59a8ea518aeb3, type: 3}
       propertyPath: m_RootOrder
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8466382414503706668, guid: 10965fde9cf8074428e59a8ea518aeb3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.78
+      value: -2.74
       objectReference: {fileID: 0}
     - target: {fileID: 8466382414503706668, guid: 10965fde9cf8074428e59a8ea518aeb3, type: 3}
       propertyPath: m_LocalPosition.y

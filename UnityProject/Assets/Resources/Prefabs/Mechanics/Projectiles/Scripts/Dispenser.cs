@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Dispenser : ProjectileCreation {
@@ -9,22 +8,15 @@ public class Dispenser : ProjectileCreation {
     protected override void Start() {
         base.Start();
 
-        // default direction
         Direction = new Vector3(1, 0, 0);
-
-        // rotate direction like dispenser's direction
         Direction = transform.rotation * Direction;
 
-        // start shooting
         StartCoroutine(ShootProjectiles());
     }
 
     void Update() {
         if (transform.hasChanged) {
-            // default direction
             Direction = new Vector3(1, 0, 0);
-
-            // rotate direction like dispenser's direction
             Direction = transform.rotation * Direction;
         }
     }

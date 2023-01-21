@@ -35,7 +35,6 @@ public abstract class ProjectileCreation : MonoBehaviour {
 
         // ignore collisions between dispenser and projectile
         Physics.IgnoreCollision(projectile.GetComponent<Collider>(), GetComponent<Collider>());
-        Physics.IgnoreCollision(projectile.GetComponent<Collider>(), ProjectileSpawnPoint.GetComponent<Collider>());
 
         // get projectile manager
         Projectile projectileScript = projectile.GetComponent<Projectile>();
