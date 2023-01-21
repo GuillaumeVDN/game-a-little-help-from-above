@@ -1094,18 +1094,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1465530171498335940, guid: 0413ac1c84550254fbe80c358bb12c92, type: 3}
-      propertyPath: ProjectileScale.x
-      value: 0.175
-      objectReference: {fileID: 0}
-    - target: {fileID: 1465530171498335940, guid: 0413ac1c84550254fbe80c358bb12c92, type: 3}
-      propertyPath: ProjectileScale.y
-      value: 0.175
-      objectReference: {fileID: 0}
-    - target: {fileID: 1465530171498335940, guid: 0413ac1c84550254fbe80c358bb12c92, type: 3}
-      propertyPath: ProjectileScale.z
-      value: 0.175
-      objectReference: {fileID: 0}
     - target: {fileID: 8465001112548068274, guid: 0413ac1c84550254fbe80c358bb12c92, type: 3}
       propertyPath: m_RootOrder
       value: 1

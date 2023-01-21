@@ -25,12 +25,7 @@ public class Projectile : MonoBehaviour {
 
     private void OnCollisionEnter(Collision collsion) {
         if (collsion.collider.gameObject.layer == LayerMask.NameToLayer("PlayerPC")) {
-
             CheckpointManager.ResetCheckpoint(CheckpointType.PLATFORM);
-
-            //GameObject player = collsion.collider.gameObject;
-            //player.GetComponent<PlayerHealth>().ReduceHealth(Damage);
-            
         }
         Destroy(gameObject);
     }
