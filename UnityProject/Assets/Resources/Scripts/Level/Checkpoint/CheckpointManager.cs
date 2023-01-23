@@ -47,14 +47,8 @@ public class CheckpointManager : MonoBehaviour {
 
         // reset grabbed objects
         var pickup = playerPC.GetComponent<PlayerPCPickUp>();
-
-        if (pickup.ReleaseObject()?.GetComponent<ObjectCheckpointData>() is var released) {
-            released.ResetPositionAndRotation();
-        }
-        /*var releasedData = pickup.ReleaseObject()?.GetComponent<ObjectCheckpointData>();
-        if (releasedData) {
-            releasedData.ResetPositionAndRotation();
-        }*/
+        var released = pickup.ReleaseObject()?.GetComponent<ObjectCheckpointData>();
+        released?.ResetPositionAndRotation();
 
         // teleport objects back to their initial position
         if (restriction == CheckpointType.PUZZLE) {

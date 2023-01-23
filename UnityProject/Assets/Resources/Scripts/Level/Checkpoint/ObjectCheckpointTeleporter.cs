@@ -3,15 +3,13 @@ using UnityEngine;
 public class ObjectCheckpointTeleporter : MonoBehaviour {
 
     void OnCollisionEnter(Collision collision) {
-        if (collision.gameObject.GetComponent<ObjectCheckpointData>() is var data) {
-            data.ResetPositionAndRotation();
-        }
+        var data = collision.gameObject.GetComponent<ObjectCheckpointData>();
+        data?.ResetPositionAndRotation();
     }
 
     void OnTriggerEnter(Collider other) {
-        if (other.gameObject.GetComponent<ObjectCheckpointData>() is var data) {
-            data.ResetPositionAndRotation();
-        }
+        var data = other.gameObject.GetComponent<ObjectCheckpointData>();
+        data?.ResetPositionAndRotation();
     }
 
 }
