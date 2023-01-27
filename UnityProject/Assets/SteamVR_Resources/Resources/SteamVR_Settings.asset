@@ -28,5 +28,5 @@ MonoBehaviour:
     needsReinit: 0
   mixedRealityCameraInputSource: 11
   mixedRealityActionSetAutoEnable: 1
-  previewHandLeft: {fileID: 0}
-  previewHandRight: {fileID: 0}
+  previewHandLeft: {fileID: 100060, guid: b9f3c17007c20cf4f8fff018335a3d2a, type: 3}
+  previewHandRight: {fileID: 100060, guid: 2df96d4087e6bb54a81cec6daf1a65ed, type: 3}
