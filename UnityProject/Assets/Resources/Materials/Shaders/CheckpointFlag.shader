@@ -75,7 +75,6 @@ Shader "Unlit/CheckpointFlag"
 
             float4 frag (v2f i) : SV_Target
             {
-                //return float4(i.normal.xxx, 1);
                 //diffuse lighting
                 float3 N = normalize(i.normal); //normalized surface normal
                 float3 L = normalize(UnityWorldSpaceLightDir(i.wPos)); //light source position
