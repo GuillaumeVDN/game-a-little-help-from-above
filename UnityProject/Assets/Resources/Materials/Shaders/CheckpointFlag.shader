@@ -60,31 +60,6 @@ Shader "Unlit/CheckpointFlag"
 
                 v.normal += float3(sin(TAU * animationSpeed * (_Time.y * frequency - v.vertex.x) + 4) * _WindIntensity * animationSpeed * TAU * 0.3, 0, 0);
 
-                /*
-                float dWave = sin(TAU * animationSpeed * (_Time.y * frequency - v.vertex.x)) * _WindIntensity * animationSpeed * TAU;
-
-                float3 tangent = float3(v.vertex.x, 0, dWave);
-
-                float3 newNormal = cross(float3(0, 1, 0), tangent);
-
-                v.normal = newNormal;
-                */
-                
-                /*
-                float3 posPlusTangent = v.vertex + v.tangent * 0.01;
-                posPlusTangent.y += cos( (posPlusTangent.x - _Time.y * frequency) * TAU * animationSpeed ) * _WindIntensity;
-
-                float3 bitangent = cross(v.normal, v.tangent);
-                float3 posPlusBitangent = v.vertex + bitangent * 0.01;
-                posPlusBitangent.y += cos( (posPlusBitangent.x - _Time.y * frequency) * TAU * animationSpeed ) * _WindIntensity;
-
-                float3 modifiedTangent = posPlusTangent - v.vertex.x;
-                float3 modifiedBitangent = posPlusBitangent - v.vertex.x;
-
-                float3 modifiedNormal = cross(modifiedTangent, modifiedBitangent);
-                v.normal = normalize(modifiedNormal);
-                */
-
                 v.vertex.z += wave;
                 
                 o.uv = v.uv;
@@ -100,7 +75,6 @@ Shader "Unlit/CheckpointFlag"
 
             float4 frag (v2f i) : SV_Target
             {
-                //return float4(i.normal.xxx, 1);
                 //diffuse lighting
                 float3 N = normalize(i.normal); //normalized surface normal
                 float3 L = normalize(UnityWorldSpaceLightDir(i.wPos)); //light source position
