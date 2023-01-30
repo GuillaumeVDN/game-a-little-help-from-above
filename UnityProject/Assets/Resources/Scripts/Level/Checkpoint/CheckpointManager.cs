@@ -4,8 +4,8 @@ using UnityEngine;
 [Serializable]
 public class CheckpointManager : MonoBehaviour {
 
-    public Checkpoint CurrentCheckpointPuzzle { get; private set; } = null;
-    public Checkpoint CurrentCheckpointPlatform { get; private set; } = null;
+    public CheckpointData CurrentCheckpointPuzzle { get; private set; } = null;
+    public CheckpointData CurrentCheckpointPlatform { get; private set; } = null;
 
     void Update() {
         if (Input.GetButtonDown("Reset")) {
@@ -13,7 +13,7 @@ public class CheckpointManager : MonoBehaviour {
         }
     }
 
-    public void SetCurrentCheckpoint(Checkpoint checkpoint) {
+    public void SetCurrentCheckpoint(CheckpointData checkpoint) {
         // set correct checkpoint
         if (checkpoint.Type == CheckpointType.PUZZLE) {
             CurrentCheckpointPuzzle = checkpoint;

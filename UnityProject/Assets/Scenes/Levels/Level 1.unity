@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.06056898, g: 0.28487846, b: 0.94308126, a: 1}
+  m_IndirectSpecularColor: {r: 0.060621187, g: 0.28483897, b: 0.9425046, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -225,6 +225,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1804888996}
     m_Modifications:
+    - target: {fileID: 125766353043328565, guid: 2364186095d394344b578fc5cebca530, type: 3}
+      propertyPath: Data.Type
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 125766353043328565, guid: 2364186095d394344b578fc5cebca530, type: 3}
       propertyPath: Checkpoint.Type
       value: 0
@@ -597,6 +601,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5712526976897755939, guid: 6e5c8c3b25b4b2447bf0bee39d1a4daa, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6035440745169394489, guid: 6e5c8c3b25b4b2447bf0bee39d1a4daa, type: 3}
+      propertyPath: Data.Type
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6035440745169394489, guid: 6e5c8c3b25b4b2447bf0bee39d1a4daa, type: 3}
@@ -1672,6 +1680,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5712526976897755939, guid: 6e5c8c3b25b4b2447bf0bee39d1a4daa, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6035440745169394489, guid: 6e5c8c3b25b4b2447bf0bee39d1a4daa, type: 3}
+      propertyPath: Data.Type
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6035440745169394489, guid: 6e5c8c3b25b4b2447bf0bee39d1a4daa, type: 3}

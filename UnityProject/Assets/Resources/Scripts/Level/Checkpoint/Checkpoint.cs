@@ -1,19 +1,34 @@
 using UnityEngine;
 
-[System.Serializable]
-public class Checkpoint {
+public class Checkpoint : MonoBehaviour {
 
-    [SerializeField] public Transform Point;
-    [SerializeField] public CheckpointType Type = CheckpointType.PLATFORM;
-    [SerializeField] public GameObject[] RemoveObjectsOnActivate = new GameObject[0];
+    [SerializeField] private CheckpointData Data;
+    [SerializeField] private GameObject FlagPrefab;
 
-    public override string ToString() {
-        return "(" + Type + ", " + Point.position + ")";
+    private CheckpointManager _checkpointManager;
+    private Transform _flag;
+
+    void Start() {
+        _checkpointManager = FindObjectOfType<CheckpointManager>();
+
+        // spawn flag pole
+        if (Data.Type == CheckpointType.PUZZLE && Data.FlagPoint) {
+            _flag = Instantiate(FlagPrefab, Data.FlagPoint).transform;
+        }
     }
 
-}
+    void OnTriggerEnter(Collider other) {
+        if (other.gameObject.name == "PlayerPC") {
+            _checkpointManager.SetCurrentCheckpoint(Data);
 
-public enum CheckpointType {
-    PUZZLE,
-    PLATFORM
+            // make flag visible
+            if (_flag) {
+                var flagRenderer = _flag.Find("Flag").GetComponent<Renderer>();
+                if (flagRenderer) {
+                    flagRenderer.enabled = true;
+                }
+            }
+        }
+    }
+
 }

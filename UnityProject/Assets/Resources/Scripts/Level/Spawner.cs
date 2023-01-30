@@ -4,7 +4,7 @@ public class Spawner : MonoBehaviour {
     
     [SerializeField] private GameObject PlayerPrefab;
     [SerializeField] private Transform SpawnPoint;
-    [field: SerializeField] private Checkpoint InitialCheckpoint;
+    [field: SerializeField] private CheckpointData InitialCheckpoint;
 
     private CheckpointManager _checkpointManager;
 

@@ -6,7 +6,7 @@ public class VRSpawner : MonoBehaviour {
     [SerializeField] private Transform SpawnPoint;
 
     void Start() {
-        if (GameObject.Find("PlayerVR") == null) return;  // testing
+        if (GameObject.Find("PlayerVR") == null || GameObject.Find("VRCamera") == null) return;  // testing
 
         var playerVR = GameObject.Find("PlayerVR").transform;
         var camera = GameObject.Find("VRCamera").transform;
