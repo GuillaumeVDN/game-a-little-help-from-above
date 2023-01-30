@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class ObjectTranslator : MonoBehaviour {
@@ -8,52 +9,60 @@ public class ObjectTranslator : MonoBehaviour {
     [SerializeField] private MovementOutput MovementInput;
     [SerializeField] private float Gain = 1;
     [SerializeField] private bool InfiniteMovement = true;
-    [SerializeField] private bool PositiveMovement = true;
 
-    private Vector3 _startPosition;
-    private Vector3 _endPosition;
+    private Vector3 _start, _end;
+    private float _minX, _maxX, _minY, _maxY, _minZ, _maxZ;
     private float _translateSpeed;
-    private float _directionMultiplierX = 1f;
-    private float _directionMultiplierY = 1f;
-    private float _directionMultiplierZ = 1f;
+    private float _directionX;
+    private float _directionY;
+    private float _directionZ;
 
     void Start() {
-        _startPosition = StartPoint != null ? StartPoint.transform.position : Vector3.negativeInfinity;
-        _endPosition = EndPoint != null ? EndPoint.transform.position : Vector3.positiveInfinity;
-        _translateSpeed = StartPoint != null && EndPoint != null ? Vector3.Distance(_startPosition, _endPosition) : 2.5f;
-
-        if (!PositiveMovement) {
-            _directionMultiplierX = _directionMultiplierY = _directionMultiplierZ = -1;
-        }
+        _start = StartPoint.position;
+        _end = EndPoint.position;
+        _minX = Mathf.Min(_start.x, _end.x);
+        _minY = Mathf.Min(_start.y, _end.y);
+        _minZ = Mathf.Min(_start.z, _end.z);
+        _maxX = Mathf.Max(_start.x, _end.x);
+        _maxY = Mathf.Max(_start.y, _end.y);
+        _maxZ = Mathf.Max(_start.z, _end.z);
+        _translateSpeed = Vector3.Distance(StartPoint.position, EndPoint.position);
+        _directionX = _start.x == _end.x ? 0f : _start.x < _end.x ? 1f : -1f;
+        _directionY = _start.y == _end.y ? 0f : _start.y < _end.y ? 1f : -1f;
+        _directionZ = _start.z == _end.z ? 0f : _start.z < _end.z ? 1f : -1f;
     }
 
     void Update() {
-        float increment = MovementInput.Step * _translateSpeed * Gain;
+        float step = MovementInput.Step * _translateSpeed * Gain;
         var current = ObjectToTranslate.transform.position;
-        var translation = Vector3.zero;
+        var translation = new Vector3(
+            TranslateCoord(current.x, step, ref _minX, ref _maxX, ref _directionX),
+            TranslateCoord(current.y, step, ref _minY, ref _maxY, ref _directionY),
+            TranslateCoord(current.z, step, ref _minZ, ref _maxZ, ref _directionZ)
+            );
+        if (translation != Vector3.zero) {
+            ObjectToTranslate.transform.position += translation;
+        }
+    }
 
-        float newX = current.x + increment * _directionMultiplierX;
-        if (newX > _startPosition.x && newX < _endPosition.x) {
-            translation.x = increment * _directionMultiplierX;
-        } else if (InfiniteMovement) {
-            _directionMultiplierX *= -1;
-        } else return;
+    private float TranslateCoord(float current, float step, ref float min, ref float max, ref float direction) {
+        // no movement allowed for this coord
+        if (direction == 0f) {
+            return 0f;
+        }
 
-        float newY = current.y + increment * _directionMultiplierY;
-        if (newY > _startPosition.y && newY < _endPosition.y) {
-            translation.y = increment * _directionMultiplierX;
-        } else if (InfiniteMovement) {
-            _directionMultiplierY *= -1;
-        } else return;
+        // no infinite movement allowed and already at extreme
+        if (!InfiniteMovement && (direction > 0f ? current >= min : current <= max)) {
+            return 0f;
+        }
 
-        float newZ = current.z + increment * _directionMultiplierZ;
-        if (newZ > _startPosition.z && newZ < _endPosition.z) {
-            translation.z = increment * _directionMultiplierX;
-        } else if (InfiniteMovement) {
-            _directionMultiplierZ *= -1;
-        } else return;
+        // translate coord and maybe invert movement direction if infinite
+        float newCoord = Mathf.Clamp(current + step * direction, min, max);
+        if (InfiniteMovement && (direction > 0f ? current >= max : current <= min)) {
+            direction *= -1f;
+        }
 
-        ObjectToTranslate.transform.Translate(translation, Space.World);
+        return newCoord - current;
     }
 
 }

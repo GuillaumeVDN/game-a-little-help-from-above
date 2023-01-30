@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4298842080514606787}
   - component: {fileID: 4298842080514606844}
   m_Layer: 10
-  m_Name: HorizontalMoving_PlatformThin_0.7x0.7x0.1
+  m_Name: Moving_PlatformThin_0.7x0.7x0.1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -52,7 +52,7 @@ MonoBehaviour:
   EndPoint: {fileID: 4298842081571206748}
   MovementOutput: {fileID: 0}
   Gain: 1
-  TranslationAxis: 2
+  TranslationAxis: 1
   InfiniteMovement: 1
   PositiveMovement: 1
 --- !u!1 &4298842080987959423
