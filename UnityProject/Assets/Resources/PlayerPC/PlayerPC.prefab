@@ -307,7 +307,7 @@ MonoBehaviour:
   PingLayerMask:
     serializedVersion: 2
     m_Bits: 2147483648
-  ObjectPingHeight: 0
+  ObjectPingHeight: 0.03
   PingLayer: 31
 --- !u!1 &2629342202634697065
 GameObject:

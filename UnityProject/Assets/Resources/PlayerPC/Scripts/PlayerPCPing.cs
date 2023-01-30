@@ -6,7 +6,7 @@ public class PlayerPCPing : MonoBehaviour {
     [SerializeField] private GameObject PingPrefab;
     [SerializeField] private LayerMask PingRayLayerMask;
     [SerializeField] private LayerMask PingLayerMask;
-    [SerializeField] private float ObjectPingHeight = 0f;
+    [SerializeField] private float ObjectPingHeight = 0.03f;
     [SerializeField] private int PingLayer = 31;
 
     private PlayerPCPingVisual _currentPing;
@@ -40,10 +40,14 @@ public class PlayerPCPing : MonoBehaviour {
                     GameObject obj = pingLocation.collider.gameObject;
                     int originalLayer = obj.layer;
                     obj.layer = PingLayer;
-                    Ray pingPosRay = new Ray(obj.transform.position + new Vector3(0, _objectPingRayHeight, 0), Vector3.down);
+                    Ray pingPosRay = new Ray(obj.transform.GetComponent<Renderer>().bounds.center + new Vector3(0, _objectPingRayHeight, 0), Vector3.down);
                     if (Physics.Raycast(pingPosRay, out RaycastHit pingPosition, Mathf.Infinity, PingLayerMask)) {
                         _currentPing = Instantiate(PingPrefab, pingPosition.point + new Vector3(0, ObjectPingHeight, 0), Quaternion.identity).GetComponent<PlayerPCPingVisual>();
                         _currentPing.Interactable = interactable;
+                    }
+                    else
+                    {
+                        Debug.Log("bon c'était pas que de la faute de Guillaume");
                     }
                     obj.layer = originalLayer;
 
