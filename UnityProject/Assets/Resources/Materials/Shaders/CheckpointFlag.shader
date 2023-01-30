@@ -3,6 +3,7 @@ Shader "Unlit/CheckpointFlag"
     Properties
     {
         _Color("Color", Color) = (255, 0, 0, 1)
+        _WindIntensity("Wind Intensity", float) = 0.02
     }
     SubShader
     {
@@ -18,7 +19,10 @@ Shader "Unlit/CheckpointFlag"
 
             #include "UnityCG.cginc"
 
+            #define TAU 6.28
+
             float4 _Color;
+            float _WindIntensity;
             
             struct appdata
             {
@@ -37,11 +41,15 @@ Shader "Unlit/CheckpointFlag"
             {
                 v2f o;
 
-                float wave = cos(v.vertex.x * 10 - _Time.y)*0.01;
-
+                //calculate vertex position
+                float wave = cos( (v.vertex.x - _Time.y * 0.1) * TAU * 5 ) * _WindIntensity;
+                //"attach" flag to pole using uv's
+                wave *= v.uv.x;
                 v.vertex.z += wave;
-                
+
+                o.uv = v.uv;
                 o.vertex = UnityObjectToClipPos(v.vertex);
+                
                 UNITY_TRANSFER_FOG(o,o.vertex);
                 return o;
             }
