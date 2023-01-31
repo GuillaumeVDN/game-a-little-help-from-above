@@ -91,4 +91,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <TotalValue>k__BackingField: 0
   <Step>k__BackingField: 0
-  Increment: 0.001
+  Increment: 0.0005

@@ -58,7 +58,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: cf94a750ff8131146a3a1b363392c137, type: 2}
     - target: {fileID: 919132149155446097, guid: 3e89132ebe55ed9428932c24612cbef9, type: 3}
       propertyPath: m_Name
-      value: InteractablePlank_3.5x0.5_White
+      value: InteractablePlank_3.5x0.5x0.025_White
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 3e89132ebe55ed9428932c24612cbef9, type: 3}
       propertyPath: m_Layer
@@ -73,10 +73,10 @@ PrefabInstance:
       addedObject: {fileID: 3915277541964642280}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3e89132ebe55ed9428932c24612cbef9, type: 3}
       insertIndex: -1
-      addedObject: {fileID: -5443998378760015416}
+      addedObject: {fileID: -3576959187617962430}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3e89132ebe55ed9428932c24612cbef9, type: 3}
       insertIndex: -1
-      addedObject: {fileID: -3576959187617962430}
+      addedObject: {fileID: -5443998378760015416}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3e89132ebe55ed9428932c24612cbef9, type: 3}
       insertIndex: -1
       addedObject: {fileID: -8709927715321324923}
@@ -114,6 +114,33 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -5495902117074765545, guid: 3e89132ebe55ed9428932c24612cbef9, type: 3}
+--- !u!54 &-3576959187617962430
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1329125358006597211}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!114 &-5443998378760015416
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -166,33 +193,6 @@ MonoBehaviour:
   highlightOnHover: 1
   hideHighlight: []
   hoverPriority: 0
---- !u!54 &-3576959187617962430
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1329125358006597211}
-  serializedVersion: 4
-  m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!114 &-8709927715321324923
 MonoBehaviour:
   m_ObjectHideFlags: 0

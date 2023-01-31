@@ -41,7 +41,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4012170209579769708, guid: 85e44dc1ee7471c4f97f594d563cebc3, type: 3}
       propertyPath: m_Name
-      value: Spawn_PlatformGrass_0.7x0.7x0.2
+      value: Spawn_PlatformGrass_0.8x0.8x0.2
       objectReference: {fileID: 0}
     - target: {fileID: 4388132355464250838, guid: 85e44dc1ee7471c4f97f594d563cebc3, type: 3}
       propertyPath: m_RootOrder
@@ -127,6 +127,7 @@ MonoBehaviour:
   SpawnPoint: {fileID: 5630475875682597249}
   InitialCheckpoint:
     Point: {fileID: 5630475875682597249}
+    FlagPoint: {fileID: 0}
     Type: 0
     RemoveObjectsOnActivate: []
 --- !u!1001 &4946133906391237375
@@ -151,7 +152,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 020b4dbeb22599142a9f2155bdfc3fdf, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.35
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 020b4dbeb22599142a9f2155bdfc3fdf, type: 3}
       propertyPath: m_LocalRotation.w
