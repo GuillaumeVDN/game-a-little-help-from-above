@@ -23,7 +23,7 @@ public class PlayerPCPing : MonoBehaviour {
             Ray pingRay = _camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
 
             // raycast, must create ping
-            if (Physics.Raycast(pingRay, out RaycastHit pingLocation, Mathf.Infinity, PingRayLayerMask)) {
+            if (Physics.Raycast(pingRay, out RaycastHit pingLocation, Mathf.Infinity, PingRayLayerMask, QueryTriggerInteraction.Ignore)) {
                 // remove existing ping
                 if (_currentPing != null) {
                     _currentPing.Delete();
@@ -44,6 +44,7 @@ public class PlayerPCPing : MonoBehaviour {
                     if (Physics.Raycast(pingPosRay, out RaycastHit pingPosition, Mathf.Infinity, PingLayerMask)) {
                         _currentPing = Instantiate(PingPrefab, pingPosition.point + new Vector3(0, ObjectPingHeight, 0), Quaternion.identity).GetComponent<PlayerPCPingVisual>();
                         _currentPing.Interactable = interactable;
+                        _currentPing.transform.SetParent(obj.transform);
                     }
                     else
                     {
