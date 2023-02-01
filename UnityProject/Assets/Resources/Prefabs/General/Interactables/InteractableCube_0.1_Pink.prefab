@@ -54,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3330467694390172194, guid: 68b1fc709528d9e43aa29574f58aaafd, type: 3}
       propertyPath: m_Name
-      value: Cube_0.1x0.1_Pink
+      value: InteractableCube_0.1_Pink
       objectReference: {fileID: 0}
     - target: {fileID: 3330467694390172194, guid: 68b1fc709528d9e43aa29574f58aaafd, type: 3}
       propertyPath: m_Layer

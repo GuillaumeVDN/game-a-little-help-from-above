@@ -76,6 +76,9 @@ PrefabInstance:
       addedObject: {fileID: -3576959187617962430}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3e89132ebe55ed9428932c24612cbef9, type: 3}
       insertIndex: -1
+      addedObject: {fileID: -1302114799146071537}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3e89132ebe55ed9428932c24612cbef9, type: 3}
+      insertIndex: -1
       addedObject: {fileID: -5443998378760015416}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3e89132ebe55ed9428932c24612cbef9, type: 3}
       insertIndex: -1
@@ -83,9 +86,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3e89132ebe55ed9428932c24612cbef9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4842932063731582350}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3e89132ebe55ed9428932c24612cbef9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: -1302114799146071537}
   m_SourcePrefab: {fileID: 100100000, guid: 3e89132ebe55ed9428932c24612cbef9, type: 3}
 --- !u!1 &1329125358006597211 stripped
 GameObject:
@@ -141,6 +141,18 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &-1302114799146071537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1329125358006597211}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc51951413c17d2419b9c6f22b1540e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &-5443998378760015416
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -274,15 +286,3 @@ MonoBehaviour:
   previewPoseSelection: 0
   blendingBehaviours: []
   scale: 1
---- !u!114 &-1302114799146071537
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1329125358006597211}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc51951413c17d2419b9c6f22b1540e6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
