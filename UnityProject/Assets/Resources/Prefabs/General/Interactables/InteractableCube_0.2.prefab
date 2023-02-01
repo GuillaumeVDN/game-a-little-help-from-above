@@ -8,6 +8,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1708869473601833130, guid: 6c450be44de004348b60ffc2d87cca1f, type: 3}
+      propertyPath: showRightPreview
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1708869473601833130, guid: 6c450be44de004348b60ffc2d87cca1f, type: 3}
+      propertyPath: skeletonMainPose
+      value: 
+      objectReference: {fileID: 11400000, guid: 2ff9dc18d72b1354b8043a90fd483fbb, type: 2}
+    - target: {fileID: 1708869473601833130, guid: 6c450be44de004348b60ffc2d87cca1f, type: 3}
+      propertyPath: poseNames.Array.data[0]
+      value: GrabCubeMedium (MAIN)
+      objectReference: {fileID: 0}
     - target: {fileID: 3839491991764330137, guid: 6c450be44de004348b60ffc2d87cca1f, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -66,7 +78,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4468500137351691299, guid: 6c450be44de004348b60ffc2d87cca1f, type: 3}
       propertyPath: m_Name
-      value: Cube_0.2x0.2
+      value: InteractableCube_0.2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
