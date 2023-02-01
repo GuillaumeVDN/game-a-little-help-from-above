@@ -24,13 +24,14 @@ public class PlayerPCPing : MonoBehaviour {
 
             // raycast, must create ping
             if (Physics.Raycast(pingRay, out RaycastHit pingLocation, Mathf.Infinity, PingRayLayerMask, QueryTriggerInteraction.Ignore)) {
-                // remove existing ping
+                // remove existing ping and highlight if interactable
+                Interactable interactable = pingLocation.collider.gameObject.GetComponent<Interactable>();
                 if (_currentPing != null) {
                     _currentPing.Delete();
                 }
 
                 // check if object is interactable
-                Interactable interactable = pingLocation.collider.gameObject.GetComponent<Interactable>();
+                
                 Outline outline = pingLocation.collider.gameObject.GetComponent<Outline>();
                 if (interactable) {
                     // highlight object
