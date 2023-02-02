@@ -60,6 +60,10 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: b34c6f52070a43546a6bf2e3c662e2d3, type: 2}
+    - target: {fileID: -6998888067459783369, guid: 88224d5357208794ca9c74bbee35a965, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: -5568371526223589888, guid: 88224d5357208794ca9c74bbee35a965, type: 3}
       propertyPath: m_Layer
       value: 9
@@ -84,6 +88,10 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: b34c6f52070a43546a6bf2e3c662e2d3, type: 2}
+    - target: {fileID: -3714074880520146989, guid: 88224d5357208794ca9c74bbee35a965, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: -2577548232221058511, guid: 88224d5357208794ca9c74bbee35a965, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
