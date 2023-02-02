@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Linq;
 using UnityEngine;
 
 public class EffectTransformFromToObject : AbstractEffect {
@@ -17,8 +16,8 @@ public class EffectTransformFromToObject : AbstractEffect {
     [Header("Rotation")]
     [SerializeField] private bool TransformRotation;
     [SerializeField] private bool UseObjectStartRotation;
-    [SerializeField] private Vector3 RotationStart;
-    [SerializeField] private Vector3 RotationEnd;
+    [SerializeField] private Vector3 LocalRotationStart;
+    [SerializeField] private Vector3 LocalRotationEnd;
 
     private bool _running = false;
     private Collider[] _targetObjectColliders;
@@ -34,11 +33,11 @@ public class EffectTransformFromToObject : AbstractEffect {
     private IEnumerator Run(DoneCallback callback = null) {
 
         // figure out what to move
-        var startPos = TransformPosition && !UseObjectStartPosition ? TargetObject.parent.TransformPoint(LocalPositionStart) : TargetObject.position;
-        var endPos = TransformPosition ? TargetObject.parent.TransformPoint(LocalPositionEnd) : TargetObject.position;
+        var startPos = TransformPosition && !UseObjectStartPosition ? TargetObject.parent.TransformPoint(LocalPositionStart) : TargetObject.localPosition;
+        var endPos = TransformPosition ? TargetObject.parent.TransformPoint(LocalPositionEnd) : TargetObject.localPosition;
 
-        var startRot = TransformRotation && !UseObjectStartRotation ? Quaternion.Euler(RotationStart.x, RotationStart.y, RotationStart.z) : TargetObject.rotation;
-        var endRot = TransformRotation ? Quaternion.Euler(RotationEnd.x, RotationEnd.y, RotationEnd.z) : TargetObject.rotation;
+        var startRot = TransformRotation && !UseObjectStartRotation ? Quaternion.Euler(LocalRotationStart.x, LocalRotationStart.y, LocalRotationStart.z) : TargetObject.localRotation;
+        var endRot = TransformRotation ? Quaternion.Euler(LocalRotationEnd.x, LocalRotationEnd.y, LocalRotationEnd.z) : TargetObject.localRotation;
 
         // calculate step
         float target = 0f;
@@ -47,26 +46,25 @@ public class EffectTransformFromToObject : AbstractEffect {
             target = (endPos - startPos).magnitude;
             step = ((endPos - startPos).normalized * Speed).magnitude;
         } else if (TransformRotation) {
-            var diff = startRot * Quaternion.Inverse(endRot);
-            target = TargetRot(diff.eulerAngles.x) + TargetRot(diff.eulerAngles.y) + TargetRot(diff.eulerAngles.z);
-            step = 360f * 3f * Speed;
+            target = 1f;
+            step = Speed;
         }
         step = Mathf.Clamp(step, 0f, target);
 
         // move
         for (var curr = 0f; curr < target;) {
-            if (!CheckColliding()) {
+            if (!IsColliding()) {
                 // move once to current step
                 var t = curr / target;
-                if (TransformPosition) TargetObject.position = Vector3.Lerp(startPos, endPos, t);
-                if (TransformRotation) TargetObject.rotation = Quaternion.Lerp(startRot, endRot, t);
+                if (TransformPosition) TargetObject.localPosition = Vector3.Lerp(startPos, endPos, t);
+                if (TransformRotation) TargetObject.localRotation = Quaternion.Lerp(startRot, endRot, t);
 
                 // if colliding now, rollback and don't increment step (this avoids being stuck in collider)
-                if (CheckColliding()) {
+                if (IsColliding()) {
                     if (curr > 0f) {
                         t = (curr - step) / target;
-                        if (TransformPosition) TargetObject.position = Vector3.Lerp(startPos, endPos, t);
-                        if (TransformRotation) TargetObject.rotation = Quaternion.Lerp(startRot, endRot, t);
+                        if (TransformPosition) TargetObject.localPosition = Vector3.Lerp(startPos, endPos, t);
+                        if (TransformRotation) TargetObject.localRotation = Quaternion.Lerp(startRot, endRot, t);
                     }
                 } else {
                     curr += step;
@@ -76,8 +74,8 @@ public class EffectTransformFromToObject : AbstractEffect {
         }
 
         // force end position and rotation
-        if (TransformPosition) TargetObject.position = endPos;
-        if (TransformRotation) TargetObject.rotation = endRot;
+        if (TransformPosition) TargetObject.localPosition = endPos;
+        if (TransformRotation) TargetObject.localRotation = endRot;
 
         // finish
         _running = false;
@@ -91,7 +89,7 @@ public class EffectTransformFromToObject : AbstractEffect {
         StopAllCoroutines();
     }
 
-    private bool CheckColliding() {
+    private bool IsColliding() {
         if (PauseIfCollideMask == 0) {
             return false;
         }
@@ -106,10 +104,6 @@ public class EffectTransformFromToObject : AbstractEffect {
             // TODO : other colliders
         }
         return false;
-    }
-
-    private static float TargetRot(float angle) {
-        return Mathf.Abs(angle > 180 ? angle - 180 : angle);
     }
 
 }
