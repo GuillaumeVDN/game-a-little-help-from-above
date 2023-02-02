@@ -58,7 +58,11 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: b34c6f52070a43546a6bf2e3c662e2d3, type: 2}
     - target: {fileID: 919132149155446097, guid: d57910cd05890164393fe88d31fbf916, type: 3}
       propertyPath: m_Name
-      value: StoneBrickFloor_0.5x0.5x0.01
+      value: StoneBrickFloor_2.0x2.0x0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d57910cd05890164393fe88d31fbf916, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -95,8 +99,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.50000006, y: 0.010000001, z: 0.5}
-  m_Center: {x: 0.25000003, y: -0.0049999994, z: 0.25}
+  m_Size: {x: 2, y: 0.1, z: 2}
+  m_Center: {x: 1, y: -0.049999986, z: 1}
 --- !u!114 &6119527037658589421
 MonoBehaviour:
   m_ObjectHideFlags: 0
