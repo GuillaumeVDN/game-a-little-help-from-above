@@ -789,7 +789,6 @@ GameObject:
   - component: {fileID: 1935715165301574152}
   - component: {fileID: 1805137929820946585}
   - component: {fileID: 7490956180676681033}
-  - component: {fileID: 5847427344029365637}
   - component: {fileID: 1703234894872105447}
   m_Layer: 21
   m_Name: Beacon
@@ -863,29 +862,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &5847427344029365637
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6085052996419047092}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.50000006
-  m_Height: 1.9999999
-  m_Direction: 1
-  m_Center: {x: 0.00000005960464, y: 0, z: -0.0000000889413}
 --- !u!114 &1703234894872105447
 MonoBehaviour:
   m_ObjectHideFlags: 0
