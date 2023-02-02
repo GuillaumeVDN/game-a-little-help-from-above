@@ -369,14 +369,24 @@ namespace Valve.VR.InteractionSystem
         }
 
         public void StartHighlight() {
-            isPinged = true;
-            CreateHighlightRenderers();
+            if (highlightHolder == null) {
+                isPinged = true;
+                CreateHighlightRenderers(); 
+            }
+            
         }
 
         public void StopHighlight() {
             if(highlightHolder != null) {
+                Debug.Log("stop highlight");
                 isPinged = false;
             }
+        }
+
+        public IEnumerator Highlight(float time) {
+            StartHighlight();
+            yield return new WaitForSeconds(time);
+            StopHighlight();
         }
     }
 }

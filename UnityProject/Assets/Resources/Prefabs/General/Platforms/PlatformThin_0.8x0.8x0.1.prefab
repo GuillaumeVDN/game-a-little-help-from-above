@@ -66,6 +66,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 27b9178ac63314e439fa283d5679b9d4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 779833746}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 27b9178ac63314e439fa283d5679b9d4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7741632266308969884}
   m_SourcePrefab: {fileID: 100100000, guid: 27b9178ac63314e439fa283d5679b9d4, type: 3}
 --- !u!1 &6168358816483842155 stripped
 GameObject:
@@ -106,3 +109,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c69a2a621bf992540aac43169dd6d5aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &7741632266308969884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6168358816483842155}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 1, g: 0.92438126, b: 0, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []

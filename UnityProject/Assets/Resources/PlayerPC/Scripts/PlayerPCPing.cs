@@ -23,14 +23,15 @@ public class PlayerPCPing : MonoBehaviour {
             Ray pingRay = _camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
 
             // raycast, must create ping
-            if (Physics.Raycast(pingRay, out RaycastHit pingLocation, Mathf.Infinity, PingRayLayerMask)) {
-                // remove existing ping
+            if (Physics.Raycast(pingRay, out RaycastHit pingLocation, Mathf.Infinity, PingRayLayerMask, QueryTriggerInteraction.Ignore)) {
+                // remove existing ping and highlight if interactable
+                Interactable interactable = pingLocation.collider.gameObject.GetComponent<Interactable>();
                 if (_currentPing != null) {
                     _currentPing.Delete();
                 }
 
                 // check if object is interactable
-                Interactable interactable = pingLocation.collider.gameObject.GetComponent<Interactable>();
+                
                 Outline outline = pingLocation.collider.gameObject.GetComponent<Outline>();
                 if (interactable) {
                     // highlight object
@@ -44,10 +45,11 @@ public class PlayerPCPing : MonoBehaviour {
                     if (Physics.Raycast(pingPosRay, out RaycastHit pingPosition, Mathf.Infinity, PingLayerMask)) {
                         _currentPing = Instantiate(PingPrefab, pingPosition.point + new Vector3(0, ObjectPingHeight, 0), Quaternion.identity).GetComponent<PlayerPCPingVisual>();
                         _currentPing.Interactable = interactable;
+                        _currentPing.transform.SetParent(obj.transform);
                     }
                     else
                     {
-                        Debug.Log("bon c'était pas que de la faute de Guillaume");
+                        Debug.Log("bon c'était pas que de la faute de Guillaume, voir dans script PlayerPCPing.cs");
                     }
                     obj.layer = originalLayer;
 
@@ -59,10 +61,11 @@ public class PlayerPCPing : MonoBehaviour {
                     GameObject obj = pingLocation.collider.gameObject;
                     int originalLayer = obj.layer;
                     obj.layer = PingLayer;
-                    Ray pingPosRay = new Ray(obj.transform.position + new Vector3(0, _objectPingRayHeight, 0), Vector3.down);
+                    Ray pingPosRay = new Ray(obj.transform.GetComponent<Renderer>().bounds.center + new Vector3(0, _objectPingRayHeight, 0), Vector3.down);
                     if (Physics.Raycast(pingPosRay, out RaycastHit pingPosition, Mathf.Infinity, PingLayerMask)) {
                         _currentPing = Instantiate(PingPrefab, pingPosition.point + new Vector3(0, ObjectPingHeight, 0), Quaternion.identity).GetComponent<PlayerPCPingVisual>();
                         _currentPing.Outline = outline;
+                        _currentPing.transform.SetParent(obj.transform);
                     }
                     obj.layer = originalLayer;
                 } else {
