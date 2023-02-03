@@ -72,7 +72,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2356785301020624357, guid: 4c5722f51a1aa134f952bb76aa580dc8, type: 3}
       propertyPath: m_Name
-      value: Checkpoint_PlatformGrass_2.0x0.7x0.2
+      value: Checkpoint_PlatformGrass_2.0x0.8x0.2
       objectReference: {fileID: 0}
     - target: {fileID: 3170300019228155743, guid: 4c5722f51a1aa134f952bb76aa580dc8, type: 3}
       propertyPath: m_RootOrder
@@ -164,8 +164,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.8758951, y: 0.16686375, z: 0.5869258}
-  m_Center: {x: 0.9869464, y: 0.073535286, z: 0.35}
+  m_Size: {x: 1.8758951, y: 0.16686375, z: 0.67696136}
+  m_Center: {x: 0.9869464, y: 0.054777868, z: 0.39501777}
 --- !u!114 &125766353043328565
 MonoBehaviour:
   m_ObjectHideFlags: 0
