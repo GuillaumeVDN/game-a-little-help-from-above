@@ -12,16 +12,19 @@ public class PlayerPCBeacon : MonoBehaviour
     
     void Start()
     {
-        _playerVR = GameObject.Find("PlayerVR").transform;
+        _playerVR = GameObject.Find("PlayerVR")?.transform;
         _renderer = GetComponent<Renderer>();
     }
     
     void Update()
     {
-        if (Vector3.Distance(_playerVR.position, transform.position) > DistanceThreshold) {
-            _renderer.enabled = true;
-        } else {
-            _renderer.enabled = false;
+        if (_playerVR)
+        {
+            if (Vector3.Distance(_playerVR.position, transform.position) > DistanceThreshold) {
+                _renderer.enabled = true;
+            } else {
+                _renderer.enabled = false;
+            }
         }
     }
 }
