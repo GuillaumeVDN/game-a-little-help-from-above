@@ -58,7 +58,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: b34c6f52070a43546a6bf2e3c662e2d3, type: 2}
     - target: {fileID: 919132149155446097, guid: 3cdce71a8a394744181363e0ab3de2ee, type: 3}
       propertyPath: m_Name
-      value: StoneBrickFloorEntrance_2.0x2.0x0.1
+      value: StoneBrickFloorEntrance_0.8x1.0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 3cdce71a8a394744181363e0ab3de2ee, type: 3}
       propertyPath: m_Layer
@@ -70,17 +70,29 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3cdce71a8a394744181363e0ab3de2ee, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6136348865799789312}
+      addedObject: {fileID: 3557572670671373797}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3cdce71a8a394744181363e0ab3de2ee, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3557572670671373797}
+      addedObject: {fileID: 1496342086335276859}
   m_SourcePrefab: {fileID: 100100000, guid: 3cdce71a8a394744181363e0ab3de2ee, type: 3}
 --- !u!1 &4200947456734729410 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 3cdce71a8a394744181363e0ab3de2ee, type: 3}
   m_PrefabInstance: {fileID: 3930985678276143507}
   m_PrefabAsset: {fileID: 0}
---- !u!64 &6136348865799789312
+--- !u!114 &3557572670671373797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4200947456734729410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c69a2a621bf992540aac43169dd6d5aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!64 &1496342086335276859
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -101,16 +113,4 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: -1550514412580984892, guid: 3cdce71a8a394744181363e0ab3de2ee, type: 3}
---- !u!114 &3557572670671373797
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4200947456734729410}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c69a2a621bf992540aac43169dd6d5aa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Mesh: {fileID: -629719859055844128, guid: 3cdce71a8a394744181363e0ab3de2ee, type: 3}

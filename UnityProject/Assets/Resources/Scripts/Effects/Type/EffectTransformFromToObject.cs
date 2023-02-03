@@ -33,8 +33,8 @@ public class EffectTransformFromToObject : AbstractEffect {
     private IEnumerator Run(DoneCallback callback = null) {
 
         // figure out what to move
-        var startPos = TransformPosition && !UseObjectStartPosition ? TargetObject.parent.TransformPoint(LocalPositionStart) : TargetObject.localPosition;
-        var endPos = TransformPosition ? TargetObject.parent.TransformPoint(LocalPositionEnd) : TargetObject.localPosition;
+        var startPos = !UseObjectStartPosition ? LocalPositionStart : TargetObject.localPosition;
+        var endPos = LocalPositionEnd;
 
         var startRot = TransformRotation && !UseObjectStartRotation ? Quaternion.Euler(LocalRotationStart.x, LocalRotationStart.y, LocalRotationStart.z) : TargetObject.localRotation;
         var endRot = TransformRotation ? Quaternion.Euler(LocalRotationEnd.x, LocalRotationEnd.y, LocalRotationEnd.z) : TargetObject.localRotation;
