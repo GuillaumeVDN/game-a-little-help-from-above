@@ -58,7 +58,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: b34c6f52070a43546a6bf2e3c662e2d3, type: 2}
     - target: {fileID: 919132149155446097, guid: 9866ade09d66e76438230d3b9322260c, type: 3}
       propertyPath: m_Name
-      value: StoneBrickWall_2.0
+      value: StoneBrickWall_1.0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 9866ade09d66e76438230d3b9322260c, type: 3}
       propertyPath: m_Layer
@@ -96,5 +96,5 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2, y: 2, z: 0.2}
-  m_Center: {x: 1, y: 1, z: 0.09999997}
+  m_Size: {x: 1, y: 1.0000001, z: 0.049999997}
+  m_Center: {x: 0.5, y: 0.50000006, z: 0.024999999}
