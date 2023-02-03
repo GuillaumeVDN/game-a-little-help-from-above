@@ -53,7 +53,7 @@ public class PlayerPCCamera : MonoBehaviour {
         // maybe bring closer to player to avoid clipping
         var initialLayer = gameObject.layer;
         gameObject.layer = 2;  // ignore raycast
-        var hit = Physics.Linecast(CameraHolder.position, CameraRaycastTarget.position, out RaycastHit raycastHit, CameraRaycastMask);
+        var hit = Physics.Linecast(CameraHolder.position, CameraRaycastTarget.position, out RaycastHit raycastHit, CameraRaycastMask, QueryTriggerInteraction.Ignore);
         gameObject.layer = initialLayer;
 
         if (hit) {
