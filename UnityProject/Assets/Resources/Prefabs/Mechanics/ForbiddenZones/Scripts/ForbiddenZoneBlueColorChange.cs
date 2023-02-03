@@ -1,10 +1,10 @@
+using System;
 using UnityEngine;
 
 public class ForbiddenZoneBlueColorChange : MonoBehaviour {
 
-    [SerializeField] private Material Transparent;
-    [SerializeField] private Material Color;
-    [SerializeField] private float ColorChangeDistance = 0.5f;
+    [SerializeField] private float ColorChangeDistance = 1f;
+    [SerializeField] private float ColorRadius = 1f;
 
     private Renderer _renderer;
     private Collider _collider;
@@ -13,6 +13,7 @@ public class ForbiddenZoneBlueColorChange : MonoBehaviour {
     void Start() {
         _renderer = GetComponentInChildren<MeshRenderer>();
         _collider = GetComponentInChildren<BoxCollider>();
+        _renderer.material.SetVector("_HitPoint2", new Vector4(Single.PositiveInfinity, Single.PositiveInfinity, Single.PositiveInfinity, Single.PositiveInfinity));
     }
 
     void Update() {
@@ -23,7 +24,10 @@ public class ForbiddenZoneBlueColorChange : MonoBehaviour {
 
         float distance = Vector3.Distance(_collider.ClosestPoint(_playerPC.position), _playerPC.position);
         if (distance < ColorChangeDistance) {
-            _renderer.material.Lerp(Color, Transparent, distance / ColorChangeDistance);
+            _renderer.material.SetVector("_HitPoint", _collider.ClosestPoint(_playerPC.position));
+            _renderer.material.SetFloat("_ColorRadius", Mathf.Lerp(0, ColorRadius, 1 - (distance/ColorChangeDistance)) );
+        } else {
+            _renderer.material.SetVector("_HitPoint", new Vector4(Single.PositiveInfinity, Single.PositiveInfinity, Single.PositiveInfinity, Single.PositiveInfinity));
         }
     }
 
