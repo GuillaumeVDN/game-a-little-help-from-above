@@ -4,11 +4,11 @@ using UnityEngine;
 
 public class TriggerPressurePlate : MonoBehaviour {
 
-    [Header("Plate")]
+    //[Header("Plate")]
     [SerializeField] private float PressYMin = 0f;
     [SerializeField] private float PressYMax = 0.0065f;
 
-    [Header("Effects")]
+    //[Header("Effects")]
     [SerializeField] private EffectList EffectsOnEnter;
     [SerializeField] private EffectList EffectsOnStay;
     [SerializeField] private EffectList EffectsOnExit;
