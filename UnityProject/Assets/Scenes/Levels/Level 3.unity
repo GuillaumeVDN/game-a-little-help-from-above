@@ -386,7 +386,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5431102365387276034, guid: 2364186095d394344b578fc5cebca530, type: 3}
       propertyPath: m_Name
-      value: Checkpoint_PlatformGrass_2.0x0.8x0.2
+      value: Checkpoint_PlatformGrass_2.0x0.8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -517,7 +517,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 958809821567249810, guid: a3134c5eeb4e78844a2add18f8b4aeae, type: 3}
       propertyPath: m_Name
-      value: PlatformThin_0.8x0.8x0.1_White
+      value: PlatformThin_0.8x0.8_White
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2201,7 +2201,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3447616131761597026, guid: 40f6c7d363f5ccc42b5d1162e15ff80d, type: 3}
       propertyPath: m_Name
-      value: Checkpoint_PlatformGrass_3.0x1.2x0.2
+      value: Checkpoint_PlatformGrass_3.0x1.2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2559,7 +2559,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1027039627426353960, guid: b813cc1a651b42c47b738c9b4bb83201, type: 3}
       propertyPath: m_Name
-      value: Spawn_PlatformGrass_0.7x0.7x0.2
+      value: Spawn_PlatformGrass_0.7x0.7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3225,7 +3225,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5530319649273468688, guid: 9609bab8aacc40b498f61875a5a0732a, type: 3}
       propertyPath: m_Name
-      value: Checkpoint_StoneBrickFloor_2.0x2.0
+      value: Checkpoint_StoneBrickFloor_2.0
       objectReference: {fileID: 0}
     - target: {fileID: 5866618652363371086, guid: 9609bab8aacc40b498f61875a5a0732a, type: 3}
       propertyPath: Data.Type
@@ -3396,7 +3396,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1027039627426353960, guid: f700989679c271045b9e4f97a2d93d9f, type: 3}
       propertyPath: m_Name
-      value: Exit_PlatformGrass_0.7x0.7x0.2
+      value: Exit_PlatformGrass_0.7x0.7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

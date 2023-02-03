@@ -355,7 +355,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1804888996}
+    m_TransformParent: {fileID: 701243750}
     m_Modifications:
     - target: {fileID: 125766353043328565, guid: 2364186095d394344b578fc5cebca530, type: 3}
       propertyPath: Data.Type
@@ -411,7 +411,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5431102365387276034, guid: 2364186095d394344b578fc5cebca530, type: 3}
       propertyPath: m_Name
-      value: Checkpoint_PlatformGrass_2.0x0.7x0.2
+      value: Checkpoint_PlatformGrass_2.0x0.7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -615,8 +615,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 763710033}
+  m_Children: []
   m_Father: {fileID: 701243750}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -651,8 +650,11 @@ Transform:
   - {fileID: 781990189}
   - {fileID: 841387700}
   - {fileID: 1792342175}
+  - {fileID: 763710033}
   - {fileID: 584790698}
+  - {fileID: 2132567901}
   - {fileID: 1832985461}
+  - {fileID: 190809042}
   - {fileID: 1804888996}
   - {fileID: 816093076}
   - {fileID: 384840094}
@@ -665,7 +667,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 584790698}
+    m_TransformParent: {fileID: 701243750}
     m_Modifications:
     - target: {fileID: 4171474542821436300, guid: 6e5c8c3b25b4b2447bf0bee39d1a4daa, type: 3}
       propertyPath: m_RootOrder
@@ -1016,7 +1018,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1027039627426353960, guid: f700989679c271045b9e4f97a2d93d9f, type: 3}
       propertyPath: m_Name
-      value: Exit_PlatformGrass_0.7x0.7x0.2
+      value: Exit_PlatformGrass_0.7x0.7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1082,7 +1084,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1027039627426353960, guid: b813cc1a651b42c47b738c9b4bb83201, type: 3}
       propertyPath: m_Name
-      value: Spawn_PlatformGrass_0.7x0.7x0.2
+      value: Spawn_PlatformGrass_0.7x0.7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1760,7 +1762,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2356785301020624357, guid: 4c5722f51a1aa134f952bb76aa580dc8, type: 3}
       propertyPath: m_Name
-      value: PlatformGrass_2.0x0.7x0.2
+      value: PlatformGrass_2.0x0.7
       objectReference: {fileID: 0}
     - target: {fileID: 3170300019228155743, guid: 4c5722f51a1aa134f952bb76aa580dc8, type: 3}
       propertyPath: m_RootOrder
@@ -1844,7 +1846,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 190809042}
   - {fileID: 1753700743}
   m_Father: {fileID: 701243750}
   m_RootOrder: -1
@@ -1877,7 +1878,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2132567901}
   - {fileID: 1796242851}
   m_Father: {fileID: 701243750}
   m_RootOrder: -1
@@ -1986,7 +1986,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1832985461}
+    m_TransformParent: {fileID: 701243750}
     m_Modifications:
     - target: {fileID: 4171474542821436300, guid: 6e5c8c3b25b4b2447bf0bee39d1a4daa, type: 3}
       propertyPath: m_RootOrder
