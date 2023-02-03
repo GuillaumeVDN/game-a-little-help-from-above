@@ -1,10 +1,10 @@
+using System;
 using UnityEngine;
 
 public class ForbiddenZonePinkColorChange : MonoBehaviour {
-
-    [SerializeField] private Material Transparent;
-    [SerializeField] private Material Color;
-    [SerializeField] private float ColorChangeDistance = 0.5f;
+    
+    [SerializeField] private float ColorChangeDistance = 1f;
+    [SerializeField] private float ColorRadius = 1f;
 
     private Renderer _renderer;
     private Collider _collider;
@@ -20,12 +20,22 @@ public class ForbiddenZonePinkColorChange : MonoBehaviour {
 
     void Update() {
         if (_leftHand && _rightHand) {  // when debugging with no VR player
-            float distance = Mathf.Min(
-                Vector3.Distance(_collider.ClosestPoint(_leftHand.position), _leftHand.position),
-                Vector3.Distance(_collider.ClosestPoint(_rightHand.position), _rightHand.position)
-                );
-            if (distance < ColorChangeDistance) {
-                _renderer.material.Lerp(Color, Transparent, distance / ColorChangeDistance);
+
+            float leftDistance = Vector3.Distance(_collider.ClosestPoint(_leftHand.position), _leftHand.position);
+            if (leftDistance < ColorChangeDistance) {
+                _renderer.material.SetVector("_HitPoint", _collider.ClosestPoint(_leftHand.position));
+                _renderer.material.SetFloat("_ColorRadius", Mathf.Lerp(0, ColorRadius, 1 - (leftDistance/ColorChangeDistance)) );
+            }
+            else {
+                _renderer.material.SetVector("_HitPoint", new Vector4(Single.PositiveInfinity, Single.PositiveInfinity, Single.PositiveInfinity, Single.PositiveInfinity));
+            }
+
+            float rightDistance = Vector3.Distance(_collider.ClosestPoint(_rightHand.position), _rightHand.position);
+            if (rightDistance < ColorChangeDistance) {
+                _renderer.material.SetVector("_HitPoint2", _collider.ClosestPoint(_rightHand.position));
+                _renderer.material.SetFloat("_ColorRadius", Mathf.Lerp(0, ColorRadius, 1 - (rightDistance/ColorChangeDistance)) );
+            } else {
+                _renderer.material.SetVector("_HitPoint2", new Vector4(Single.PositiveInfinity, Single.PositiveInfinity, Single.PositiveInfinity, Single.PositiveInfinity));
             }
         }
     }
