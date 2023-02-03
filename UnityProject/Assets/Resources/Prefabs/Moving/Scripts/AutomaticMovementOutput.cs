@@ -2,10 +2,10 @@ using UnityEngine;
 
 public class AutomaticMovementOutput : MovementOutput {
 
-    [SerializeField] private float Increment = 0.0005f;
+    [SerializeField] private float Increment = 0.01f;
 
     void Update() {
-        Step = Increment;
+        Step = Increment * Time.deltaTime;
     }
 
 }
