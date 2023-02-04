@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.06063115, g: 0.28493723, b: 0.94306564, a: 1}
+  m_IndirectSpecularColor: {r: 0.060621187, g: 0.28483897, b: 0.9425046, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -500,7 +500,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1027039627426353960, guid: b813cc1a651b42c47b738c9b4bb83201, type: 3}
       propertyPath: m_Name
-      value: Spawn_PlatformGrass_0.7x0.7x0.2
+      value: Spawn_PlatformGrass_0.7x0.7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -658,7 +658,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1027039627426353960, guid: f700989679c271045b9e4f97a2d93d9f, type: 3}
       propertyPath: m_Name
-      value: Exit_PlatformGrass_0.7x0.7x0.2
+      value: Exit_PlatformGrass_0.7x0.7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
