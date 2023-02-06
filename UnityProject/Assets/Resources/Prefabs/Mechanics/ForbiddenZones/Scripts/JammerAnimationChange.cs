@@ -1,0 +1,37 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using TreeEditor;
+using UnityEngine;
+
+public class JammerAnimationChange : MonoBehaviour
+{
+    private Animator _animator;
+    private int _nbHands = 0;
+    private Transform _leftHand;
+    private Transform _rightHand;
+    private float _radius;
+
+    private void Start() {
+        _animator = GetComponent<Animator>();
+        _radius = GetComponent<SphereCollider>().radius;
+    }
+    
+    private void Update()
+    {
+        if (_leftHand && _rightHand) {
+            if (Vector3.Distance(transform.position, _leftHand.position) < _radius ||
+                Vector3.Distance(transform.position, _rightHand.position) < _radius) {
+                _animator.SetBool("IsActive", true);
+            } else {
+                _animator.SetBool("IsActive", false);
+            }
+        }
+        if (!_leftHand) {
+            _leftHand = GameObject.Find("LeftHand").transform;
+        }
+        if (!_rightHand) {
+            _rightHand = GameObject.Find("RightHand").transform;
+        }
+    }
+}

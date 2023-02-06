@@ -1087,11 +1087,12 @@ MonoBehaviour:
   IsRight: 0
   CantLockInMask:
     serializedVersion: 2
-    m_Bits: 49152
+    m_Bits: 114688
   LockFailMaterial: {fileID: 2100000, guid: 93e9557c43d90a74c885d17bf28197b6, type: 2}
   ColorChangeTime: 1
   HandRenderer: {fileID: 0}
   OriginalMaterial: {fileID: 2100000, guid: ac06521f7db329c4bb1356fc78b40242, type: 2}
+  FresnelBiasWhenCanLock: 0.2
   LockInput:
     actionPath: /actions/ALittleHelpFromAbove/in/LockLeftHand
     needsReinit: 0
@@ -1286,11 +1287,12 @@ MonoBehaviour:
   IsRight: 1
   CantLockInMask:
     serializedVersion: 2
-    m_Bits: 49152
+    m_Bits: 114688
   LockFailMaterial: {fileID: 2100000, guid: 93e9557c43d90a74c885d17bf28197b6, type: 2}
   ColorChangeTime: 1
   HandRenderer: {fileID: 0}
   OriginalMaterial: {fileID: 2100000, guid: ac06521f7db329c4bb1356fc78b40242, type: 2}
+  FresnelBiasWhenCanLock: 0.2
   LockInput:
     actionPath: /actions/ALittleHelpFromAbove/in/LockRightHand
     needsReinit: 0

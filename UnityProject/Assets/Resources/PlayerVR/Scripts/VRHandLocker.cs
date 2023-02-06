@@ -17,6 +17,9 @@ public class VRHandLocker : MonoBehaviour {
     [SerializeField] private Renderer HandRenderer;
     [SerializeField] private Material OriginalMaterial;
 
+    [Header("Locked Visual")]
+    [SerializeField] private float FresnelBiasWhenCanLock = 1f;
+
     [Header("Input")]
     [SerializeField] private SteamVR_Action_Boolean LockInput;
 
@@ -39,17 +42,22 @@ public class VRHandLocker : MonoBehaviour {
     private float _disableHandCollisionsTime = 0.4f;
 
     void Update() {
+        //check if can lock in current area
+        bool canLockInArea = WristCanLockInCurrentArea();
+        
         // trying to lock hand
         if (LockInput.stateDown && LockedHand == null) {
-            if (IsAllowed && WristCanLockInCurrentArea()) {
-                // create locked hand ; animation will start itself automatically
-                var wrist = GetWrist();
-                LockedHand = Instantiate(LockedHandPrefab, wrist.position, wrist.rotation);
-                //deactivate colliders to avoid collisions when spawning
-                StartCoroutine(HandSpawnAvoidCollisions(LockedHand));
-            }
-            else if (!_animatingFail) {  // couldn't lock, animate fail
-                StartCoroutine(HandLockFailColorChange());
+            if (canLockInArea) {
+                if (IsAllowed) {
+                    // create locked hand ; animation will start itself automatically
+                    var wrist = GetWrist();
+                    LockedHand = Instantiate(LockedHandPrefab, wrist.position, wrist.rotation);
+                    //deactivate colliders to avoid collisions when spawning
+                    StartCoroutine(HandSpawnAvoidCollisions(LockedHand));
+                }
+                else if (!_animatingFail) {  // couldn't lock, animate fail
+                    StartCoroutine(HandLockFailColorChange());
+                }
             }
         }
         // trying to lock down but still animating the unlocking
@@ -66,6 +74,20 @@ public class VRHandLocker : MonoBehaviour {
                 LockedHand.GetComponent<Animator>().Play("LockedHandDisappear");
                 _handDisappearLength = LockedHand.GetComponent<Animator>().GetCurrentAnimatorStateInfo(0).length;  // get animation length to wait for it to finish
                 StartCoroutine(HandLockDisappear());
+            }
+        }
+        
+        //Update hand visual depending on if can lock or not in area
+        if (_renderer)
+        {
+            if (!canLockInArea) {
+                HandCantLockVisual();
+            } else {
+                HandCanLockVisual();
+            }
+        } else {
+            if (transform.Find(IsRight ? PathRendererRight : PathRendererLeft).GetComponentInChildren<Renderer>()) {
+                _renderer = transform.Find(IsRight ? PathRendererRight : PathRendererLeft).GetComponentInChildren<Renderer>();
             }
         }
     }
@@ -130,4 +152,12 @@ public class VRHandLocker : MonoBehaviour {
         return CantLockInMask != (CantLockInMask | (1 << layer));
     }
 
+    private void HandCantLockVisual() {
+        _renderer.material = OriginalMaterial;
+        _renderer.material.SetFloat("_FresnelBias", 0);
+    }
+
+    private void HandCanLockVisual() {
+        _renderer.material.SetFloat("_FresnelBias", FresnelBiasWhenCanLock); 
+    }
 }
