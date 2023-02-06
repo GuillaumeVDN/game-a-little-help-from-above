@@ -29,9 +29,8 @@ public abstract class ProjectileCreation : MonoBehaviour {
     /// </Summary>
     protected void CreateProjectile(Vector3 Direction) {
         // create projectile
-        GameObject projectile = Instantiate(ProjectilePrefab, ProjectileSpawnPoint.transform.position, transform.rotation);
+        GameObject projectile = Instantiate(ProjectilePrefab, ProjectileSpawnPoint.transform.position, transform.rotation, transform);
         projectile.transform.localScale = ProjectileScale;
-        projectile.transform.parent = transform;
 
         // ignore collisions between dispenser and projectile
         Physics.IgnoreCollision(projectile.GetComponent<Collider>(), GetComponent<Collider>());
