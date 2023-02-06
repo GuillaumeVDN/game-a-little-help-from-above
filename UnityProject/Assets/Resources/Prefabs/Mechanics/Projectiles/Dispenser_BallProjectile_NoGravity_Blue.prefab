@@ -11,11 +11,11 @@ PrefabInstance:
     - target: {fileID: 260787489065604166, guid: 3da749504b1b6574580e6bc84c9593cf, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
-      objectReference: {fileID: 2100000, guid: b34c6f52070a43546a6bf2e3c662e2d3, type: 2}
+      objectReference: {fileID: 2100000, guid: adfd80958f82cb646b9c0af4452abb6f, type: 2}
     - target: {fileID: 2576231628247965830, guid: 3da749504b1b6574580e6bc84c9593cf, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
-      objectReference: {fileID: 2100000, guid: adfd80958f82cb646b9c0af4452abb6f, type: 2}
+      objectReference: {fileID: 2100000, guid: b34c6f52070a43546a6bf2e3c662e2d3, type: 2}
     - target: {fileID: 2655684909858765493, guid: 3da749504b1b6574580e6bc84c9593cf, type: 3}
       propertyPath: m_Layer
       value: 8
@@ -72,10 +72,6 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
-    - target: {fileID: 5955046905912696479, guid: 3da749504b1b6574580e6bc84c9593cf, type: 3}
-      propertyPath: ProjectilePrefab
-      value: 
-      objectReference: {fileID: 1177894226010157680, guid: 67f6b6e1d41e45d40b8d4a7969a09af4, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
