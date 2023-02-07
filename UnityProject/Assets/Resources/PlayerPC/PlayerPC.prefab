@@ -874,7 +874,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2921d551b05d349478bee52f3f3a0b35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DistanceThreshold: 10
+  DistanceThreshold: 3.5
 --- !u!1 &6102368290036750809
 GameObject:
   m_ObjectHideFlags: 0
