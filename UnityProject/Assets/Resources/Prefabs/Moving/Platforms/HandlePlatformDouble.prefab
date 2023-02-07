@@ -737,6 +737,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 958809821567249810, guid: a3134c5eeb4e78844a2add18f8b4aeae, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7066136301115695913}
+    - targetCorrespondingSourceObject: {fileID: 958809821567249810, guid: a3134c5eeb4e78844a2add18f8b4aeae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4941772424892549245}
   m_SourcePrefab: {fileID: 100100000, guid: a3134c5eeb4e78844a2add18f8b4aeae, type: 3}
 --- !u!4 &7208650399386293499 stripped
 Transform:
@@ -770,3 +773,15 @@ PositionConstraint:
     weight: 1
   - sourceTransform: {fileID: 7315337808289728005}
     weight: 1
+--- !u!114 &4941772424892549245
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8016853690253413953}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca3f4576ad0d63244978729e7b174c96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
