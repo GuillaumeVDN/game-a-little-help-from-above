@@ -19,7 +19,7 @@ Shader "Unlit/ForbiddenZone" {
             #pragma vertex vert
             #pragma fragment frag
             // make fog work
-            #pragma multi_compile_fog
+            //#pragma multi_compile_fog
 
             #include "UnityCG.cginc"
 
@@ -30,7 +30,7 @@ Shader "Unlit/ForbiddenZone" {
 
             struct v2f {
                 float2 uv : TEXCOORD0;
-                UNITY_FOG_COORDS(1)
+                //UNITY_FOG_COORDS(1)
                 float4 vertex : SV_POSITION;
                 float dist : TEXCOORD1;
                 float dist2 : TEXCOORD2;
@@ -49,7 +49,8 @@ Shader "Unlit/ForbiddenZone" {
                 o.dist2 = distance(_HitPoint2.xyz, worldPos);
 
                 o.vertex = UnityObjectToClipPos(v.vertex);
-                UNITY_TRANSFER_FOG(o,o.vertex);
+                o.uv = v.uv;
+                //UNITY_TRANSFER_FOG(o,o.vertex);
                 return o;
             }
 
@@ -63,7 +64,7 @@ Shader "Unlit/ForbiddenZone" {
                     col2 = lerp(_Color, float4(_Color.xyz, 0), i.dist2/_ColorRadius2);
                 }
                 // apply fog
-                UNITY_APPLY_FOG(i.fogCoord, col);
+                //UNITY_APPLY_FOG(i.fogCoord, col);
                 return col + col2;
             }
             ENDCG
