@@ -79,7 +79,7 @@ Shader "Unlit/ForbiddenZone" {
                 }
                 // apply fog
                 //UNITY_APPLY_FOG(i.fogCoord, col);
-                return col + col2;
+                return max(col, col2);
             }
             ENDCG
         }

@@ -1776,7 +1776,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ColorChangeDistance: 0.5
-  ColorRadius: 0.7
+  ColorRadius: 0.5
 --- !u!65 &238577769457360577
 BoxCollider:
   m_ObjectHideFlags: 0

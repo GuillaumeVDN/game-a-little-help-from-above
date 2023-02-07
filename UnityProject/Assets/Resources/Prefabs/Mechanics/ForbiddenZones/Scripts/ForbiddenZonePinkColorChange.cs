@@ -33,7 +33,7 @@ public class ForbiddenZonePinkColorChange : MonoBehaviour {
             float rightDistance = Vector3.Distance(_collider.ClosestPoint(_rightHand.position), _rightHand.position);
             if (rightDistance < ColorChangeDistance) {
                 _renderer.material.SetVector("_HitPoint2", _collider.ClosestPoint(_rightHand.position));
-                _renderer.material.SetFloat("_ColorRadius", Mathf.Lerp(0, ColorRadius, 1 - (rightDistance/ColorChangeDistance)) );
+                _renderer.material.SetFloat("_ColorRadius2", Mathf.Lerp(0, ColorRadius, 1 - (rightDistance/ColorChangeDistance)) );
             } else {
                 _renderer.material.SetVector("_HitPoint2", new Vector4(Single.PositiveInfinity, Single.PositiveInfinity, Single.PositiveInfinity, Single.PositiveInfinity));
             }
