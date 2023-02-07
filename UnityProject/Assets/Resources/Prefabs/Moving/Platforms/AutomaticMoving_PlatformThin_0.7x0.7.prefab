@@ -58,7 +58,7 @@ PrefabInstance:
       objectReference: {fileID: 6020388524417104951}
     - target: {fileID: 4298842080514606845, guid: 62a516a9d31260f45838ac7262b0a5ad, type: 3}
       propertyPath: m_Name
-      value: AutomaticMoving_PlatformThin_0.7x0.7x0.1
+      value: AutomaticMoving_PlatformThin_0.7x0.7
       objectReference: {fileID: 0}
     - target: {fileID: 4298842081571206748, guid: 62a516a9d31260f45838ac7262b0a5ad, type: 3}
       propertyPath: m_LocalPosition.y
@@ -91,4 +91,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <TotalValue>k__BackingField: 0
   <Step>k__BackingField: 0
-  Increment: 0.0005
+  Increment: 0.25
