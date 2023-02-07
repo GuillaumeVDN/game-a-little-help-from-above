@@ -4,7 +4,7 @@ using UnityEngine;
 public class EffectTransformFromToObject : AbstractEffect {
 
     [SerializeField] private Transform TargetObject;
-    [SerializeField] private float Speed = 0.01f;
+    [SerializeField] private float Speed = 0.5f;
     [SerializeField] private LayerMask PauseIfCollideMask;
 
     [Header("Position")]
@@ -54,6 +54,8 @@ public class EffectTransformFromToObject : AbstractEffect {
         // move
         for (var curr = 0f; curr < target;) {
             if (!IsColliding()) {
+                var stepTime = step * Time.deltaTime;
+
                 // move once to current step
                 var t = curr / target;
                 if (TransformPosition) TargetObject.localPosition = Vector3.Lerp(startPos, endPos, t);
@@ -62,12 +64,12 @@ public class EffectTransformFromToObject : AbstractEffect {
                 // if colliding now, rollback and don't increment step (this avoids being stuck in collider)
                 if (IsColliding()) {
                     if (curr > 0f) {
-                        t = (curr - step) / target;
+                        t = (curr - stepTime) / target;
                         if (TransformPosition) TargetObject.localPosition = Vector3.Lerp(startPos, endPos, t);
                         if (TransformRotation) TargetObject.localRotation = Quaternion.Lerp(startRot, endRot, t);
                     }
                 } else {
-                    curr += step;
+                    curr += stepTime;
                 }
             }
             yield return null;
