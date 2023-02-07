@@ -26,6 +26,7 @@ Shader "Unlit/ForbiddenZone" {
             struct appdata {
                 float4 vertex : POSITION;
                 float2 uv : TEXCOORD0;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
             struct v2f {
@@ -34,6 +35,8 @@ Shader "Unlit/ForbiddenZone" {
                 float4 vertex : SV_POSITION;
                 float dist : TEXCOORD1;
                 float dist2 : TEXCOORD2;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+                UNITY_VERTEX_OUTPUT_STEREO
             };
 
             float4 _HitPoint;
@@ -44,6 +47,12 @@ Shader "Unlit/ForbiddenZone" {
 
             v2f vert (appdata v) {
                 v2f o;
+
+                //VR stuff
+                UNITY_SETUP_INSTANCE_ID(v);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
+                UNITY_TRANSFER_INSTANCE_ID(v, o);
+                
                 float3 worldPos = mul(unity_ObjectToWorld, float4(v.vertex.xyz, 1.0)).xyz;
                 o.dist = distance(_HitPoint.xyz, worldPos);
                 o.dist2 = distance(_HitPoint2.xyz, worldPos);
@@ -55,6 +64,11 @@ Shader "Unlit/ForbiddenZone" {
             }
 
             fixed4 frag (v2f i) : SV_Target {
+                
+                //VR stuff
+                UNITY_SETUP_INSTANCE_ID(i);
+				UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
+                
                 float4 col = float4(0, 0, 0, 0);
                 float4 col2 = float4(0, 0, 0, 0);
                 if(i.dist <= _ColorRadius) {
