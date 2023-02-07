@@ -86,7 +86,7 @@ public class VRHandLocker : MonoBehaviour {
                 HandCanLockVisual();
             }
         } else {
-            if (transform.Find(IsRight ? PathRendererRight : PathRendererLeft).GetComponentInChildren<Renderer>()) {
+            if (transform.Find(IsRight ? PathRendererRight : PathRendererLeft)) {
                 _renderer = transform.Find(IsRight ? PathRendererRight : PathRendererLeft).GetComponentInChildren<Renderer>();
             }
         }
