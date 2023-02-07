@@ -58,7 +58,23 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: adfd80958f82cb646b9c0af4452abb6f, type: 2}
     - target: {fileID: 919132149155446097, guid: 7702129bbd67dbf429a606c6a0082042, type: 3}
       propertyPath: m_Name
-      value: Button
+      value: TriggerButtonPC
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7702129bbd67dbf429a606c6a0082042, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6821887585681450876, guid: 7702129bbd67dbf429a606c6a0082042, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899099928202489408, guid: 7702129bbd67dbf429a606c6a0082042, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7899099928202489408, guid: 7702129bbd67dbf429a606c6a0082042, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -109,7 +125,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4e2c46409e2d9148b00a8e7ef21622e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ButtonZMin: 0
+  ButtonZMax: 0.0065
   TriggerRadius: 0.1
   PressEffects:
     Effects: []
     Sequential: 0
+  AllowPressBeforeEffectsEnd: 0
