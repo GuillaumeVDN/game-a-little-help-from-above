@@ -51,6 +51,9 @@ Shader "Unlit/CheckpointFlag"
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
                 UNITY_TRANSFER_INSTANCE_ID(v, o);
+
+                o.vertex = UnityObjectToClipPos(v.vertex);
+                o.uv = v.uv;
                 
                 //fog
                 UNITY_TRANSFER_FOG(o,o.vertex);
