@@ -3,23 +3,23 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour {
 
-    [field: Header("Projectile")]
-    [field: SerializeField] public Vector3 Direction { get; set; }
-    [field: SerializeField] public float Speed { get; set; }
-    [field: SerializeField] public float TimeToLive { get; set; }
-    [field: SerializeField] public float MaxDistance { get; set; }
-    [field: SerializeField] public float Damage { get; set; }
+    private Vector3 Direction;
+    private float Speed;
+    private float TimeToLive;
+    private float MaxDistance;
 
-    public GameObject ParentDispenser;
-    public CheckpointManager CheckpointManager;
-
-    private Vector3 _parentDispenserPosition;
+    private Vector3 _parentPosition;
     private float _startTime;
     private int _playerPCLayer;
 
-    void Start() {
+    public void InitAndStart(Vector3 direction, float speed, float timeToLive, float maxDistance) {
+        Direction = direction;
+        Speed = speed;
+        TimeToLive = timeToLive;
+        MaxDistance = maxDistance;
+
         _startTime = Time.time;
-        _parentDispenserPosition = ParentDispenser.transform.position;
+        _parentPosition = transform.parent.position;
         _playerPCLayer = LayerMask.NameToLayer("PlayerPC");
 
         GetComponent<Rigidbody>().AddForce(Direction * Speed, ForceMode.VelocityChange);
@@ -31,7 +31,7 @@ public class Projectile : MonoBehaviour {
             return;  // ignore collisions with other dispensers as well, happens when they are close
         }
         if (collision.gameObject.layer == _playerPCLayer) {  // reset player to checkpoint on hit
-            CheckpointManager.ResetCheckpoint(CheckpointType.PLATFORM);
+            FindObjectOfType<CheckpointManager>().ResetCheckpoint(CheckpointType.PLATFORM);
         }
         Destroy(gameObject);
     }
@@ -39,7 +39,7 @@ public class Projectile : MonoBehaviour {
     private IEnumerator Tick() {
         for (;;) {
             // check if dead
-            if (Time.time - _startTime >= TimeToLive || Vector3.Distance(_parentDispenserPosition, gameObject.transform.position) >= MaxDistance) {
+            if (Time.time - _startTime >= TimeToLive || Vector3.Distance(_parentPosition, gameObject.transform.position) >= MaxDistance) {
                 Destroy(gameObject);
                 yield return null;
             }
