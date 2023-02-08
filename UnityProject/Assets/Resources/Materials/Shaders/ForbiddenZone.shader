@@ -13,6 +13,7 @@ Shader "Unlit/ForbiddenZone" {
         Pass {
             
             ZWrite Off
+            Cull off
             Blend SrcAlpha OneMinusSrcAlpha
             
             CGPROGRAM
