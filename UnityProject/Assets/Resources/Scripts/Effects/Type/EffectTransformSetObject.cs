@@ -1,8 +1,10 @@
 using UnityEngine;
+using Valve.VR.InteractionSystem;
 
 public class EffectTransformSetObject : AbstractEffect {
 
     [SerializeField] private Transform TargetObject;
+    [SerializeField] private float PingTime = 3;
 
     [Header("Position")]
     [SerializeField] private bool SetPosition;
@@ -18,6 +20,9 @@ public class EffectTransformSetObject : AbstractEffect {
         }
         if (SetRotation) {
             TargetObject.rotation = Quaternion.Euler(TargetRotation.x, TargetRotation.y, TargetRotation.z);
+        }
+        if (TargetObject.GetComponent<Interactable>()) {
+            StartCoroutine(TargetObject.GetComponent<Interactable>().Highlight(PingTime));
         }
         callback?.Invoke(Result.Empty);
     }
