@@ -2,12 +2,11 @@ using System.Collections;
 using System.Linq;
 using UnityEngine;
 
-public class TriggerButtonPC : MonoBehaviour {
+public class ButtonPC : MonoBehaviour {
 
     [SerializeField] private float ButtonXMax = 0f;
     [SerializeField] private float ButtonXMin = -0.01f;
-
-    [SerializeField] private float TriggerRadius = 0.1f;
+    
     [SerializeField] private EffectList PressEffects;
     [SerializeField] private bool AllowPressBeforeEffectsEnd = false;
 
@@ -21,25 +20,21 @@ public class TriggerButtonPC : MonoBehaviour {
         _buttonAnimateStep = (ButtonXMax - ButtonXMin) / 100f;
     }
 
-    void Update() {
-        if ((!_active || AllowPressBeforeEffectsEnd) && Input.GetButtonDown("Interact")) {
-            var colliders = Physics.OverlapSphere(_button.position, TriggerRadius);
-            if (colliders.FirstOrDefault(c => c.gameObject.name == "PlayerPC") != null) {
-                PressEffects.CancelActive();
+    public void PressButton() {
+        if ((!_active || AllowPressBeforeEffectsEnd)) {
+            PressEffects.CancelActive();
+            _active = true;
+            _mustAnimateDownAtEffectsCallback = false;
+            PressEffects.Apply(_ => {
+                _active = false;
+                if (_mustAnimateDownAtEffectsCallback) {  // if after effects are done, the animation has already been made back up
+                    StopAllCoroutines();
+                    StartCoroutine(AnimateButtonUp());
+                }
+            });
 
-                _active = true;
-                _mustAnimateDownAtEffectsCallback = false;
-                PressEffects.Apply(_ => {
-                    _active = false;
-                    if (_mustAnimateDownAtEffectsCallback) {  // if after effects are done, the animation has already been made back up
-                        StopAllCoroutines();
-                        StartCoroutine(AnimateButtonUp());
-                    }
-                });
-
-                StopAllCoroutines();
-                StartCoroutine(AnimateButtonDown());
-            }
+            StopAllCoroutines();
+            StartCoroutine(AnimateButtonDown());
         }
     }
     

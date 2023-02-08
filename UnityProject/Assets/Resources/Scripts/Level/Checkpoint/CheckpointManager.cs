@@ -46,7 +46,7 @@ public class CheckpointManager : MonoBehaviour {
         playerPC.GetComponent<PlayerPCCamera>().SetRotation(rot);
 
         // reset grabbed objects
-        var pickup = playerPC.GetComponent<PlayerPCPickUp>();
+        var pickup = playerPC.GetComponent<PlayerPCInteraction>();
         var released = pickup.ReleaseObject()?.GetComponent<ObjectCheckpointData>();
         released?.ResetPositionAndRotation();
 

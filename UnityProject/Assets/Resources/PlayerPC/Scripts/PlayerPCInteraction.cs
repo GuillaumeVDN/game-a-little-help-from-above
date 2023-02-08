@@ -1,0 +1,179 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using Valve.VR.InteractionSystem;
+
+//deals with all PC interactions:
+//  - pinging locations or objects
+//  - pressing buttons
+//  - picking up objects
+
+public class PlayerPCInteraction : MonoBehaviour {
+
+    [SerializeField] private GameObject PlayerPC;
+    [SerializeField] private float InteractDistance = 0.2f;
+    
+    [Header("Ping")]
+    [SerializeField] private GameObject PingPrefab;
+    [SerializeField] private LayerMask PingRayLayerMask;
+    [SerializeField] private LayerMask PingLayerMask;
+    [SerializeField] private float ObjectPingHeight = 0.03f;
+    [SerializeField] private int PingLayer = 31;
+
+    private PlayerPCPingVisual _currentPing;
+    private Camera _camera;
+    private readonly float _objectPingRayHeight = 10;
+    
+    [Header("Pick Up settings")]
+    [SerializeField] private LayerMask PickUpMasks;
+    [SerializeField] private Transform PickUpPoint;
+    //[SerializeField] private float HoldHeight = 0.5f;
+    //[SerializeField] private float HoldDistance = 0.5f;
+
+    private Transform _pickedUpObject;
+    private Transform _originalParent;
+    private Transform _originalPickUpPoint;
+    private int _originalLayer;
+    private int _layerIntangible;
+
+    [Header("Button press")] 
+    [SerializeField] private LayerMask ButtonMask;
+    
+    void Start() {
+        //pick up stuff
+        _originalPickUpPoint = PickUpPoint;
+        _layerIntangible = LayerMask.NameToLayer("Intangible");
+        
+        //ping stuff
+        _camera = GetComponent<Camera>();
+    }
+
+    
+    void Update() {
+        if (Input.GetButtonDown("PickUp")) {
+            RaycastHit hit = RaycastFromCamera(PickUpMasks);
+            PickUp(hit);
+        }
+
+        if (Input.GetButtonDown("Ping")) {
+            RaycastHit hit = RaycastFromCamera(PingRayLayerMask);
+            Ping(hit);
+        }
+
+        if (Input.GetButtonDown("Interact")) {
+            RaycastHit hit = RaycastFromCamera(ButtonMask);
+            PressButton(hit);
+        }
+    }
+
+    private RaycastHit RaycastFromCamera(LayerMask layerMask) {
+        Ray ray = _camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+
+        // raycast
+        if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, layerMask, QueryTriggerInteraction.Ignore)) {
+            return hit;
+        } else {
+            return new();
+        }
+    }
+
+    //ping methods
+    private void Ping(RaycastHit pingLocation) {
+        if (pingLocation.collider) {
+            // remove existing ping and highlight if interactable
+            Interactable interactable = pingLocation.collider.gameObject.GetComponent<Interactable>();
+            if (_currentPing != null) {
+                _currentPing.Delete();
+            }
+
+            // check if object is interactable
+            
+            Outline outline = pingLocation.collider.gameObject.GetComponent<Outline>();
+            if (interactable) {
+                // highlight object
+                interactable.StartHighlight();
+
+                // ping position
+                GameObject obj = pingLocation.collider.gameObject;
+                int originalLayer = obj.layer;
+                obj.layer = PingLayer;
+                Ray pingPosRay = new Ray(obj.transform.GetComponent<Renderer>().bounds.center + new Vector3(0, _objectPingRayHeight, 0), Vector3.down);
+                if (Physics.Raycast(pingPosRay, out RaycastHit pingPosition, Mathf.Infinity, PingLayerMask)) {
+                    _currentPing = Instantiate(PingPrefab, pingPosition.point + new Vector3(0, ObjectPingHeight, 0), Quaternion.identity).GetComponent<PlayerPCPingVisual>();
+                    _currentPing.Interactable = interactable;
+                    _currentPing.transform.SetParent(obj.transform);
+                }
+                else
+                {
+                    Debug.Log("bon c'était pas que de la faute de Guillaume, voir dans script PlayerPCPing.cs");
+                }
+                obj.layer = originalLayer;
+
+            } else if (outline) {
+                // highlight object
+                outline.enabled = true;
+
+                // ping position
+                GameObject obj = pingLocation.collider.gameObject;
+                int originalLayer = obj.layer;
+                obj.layer = PingLayer;
+                Ray pingPosRay = new Ray(obj.transform.GetComponent<Renderer>().bounds.center + new Vector3(0, _objectPingRayHeight, 0), Vector3.down);
+                if (Physics.Raycast(pingPosRay, out RaycastHit pingPosition, Mathf.Infinity, PingLayerMask)) {
+                    _currentPing = Instantiate(PingPrefab, pingPosition.point + new Vector3(0, ObjectPingHeight, 0), Quaternion.identity).GetComponent<PlayerPCPingVisual>();
+                    _currentPing.Outline = outline;
+                    _currentPing.transform.SetParent(obj.transform);
+                }
+                obj.layer = originalLayer;
+            } else {
+                // create ping at location
+                _currentPing = Instantiate(PingPrefab, pingLocation.point, Quaternion.FromToRotation(Vector3.up, pingLocation.normal)).GetComponent<PlayerPCPingVisual>();
+            }
+        }
+    }
+
+    //pick up methods
+    private void PickUp(RaycastHit pickUpLocation) {
+        if (_pickedUpObject == null && pickUpLocation.collider && pickUpLocation.collider.gameObject.GetComponent<PCGrabbable>() && Vector3.Distance(pickUpLocation.transform.position, PlayerPC.transform.position) < InteractDistance) {
+            PickupObject(pickUpLocation.collider.gameObject);
+        } else {
+            ReleaseObject();
+        }
+    }
+    
+    private void PickupObject(GameObject obj) {
+        _pickedUpObject = obj.transform;
+        _originalParent = _pickedUpObject.parent;
+        _originalLayer = _pickedUpObject.gameObject.layer;
+
+        _pickedUpObject.gameObject.layer = _layerIntangible;
+        _pickedUpObject.SetParent(PickUpPoint);
+        _pickedUpObject.position = PickUpPoint.position;
+        _pickedUpObject.GetComponent<Rigidbody>().isKinematic = true;
+    }
+
+    public Transform ReleaseObject() {
+        if (_pickedUpObject == null) {
+            return null;
+        }
+
+        var obj = _pickedUpObject;
+        _pickedUpObject = null;
+
+        var rb = obj.GetComponent<Rigidbody>();
+        obj.gameObject.layer = _originalLayer;
+        obj.SetParent(_originalParent);
+        rb.isKinematic = false;
+        rb.velocity = new();
+
+        PickUpPoint.position = _originalPickUpPoint.position;
+        return obj;
+    }
+    
+    //press button methods
+    private void PressButton(RaycastHit buttonLocation) {
+        if (buttonLocation.collider && buttonLocation.collider.gameObject.GetComponent<ButtonPC>() && Vector3.Distance(buttonLocation.transform.position, PlayerPC.transform.position) < InteractDistance) {
+            buttonLocation.collider.gameObject.GetComponent<ButtonPC>().PressButton();
+        }
+    }
+}
