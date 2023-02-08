@@ -1,5 +1,5 @@
-using System;
 using UnityEngine;
+using Valve.VR;
 
 public class ObjectTranslator : MonoBehaviour {
 
@@ -41,6 +41,10 @@ public class ObjectTranslator : MonoBehaviour {
 
     void Update() {
         float step = MovementInput.Step * _translateSpeed * Gain;
+        if (step == 0f) {
+            return;
+        }
+
         var current = ObjectToTranslate.transform.position;
         var translation = new Vector3(
             TranslateCoord(current.x, step, ref _minX, ref _maxX, ref _directionX, ref _waitingToInvertX),
@@ -59,18 +63,20 @@ public class ObjectTranslator : MonoBehaviour {
     }
 
     private float TranslateCoord(float current, float step, ref float min, ref float max, ref float direction, ref bool waitingToInvert) {
+        
         // no movement allowed for this coord / waiting to invert other directions
         if (direction == 0f || waitingToInvert) {
             return 0f;
         }
 
         // no infinite movement allowed and already at extreme
-        if (!InfiniteMovement && (direction > 0f ? current >= min : current <= max)) {
+        float offset = step * direction;
+        if (!InfiniteMovement && (offset > 0f ? current >= max : current <= min)) {
             return 0f;
         }
 
         // translate coord and clamp
-        float newCoord = Mathf.Clamp(current + step * direction, min, max);
+        float newCoord = Mathf.Clamp(current + offset, min, max);
 
         // invert movement direction if infinite and all axes are done
         if (InfiniteMovement && (direction > 0f ? current >= max : current <= min)) {
