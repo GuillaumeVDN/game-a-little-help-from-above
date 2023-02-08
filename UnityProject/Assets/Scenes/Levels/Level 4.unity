@@ -437,6 +437,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 2145901304}
     m_Modifications:
     - target: {fileID: 3391434753725351770, guid: 639ebe09b7db85a448d0282e940988a7, type: 3}
+      propertyPath: Gain
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3391434753725351770, guid: 639ebe09b7db85a448d0282e940988a7, type: 3}
       propertyPath: MovementOutput
       value: 
       objectReference: {fileID: 589392827}
