@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.06063115, g: 0.28493723, b: 0.94306564, a: 1}
+  m_IndirectSpecularColor: {r: 0.060621187, g: 0.28483897, b: 0.9425046, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -2164,7 +2164,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 565665019752736766, guid: 00d3533c3e3eb9e499d5e19302df1ea3, type: 3}
       propertyPath: m_Name
-      value: AutomaticMoving_PlatformThin_0.7x0.7
+      value: AutomaticMoving_PlatformThin_0.8x0.8_White
       objectReference: {fileID: 0}
     - target: {fileID: 565665019752736767, guid: 00d3533c3e3eb9e499d5e19302df1ea3, type: 3}
       propertyPath: m_Enabled
