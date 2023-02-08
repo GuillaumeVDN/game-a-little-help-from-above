@@ -15,16 +15,22 @@ public class Projectile : MonoBehaviour {
 
     private Vector3 _parentDispenserPosition;
     private float _startTime;
+    private int _playerPCLayer;
 
     void Start() {
-        GetComponent<Rigidbody>().AddForce(Direction * Speed, ForceMode.VelocityChange);
         _startTime = Time.time;
         _parentDispenserPosition = ParentDispenser.transform.position;
+        _playerPCLayer = LayerMask.NameToLayer("PlayerPC");
+
+        GetComponent<Rigidbody>().AddForce(Direction * Speed, ForceMode.VelocityChange);
         StartCoroutine(Tick());
     }
 
-    private void OnCollisionEnter(Collision collsion) {
-        if (collsion.collider.gameObject.layer == LayerMask.NameToLayer("PlayerPC")) {
+    private void OnCollisionEnter(Collision collision) {
+        if (collision.gameObject.name.Contains("Dispenser")) {
+            return;  // ignore collisions with other dispensers as well, happens when they are close
+        }
+        if (collision.gameObject.layer == _playerPCLayer) {  // reset player to checkpoint on hit
             CheckpointManager.ResetCheckpoint(CheckpointType.PLATFORM);
         }
         Destroy(gameObject);
@@ -35,10 +41,11 @@ public class Projectile : MonoBehaviour {
             // check if dead
             if (Time.time - _startTime >= TimeToLive || Vector3.Distance(_parentDispenserPosition, gameObject.transform.position) >= MaxDistance) {
                 Destroy(gameObject);
+                yield return null;
             }
-            // rotate
+
+            // rotate and wait
             transform.localRotation *= Quaternion.Euler(new(5f, 5f, 5f));
-            // wait
             yield return new WaitForSeconds(.05f);
         }
     }
