@@ -206,7 +206,6 @@ GameObject:
   - component: {fileID: 1605568070850975793}
   - component: {fileID: 8475765442408279180}
   - component: {fileID: 4370025749893213553}
-  - component: {fileID: 2194211927677299507}
   - component: {fileID: 4550942770908199682}
   m_Layer: 17
   m_Name: Camera
@@ -289,27 +288,6 @@ AudioListener:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2351191064433371951}
   m_Enabled: 0
---- !u!114 &2194211927677299507
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2351191064433371951}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7f036406c35ea2f4ba2f259013a446a1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  PingPrefab: {fileID: 3008257339215808450, guid: c4004014dfa415742a030270cb174fc0, type: 3}
-  PingRayLayerMask:
-    serializedVersion: 2
-    m_Bits: 3840
-  PingLayerMask:
-    serializedVersion: 2
-    m_Bits: 2147483648
-  ObjectPingHeight: 0.03
-  PingLayer: 31
 --- !u!114 &4550942770908199682
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -324,6 +302,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PlayerPC: {fileID: 7709257181168753790}
   InteractDistance: 0.2
+  InteractionMask:
+    serializedVersion: 2
+    m_Bits: 1792
   PingPrefab: {fileID: 3008257339215808450, guid: c4004014dfa415742a030270cb174fc0, type: 3}
   PingRayLayerMask:
     serializedVersion: 2
@@ -1167,7 +1148,6 @@ GameObject:
   - component: {fileID: 2115392211145023595}
   - component: {fileID: 2457793191578722265}
   - component: {fileID: 5617809211882401312}
-  - component: {fileID: 5395678831837013380}
   - component: {fileID: 2312459487358748461}
   - component: {fileID: 4626617608572393236}
   m_Layer: 17
@@ -1317,23 +1297,6 @@ MonoBehaviour:
   CameraObject: {fileID: 8475765442408279180}
   CameraRaycastTarget: {fileID: 6371045663918176743}
   PlayerModel: {fileID: 6041513730552632442}
---- !u!114 &5395678831837013380
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7709257181168753790}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfc3e388955f13e4f8133c2151bad366, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  PickUpRadius: 0.1
-  PickUpMasks:
-    serializedVersion: 2
-    m_Bits: 1280
-  PickUpPoint: {fileID: 5088388936010963074}
 --- !u!114 &2312459487358748461
 MonoBehaviour:
   m_ObjectHideFlags: 0

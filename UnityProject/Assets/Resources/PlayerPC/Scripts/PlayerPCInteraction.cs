@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.UIElements.Experimental;
 using Valve.VR.InteractionSystem;
 
 //deals with all PC interactions:
@@ -10,9 +11,12 @@ using Valve.VR.InteractionSystem;
 //  - picking up objects
 
 public class PlayerPCInteraction : MonoBehaviour {
-
+    
     [SerializeField] private GameObject PlayerPC;
     [SerializeField] private float InteractDistance = 0.2f;
+    [SerializeField] private LayerMask InteractionMask;
+
+    private GameObject _currentOutline;
     
     [Header("Ping")]
     [SerializeField] private GameObject PingPrefab;
@@ -28,8 +32,6 @@ public class PlayerPCInteraction : MonoBehaviour {
     [Header("Pick Up settings")]
     [SerializeField] private LayerMask PickUpMasks;
     [SerializeField] private Transform PickUpPoint;
-    //[SerializeField] private float HoldHeight = 0.5f;
-    //[SerializeField] private float HoldDistance = 0.5f;
 
     private Transform _pickedUpObject;
     private Transform _originalParent;
@@ -51,16 +53,15 @@ public class PlayerPCInteraction : MonoBehaviour {
 
     
     void Update() {
+        OutlineInteractables();
         if (Input.GetButtonDown("PickUp")) {
             RaycastHit hit = RaycastFromCamera(PickUpMasks);
             PickUp(hit);
         }
-
         if (Input.GetButtonDown("Ping")) {
             RaycastHit hit = RaycastFromCamera(PingRayLayerMask);
             Ping(hit);
         }
-
         if (Input.GetButtonDown("Interact")) {
             RaycastHit hit = RaycastFromCamera(ButtonMask);
             PressButton(hit);
@@ -78,6 +79,27 @@ public class PlayerPCInteraction : MonoBehaviour {
         }
     }
 
+    private void OutlineInteractables() {
+        RaycastHit outlineHit = RaycastFromCamera(InteractionMask);
+        if (outlineHit.collider) {
+            bool lookingAtGrabbable = outlineHit.collider.GetComponent<PCGrabbable>();
+            bool lookingAtPressable = outlineHit.collider.GetComponent<ButtonPC>();
+            if (!_currentOutline && (lookingAtGrabbable || lookingAtPressable) && Vector3.Distance(outlineHit.transform.position, PlayerPC.transform.position) < InteractDistance) {
+                outlineHit.collider.GetComponentInChildren<Outline>().enabled = true;
+                _currentOutline = outlineHit.collider.gameObject;
+            } else if (_currentOutline && (lookingAtGrabbable || lookingAtPressable) && Vector3.Distance(outlineHit.transform.position, PlayerPC.transform.position) > InteractDistance) {
+                _currentOutline.GetComponentInChildren<Outline>().enabled = false;
+                _currentOutline = null;
+            } else if(_currentOutline && !lookingAtGrabbable && !lookingAtPressable) {
+                _currentOutline.GetComponentInChildren<Outline>().enabled = false;
+                _currentOutline = null;
+            }
+        } else if(_currentOutline) {
+            _currentOutline.GetComponentInChildren<Outline>().enabled = false;
+            _currentOutline = null;
+        }
+    }
+    
     //ping methods
     private void Ping(RaycastHit pingLocation) {
         if (pingLocation.collider) {
