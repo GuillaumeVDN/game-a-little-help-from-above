@@ -378,7 +378,6 @@ namespace Valve.VR.InteractionSystem
 
         public void StopHighlight() {
             if(highlightHolder != null) {
-                Debug.Log("stop highlight");
                 isPinged = false;
             }
         }

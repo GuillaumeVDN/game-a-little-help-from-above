@@ -207,6 +207,7 @@ GameObject:
   - component: {fileID: 8475765442408279180}
   - component: {fileID: 4370025749893213553}
   - component: {fileID: 2194211927677299507}
+  - component: {fileID: 4550942770908199682}
   m_Layer: 17
   m_Name: Camera
   m_TagString: Untagged
@@ -295,7 +296,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2351191064433371951}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7f036406c35ea2f4ba2f259013a446a1, type: 3}
   m_Name: 
@@ -309,6 +310,36 @@ MonoBehaviour:
     m_Bits: 2147483648
   ObjectPingHeight: 0.03
   PingLayer: 31
+--- !u!114 &4550942770908199682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2351191064433371951}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 343ae4bfb71474847950cd3a86a3cdd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  PlayerPC: {fileID: 7709257181168753790}
+  InteractDistance: 0.2
+  PingPrefab: {fileID: 3008257339215808450, guid: c4004014dfa415742a030270cb174fc0, type: 3}
+  PingRayLayerMask:
+    serializedVersion: 2
+    m_Bits: 3840
+  PingLayerMask:
+    serializedVersion: 2
+    m_Bits: 2147483648
+  ObjectPingHeight: 0.03
+  PingLayer: 31
+  PickUpMasks:
+    serializedVersion: 2
+    m_Bits: 1280
+  PickUpPoint: {fileID: 5088388936010963074}
+  ButtonMask:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!1 &2629342202634697065
 GameObject:
   m_ObjectHideFlags: 0
@@ -1293,7 +1324,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7709257181168753790}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cfc3e388955f13e4f8133c2151bad366, type: 3}
   m_Name: 
