@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.060638484, g: 0.28493285, b: 0.9430688, a: 1}
+  m_IndirectSpecularColor: {r: 0.060576916, g: 0.28488818, b: 0.9430764, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -975,7 +975,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   TargetObject: {fileID: 1693540487}
-  Speed: 0.005
+  Speed: 0.5
   PauseIfCollideMask:
     serializedVersion: 2
     m_Bits: 0
@@ -1000,7 +1000,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   TargetObject: {fileID: 1693540487}
-  Speed: 0.005
+  Speed: 0.5
   PauseIfCollideMask:
     serializedVersion: 2
     m_Bits: 0
@@ -1025,7 +1025,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   TargetObject: {fileID: 1693540488}
-  Speed: 0.005
+  Speed: 0.5
   PauseIfCollideMask:
     serializedVersion: 2
     m_Bits: 0
@@ -1050,7 +1050,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   TargetObject: {fileID: 1693540488}
-  Speed: 0.005
+  Speed: 0.5
   PauseIfCollideMask:
     serializedVersion: 2
     m_Bits: 0
@@ -3043,7 +3043,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   TargetObject: {fileID: 1194210500}
-  Speed: 0.01
+  Speed: 0.5
   PauseIfCollideMask:
     serializedVersion: 2
     m_Bits: 1024
@@ -3068,7 +3068,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   TargetObject: {fileID: 1194210500}
-  Speed: 0.01
+  Speed: 0.5
   PauseIfCollideMask:
     serializedVersion: 2
     m_Bits: 1024
