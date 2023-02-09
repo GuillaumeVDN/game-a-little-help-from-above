@@ -16,10 +16,10 @@ public class EffectTransformSetObject : AbstractEffect {
 
     public override void Apply(DoneCallback callback = null) {
         if (SetPosition) {
-            TargetObject.position = TargetObject.parent ? TargetObject.parent.TransformPoint(TargetPosition) : TargetPosition;
+            TargetObject.localPosition = TargetPosition;
         }
         if (SetRotation) {
-            TargetObject.rotation = Quaternion.Euler(TargetRotation.x, TargetRotation.y, TargetRotation.z);
+            TargetObject.localRotation = Quaternion.Euler(TargetRotation.x, TargetRotation.y, TargetRotation.z);
         }
         if (TargetObject.GetComponent<Interactable>()) {
             StartCoroutine(TargetObject.GetComponent<Interactable>().Highlight(PingTime));
