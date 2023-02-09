@@ -25,6 +25,17 @@ public class CheckpointManager : MonoBehaviour {
         foreach (var obj in checkpoint.RemoveObjectsOnActivate) {
             Destroy(obj);
         }
+
+        // enable/disable scripts
+        foreach (var script in checkpoint.EnableScriptsOnActivate) {
+            script.enabled = true;
+        }
+        foreach (var script in checkpoint.DisableScriptsOnActivate) {
+            script.enabled = false;
+        }
+
+        // effects on activate
+        checkpoint.EffectsOnActivate?.Apply();
     }
 
     public void ResetCheckpoint(CheckpointType restriction) {
