@@ -7,7 +7,6 @@ using UnityEngine;
 public class JammerAnimationChange : MonoBehaviour
 {
     private Animator _animator;
-    private int _nbHands = 0;
     private Transform _leftHand;
     private Transform _rightHand;
     private float _radius;
