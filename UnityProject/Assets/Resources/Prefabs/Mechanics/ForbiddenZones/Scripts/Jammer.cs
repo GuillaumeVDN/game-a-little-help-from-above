@@ -27,10 +27,10 @@ public class Jammer : MonoBehaviour
             }
         }
         if (!_leftHand) {
-            _leftHand = GameObject.Find("LeftHand").transform;
+            _leftHand = GameObject.Find("LeftHand")?.transform;
         }
         if (!_rightHand) {
-            _rightHand = GameObject.Find("RightHand").transform;
+            _rightHand = GameObject.Find("RightHand")?.transform;
         }
     }
 
