@@ -24,9 +24,9 @@ TagManager:
   - PinkForbidden
   - WhiteForbidden
   - HandLockForbidden
+  - 
   - PlayerPC
   - PlayerVR
-  - 
   - PlayerPCUI
   - PlayerVRUI
   - 
