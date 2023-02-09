@@ -51,6 +51,10 @@ public class EffectTransformFromToObject : AbstractEffect {
         }
         step = Mathf.Clamp(step, 0f, target);
 
+        // highlight object
+        Outline objectOutline = TargetObject.GetComponent<Outline>();
+        if (objectOutline) objectOutline.enabled = true; 
+        
         // move
         for (var curr = 0f; curr < target;) {
             if (!IsColliding()) {
@@ -74,6 +78,9 @@ public class EffectTransformFromToObject : AbstractEffect {
             }
             yield return null;
         }
+        
+        // stop highlight
+        if (objectOutline) objectOutline.enabled = false;
 
         // force end position and rotation
         if (TransformPosition) TargetObject.localPosition = endPos;
@@ -87,6 +94,10 @@ public class EffectTransformFromToObject : AbstractEffect {
     public override void CancelActive() {
         if (!_running) return;
         _running = false;
+        
+        // stop highlight
+        Outline objectOutline = TargetObject.GetComponent<Outline>();
+        if (objectOutline) objectOutline.enabled = false;
 
         StopAllCoroutines();
     }

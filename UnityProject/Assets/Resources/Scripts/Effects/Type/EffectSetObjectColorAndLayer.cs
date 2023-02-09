@@ -5,6 +5,7 @@ public class EffectSetObjectColorAndLayer : AbstractEffect {
     [SerializeField] private GameObject TargetObject;
     [SerializeField] private Material Material;
     [SerializeField] private string LayerName;
+    [SerializeField] private float PingTime = 3f;
 
     private int _layer;
 
@@ -14,6 +15,9 @@ public class EffectSetObjectColorAndLayer : AbstractEffect {
 
     public override void Apply(DoneCallback callback = null) {
         ApplyRec(TargetObject);
+        if (TargetObject.GetComponent<Outline>()) {
+            StartCoroutine(TargetObject.GetComponent<Outline>().Highlight(PingTime));
+        }
         callback?.Invoke(Result.Empty);
     }
 
