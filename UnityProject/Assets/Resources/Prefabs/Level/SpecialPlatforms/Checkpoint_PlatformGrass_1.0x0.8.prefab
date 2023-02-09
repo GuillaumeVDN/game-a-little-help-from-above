@@ -1,0 +1,162 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6329501763615070091
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5572724005511525680}
+  m_Layer: 0
+  m_Name: Checkpoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5572724005511525680
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6329501763615070091}
+  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 0.4, y: 0, z: 0.4}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 570603440256552854}
+  m_RootOrder: -1
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!1 &8879553068207375067
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4991649318311718134}
+  m_Layer: 0
+  m_Name: FlagPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4991649318311718134
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8879553068207375067}
+  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 0.3, y: 0, z: 0.4}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 570603440256552854}
+  m_RootOrder: -1
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!1001 &3284245249190771059
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2392286362535226463, guid: 6dfc5673ae52055428bdc3a898c18f45, type: 3}
+      propertyPath: m_Name
+      value: Checkpoint_PlatformGrass_1.0x0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060419598854403813, guid: 6dfc5673ae52055428bdc3a898c18f45, type: 3}
+      propertyPath: m_RootOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060419598854403813, guid: 6dfc5673ae52055428bdc3a898c18f45, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060419598854403813, guid: 6dfc5673ae52055428bdc3a898c18f45, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060419598854403813, guid: 6dfc5673ae52055428bdc3a898c18f45, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060419598854403813, guid: 6dfc5673ae52055428bdc3a898c18f45, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060419598854403813, guid: 6dfc5673ae52055428bdc3a898c18f45, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060419598854403813, guid: 6dfc5673ae52055428bdc3a898c18f45, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060419598854403813, guid: 6dfc5673ae52055428bdc3a898c18f45, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060419598854403813, guid: 6dfc5673ae52055428bdc3a898c18f45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060419598854403813, guid: 6dfc5673ae52055428bdc3a898c18f45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3060419598854403813, guid: 6dfc5673ae52055428bdc3a898c18f45, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 3060419598854403813, guid: 6dfc5673ae52055428bdc3a898c18f45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5572724005511525680}
+    - targetCorrespondingSourceObject: {fileID: 3060419598854403813, guid: 6dfc5673ae52055428bdc3a898c18f45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4991649318311718134}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2392286362535226463, guid: 6dfc5673ae52055428bdc3a898c18f45, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6409618777016866974}
+  m_SourcePrefab: {fileID: 100100000, guid: 6dfc5673ae52055428bdc3a898c18f45, type: 3}
+--- !u!4 &570603440256552854 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3060419598854403813, guid: 6dfc5673ae52055428bdc3a898c18f45, type: 3}
+  m_PrefabInstance: {fileID: 3284245249190771059}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &909973839976060204 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2392286362535226463, guid: 6dfc5673ae52055428bdc3a898c18f45, type: 3}
+  m_PrefabInstance: {fileID: 3284245249190771059}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6409618777016866974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 909973839976060204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac7bfe21099ee614194decfa3f2820d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Data:
+    Point: {fileID: 0}
+    FlagPoint: {fileID: 0}
+    Type: 1
+    RemoveObjectsOnActivate: []
+  FlagPrefab: {fileID: 4274918989193963436, guid: a890e367a8d4e5e458cd67a347eae8da, type: 3}
