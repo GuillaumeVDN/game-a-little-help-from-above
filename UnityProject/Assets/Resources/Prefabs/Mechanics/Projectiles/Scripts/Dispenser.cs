@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Dispenser : MonoBehaviour {
@@ -26,6 +27,10 @@ public class Dispenser : MonoBehaviour {
         if (transform.hasChanged) {
             _direction = transform.rotation * new Vector3(1f, 0f, 0f);
         }
+    }
+
+    void OnDisable() {
+        StopAllCoroutines();
     }
 
     private IEnumerator ShootProjectiles() {
