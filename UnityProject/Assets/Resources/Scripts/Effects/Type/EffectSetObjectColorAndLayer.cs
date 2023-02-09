@@ -4,12 +4,12 @@ public class EffectSetObjectColorAndLayer : AbstractEffect {
 
     [SerializeField] private GameObject TargetObject;
     [SerializeField] private Material Material;
-    [SerializeField] private string Layer;
+    [SerializeField] private string LayerName;
 
     private int _layer;
 
     void Start() {
-        _layer = Layer?.Length > 0 ? LayerMask.NameToLayer(Layer) : -1;
+        _layer = LayerName?.Length > 0 ? LayerMask.NameToLayer(LayerName) : -1;
     }
 
     public override void Apply(DoneCallback callback = null) {
