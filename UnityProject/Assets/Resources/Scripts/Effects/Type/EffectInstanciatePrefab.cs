@@ -10,10 +10,14 @@ public class EffectInstanciatePrefab : AbstractEffect {
 
     public override void Apply(DoneCallback callback = null) {
         var obj = Instantiate(Prefab, Position, Rotation != null ? Rotation : Quaternion.identity);
-        //highlight object that spawned
+        
+        // highlight object that spawned
         if (obj.GetComponent<Interactable>()) {
             StartCoroutine(obj.GetComponent<Interactable>().Highlight(PingTime));
+        } else if (obj.GetComponent<Outline>()) {
+            StartCoroutine(obj.GetComponent<Outline>().Highlight(PingTime));
         }
+        
         callback?.Invoke(new(resultObject: obj));
     }
 

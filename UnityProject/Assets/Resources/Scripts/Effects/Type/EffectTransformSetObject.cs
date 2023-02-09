@@ -23,6 +23,8 @@ public class EffectTransformSetObject : AbstractEffect {
         }
         if (TargetObject.GetComponent<Interactable>()) {
             StartCoroutine(TargetObject.GetComponent<Interactable>().Highlight(PingTime));
+        } else if (TargetObject.GetComponent<Outline>()) {
+            StartCoroutine(TargetObject.GetComponent<Outline>().Highlight(PingTime));
         }
         callback?.Invoke(Result.Empty);
     }

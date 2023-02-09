@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using TreeEditor;
 using UnityEngine;
 
-public class JammerAnimationChange : MonoBehaviour
+public class Jammer : MonoBehaviour
 {
     private Animator _animator;
     private Transform _leftHand;
@@ -32,5 +32,13 @@ public class JammerAnimationChange : MonoBehaviour
         if (!_rightHand) {
             _rightHand = GameObject.Find("RightHand").transform;
         }
+    }
+
+    private void OnDisable() {
+        GetComponent<SphereCollider>().enabled = false;
+    }
+
+    private void OnEnable() {
+        GetComponent<SphereCollider>().enabled = true;
     }
 }
