@@ -7,6 +7,7 @@
 //
 
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -305,5 +306,11 @@ public class Outline : MonoBehaviour {
         outlineFillMaterial.SetFloat("_OutlineWidth", 0f);
         break;
     }
+  }
+
+  public IEnumerator Highlight(float time) {
+    enabled = true;
+    yield return new WaitForSeconds(time);
+    enabled = false;
   }
 }
