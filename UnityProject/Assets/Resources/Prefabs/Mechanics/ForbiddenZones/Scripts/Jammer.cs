@@ -16,8 +16,7 @@ public class Jammer : MonoBehaviour
         _radius = GetComponent<SphereCollider>().radius;
     }
     
-    private void Update()
-    {
+    private void Update() {
         if (_leftHand && _rightHand) {
             if (Vector3.Distance(transform.position, _leftHand.position) < _radius ||
                 Vector3.Distance(transform.position, _rightHand.position) < _radius) {
@@ -27,10 +26,10 @@ public class Jammer : MonoBehaviour
             }
         }
         if (!_leftHand) {
-            _leftHand = GameObject.Find("LeftHand").transform;
+            _leftHand = GameObject.Find("LeftHand")?.transform;
         }
         if (!_rightHand) {
-            _rightHand = GameObject.Find("RightHand").transform;
+            _rightHand = GameObject.Find("RightHand")?.transform;
         }
     }
 
