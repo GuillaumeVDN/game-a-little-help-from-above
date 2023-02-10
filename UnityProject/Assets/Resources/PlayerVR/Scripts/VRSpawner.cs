@@ -10,7 +10,8 @@ public class VRSpawner : MonoBehaviour {
         
         // spawn playerVR if not there, else teleport him to spawn point
         if (GameObject.Find("PlayerVR") == null || GameObject.Find("VRCamera") == null) {
-            Instantiate(PlayerVRPrefab, SpawnPoint.position, Quaternion.identity);
+            GameObject playerVR = Instantiate(PlayerVRPrefab, SpawnPoint.position, Quaternion.identity);
+            playerVR.name = "PlayerVR";
         } else {
             var playerVR = GameObject.Find("PlayerVR").transform;
             var camera = GameObject.Find("VRCamera").transform;
