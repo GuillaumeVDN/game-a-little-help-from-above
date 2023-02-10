@@ -334,6 +334,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: VRRoom
       objectReference: {fileID: 0}
+    - target: {fileID: 4497549490021591445, guid: 3d014c338b43fd042981a086f077fe35, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -100
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -973,7 +977,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4617586547057845688, guid: 2364186095d394344b578fc5cebca530, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 10.8
+      value: 10.9
       objectReference: {fileID: 0}
     - target: {fileID: 4617586547057845688, guid: 2364186095d394344b578fc5cebca530, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1879,6 +1883,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: AutomaticMoving_PlatformThin_0.8x0.8_White
       objectReference: {fileID: 0}
+    - target: {fileID: 565665019752736767, guid: 00d3533c3e3eb9e499d5e19302df1ea3, type: 3}
+      propertyPath: Type
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 565665019752736767, guid: 00d3533c3e3eb9e499d5e19302df1ea3, type: 3}
+      propertyPath: ObjectToTranslate
+      value: 
+      objectReference: {fileID: 1813854241}
+    - target: {fileID: 565665019752736767, guid: 00d3533c3e3eb9e499d5e19302df1ea3, type: 3}
+      propertyPath: LocalPositions.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 565665019752736767, guid: 00d3533c3e3eb9e499d5e19302df1ea3, type: 3}
+      propertyPath: LocalPositions.Array.data[1].x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 565665019752736767, guid: 00d3533c3e3eb9e499d5e19302df1ea3, type: 3}
+      propertyPath: LocalPositions.Array.data[1].y
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 565665019752736767, guid: 00d3533c3e3eb9e499d5e19302df1ea3, type: 3}
+      propertyPath: LocalPositions.Array.data[1].z
+      value: -1.9
+      objectReference: {fileID: 0}
     - target: {fileID: 565665020875609951, guid: 00d3533c3e3eb9e499d5e19302df1ea3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1886,6 +1914,18 @@ PrefabInstance:
     - target: {fileID: 565665020875609951, guid: 00d3533c3e3eb9e499d5e19302df1ea3, type: 3}
       propertyPath: m_LocalPosition.z
       value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1656615110062624003, guid: 00d3533c3e3eb9e499d5e19302df1ea3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1656615110062624003, guid: 00d3533c3e3eb9e499d5e19302df1ea3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1656615110062624003, guid: 00d3533c3e3eb9e499d5e19302df1ea3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1656615110062624003, guid: 00d3533c3e3eb9e499d5e19302df1ea3, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1907,6 +1947,11 @@ PrefabInstance:
 --- !u!4 &1813854240 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 565665019752736704, guid: 00d3533c3e3eb9e499d5e19302df1ea3, type: 3}
+  m_PrefabInstance: {fileID: 1813854239}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1813854241 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1656615110062624003, guid: 00d3533c3e3eb9e499d5e19302df1ea3, type: 3}
   m_PrefabInstance: {fileID: 1813854239}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1925337589 stripped

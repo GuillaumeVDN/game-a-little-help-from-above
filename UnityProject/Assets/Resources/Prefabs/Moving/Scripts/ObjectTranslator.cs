@@ -11,7 +11,7 @@ public class ObjectTranslator : MonoBehaviour {
 
     [SerializeField] private Transform ObjectToTranslate;
     [SerializeField] private MovementOutput MovementInput;
-    [SerializeField] private Vector3[] Points = new Vector3[1];
+    [SerializeField] private Vector3[] LocalPositions = new Vector3[1];
     [SerializeField] private TranslatorType Type = TranslatorType.Regular;
     [SerializeField] private int InitialPointIndex = 0;
     [SerializeField] private int InitialSense = 1;
@@ -44,7 +44,7 @@ public class ObjectTranslator : MonoBehaviour {
                 _targetIndex += _sense;
             }
             _lastInputSense = inputSense;
-            if (_targetIndex < 0 || _targetIndex >= Points.Length) {  // reached extreme, don't move
+            if (_targetIndex < 0 || _targetIndex >= LocalPositions.Length) {  // reached extreme, don't move
                 return;
             }
         }
@@ -65,7 +65,7 @@ public class ObjectTranslator : MonoBehaviour {
         else return;
 
         // move towards target
-        (bool, float) result = MoveToTarget(Points[_targetIndex], inputDistance);
+        (bool, float) result = MoveToTarget(LocalPositions[_targetIndex], inputDistance);
         if (result.Item1) {  // reached target step
 
             // set new target
@@ -80,9 +80,9 @@ public class ObjectTranslator : MonoBehaviour {
                 _targetIndex += _sense;
 
                 // if beyond limits, invert sense
-                if (_targetIndex >= Points.Length) {
+                if (_targetIndex >= LocalPositions.Length) {
                     _sense *= -1;
-                    _targetIndex = Points.Length - 2;
+                    _targetIndex = LocalPositions.Length - 2;
                 } else if (_targetIndex < 0) {
                     _sense *= -1;
                     _targetIndex = 1;
@@ -97,10 +97,10 @@ public class ObjectTranslator : MonoBehaviour {
     }
 
     private void EnsureTargetIndexLoop() {
-        if (_targetIndex >= Points.Length) {
+        if (_targetIndex >= LocalPositions.Length) {
             _targetIndex = 0;
         } else if (_targetIndex < 0) {
-            _targetIndex = Points.Length - 1;
+            _targetIndex = LocalPositions.Length - 1;
         }
     }
 
