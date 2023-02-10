@@ -60,9 +60,13 @@ PrefabInstance:
       propertyPath: MovementInput
       value: 
       objectReference: {fileID: 6020388524417104951}
+    - target: {fileID: 4298842080514606844, guid: 62a516a9d31260f45838ac7262b0a5ad, type: 3}
+      propertyPath: ObjectToTranslate
+      value: 
+      objectReference: {fileID: 1656615110062624003}
     - target: {fileID: 4298842080514606845, guid: 62a516a9d31260f45838ac7262b0a5ad, type: 3}
       propertyPath: m_Name
-      value: AutomaticMoving_PlatformThin_0.7x0.7
+      value: AutomaticMoving_PlatformThin_0.8x0.8_White
       objectReference: {fileID: 0}
     - target: {fileID: 4298842081571206748, guid: 62a516a9d31260f45838ac7262b0a5ad, type: 3}
       propertyPath: m_LocalPosition.y
@@ -96,3 +100,8 @@ MonoBehaviour:
   <TotalValue>k__BackingField: 0
   <Step>k__BackingField: 0
   Increment: 0.25
+--- !u!4 &1656615110062624003 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3065915487813184512, guid: 62a516a9d31260f45838ac7262b0a5ad, type: 3}
+  m_PrefabInstance: {fileID: 4355309929568592131}
+  m_PrefabAsset: {fileID: 0}
