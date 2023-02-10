@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6158771663860003827}
   - component: {fileID: 440990528150865285}
   - component: {fileID: 1208909457}
+  - component: {fileID: 4184109740179576435}
   m_Layer: 0
   m_Name: LevelScripts
   m_TagString: Untagged
@@ -60,6 +61,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   SpawnPoint: {fileID: 7714523770257198178}
   PlayerVRPrefab: {fileID: 107946, guid: dc06161b6d97feb419f45f03b62e14b9, type: 3}
+--- !u!114 &4184109740179576435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3653307878527152917}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a46515c6cb13ab49bc6520772af5362, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  KeyToggleCheats: 13
 --- !u!1 &3737962099892106793
 GameObject:
   m_ObjectHideFlags: 0
