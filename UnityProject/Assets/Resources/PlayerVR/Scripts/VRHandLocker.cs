@@ -1,8 +1,10 @@
+using System;
 using System.Collections;
 using System.Linq;
 using UnityEngine;
 
 using Valve.VR;
+using Valve.VR.InteractionSystem;
 
 public class VRHandLocker : MonoBehaviour {
 
@@ -40,6 +42,13 @@ public class VRHandLocker : MonoBehaviour {
     private float _handDisappearLength;
 
     private float _disableHandCollisionsTime = 0.4f;
+    
+    //hints
+    private Coroutine _hintCoroutine;
+
+    private void Start() {
+        Invoke("ShowLockHints", 5.0f);
+    }
 
     void Update() {
         //check if can lock in current area
@@ -54,6 +63,11 @@ public class VRHandLocker : MonoBehaviour {
                     LockedHand = Instantiate(LockedHandPrefab, wrist.position, wrist.rotation);
                     //deactivate colliders to avoid collisions when spawning
                     StartCoroutine(HandSpawnAvoidCollisions(LockedHand));
+                    
+                    //stop hints
+                    if (_hintCoroutine != null) {
+                        HideLockHints();
+                    }
                 }
                 else if (!_animatingFail) {  // couldn't lock, animate fail
                     StartCoroutine(HandLockFailColorChange());
@@ -159,5 +173,50 @@ public class VRHandLocker : MonoBehaviour {
 
     private void HandCanLockVisual() {
         _renderer.material.SetFloat("_FresnelBias", FresnelBiasWhenCanLock); 
+    }
+
+    private void ShowLockHints() {
+        _hintCoroutine = StartCoroutine(LockHintCoroutine());
+    }
+
+    private void HideLockHints() {
+        ControllerButtonHints.HideTextHint(GetComponent<Hand>(), LockInput);
+        StopCoroutine(_hintCoroutine);
+    }
+    
+    private IEnumerator LockHintCoroutine() {
+        float prevBreakTime = Time.time;
+        float prevHapticPulseTime = Time.time;
+
+        Hand hand = GetComponent<Hand>();
+        
+        while ( true ) {
+            bool pulsed = false;
+            
+            bool isShowingHint = !string.IsNullOrEmpty( ControllerButtonHints.GetActiveHintText( hand, LockInput) );
+            if ( !isShowingHint ) {
+                ControllerButtonHints.ShowTextHint( hand, LockInput, "Lock Hand" );
+                prevBreakTime = Time.time;
+                prevHapticPulseTime = Time.time;
+            }
+
+            if ( Time.time > prevHapticPulseTime + 0.05f ) {
+                //Haptic pulse for a few seconds
+                pulsed = true;
+
+                hand.TriggerHapticPulse( 500 );
+            }
+
+            if ( Time.time > prevBreakTime + 3.0f ) { //Take a break for a few seconds
+                yield return new WaitForSeconds( 3.0f );
+                prevBreakTime = Time.time; 
+            }
+
+            if ( pulsed ) {
+                prevHapticPulseTime = Time.time;
+            }
+
+            yield return null;
+        }
     }
 }

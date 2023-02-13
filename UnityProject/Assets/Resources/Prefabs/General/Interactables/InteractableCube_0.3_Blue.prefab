@@ -54,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3330467694390172194, guid: 23aa7b305fab11d4ba276a2c42d4d52d, type: 3}
       propertyPath: m_Name
-      value: Cube_0.3x0.3_Blue
+      value: InteractableCube_0.3_Blue
       objectReference: {fileID: 0}
     - target: {fileID: 3330467694390172194, guid: 23aa7b305fab11d4ba276a2c42d4d52d, type: 3}
       propertyPath: m_Layer
@@ -64,7 +64,9 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: bceb6c829c5e92b4fbeaa270c5c11041, type: 2}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 954567969298033472, guid: 23aa7b305fab11d4ba276a2c42d4d52d, type: 3}
+    - {fileID: 8969718053056443400, guid: 23aa7b305fab11d4ba276a2c42d4d52d, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
