@@ -25,7 +25,7 @@ public class PlayerPCInteraction : MonoBehaviour {
     [SerializeField] private float ObjectPingHeight = 0.03f;
     [SerializeField] private int PingLayer = 31;
 
-    private PlayerPCPingVisual _currentPing;
+    private PlayerPCPing _currentPing;
     private Camera _camera;
     private readonly float _objectPingRayHeight = 10;
     
@@ -122,7 +122,7 @@ public class PlayerPCInteraction : MonoBehaviour {
                 obj.layer = PingLayer;
                 Ray pingPosRay = new Ray(obj.transform.GetComponent<Renderer>().bounds.center + new Vector3(0, _objectPingRayHeight, 0), Vector3.down);
                 if (Physics.Raycast(pingPosRay, out RaycastHit pingPosition, Mathf.Infinity, PingLayerMask)) {
-                    _currentPing = Instantiate(PingPrefab, pingPosition.point + new Vector3(0, ObjectPingHeight, 0), Quaternion.identity).GetComponent<PlayerPCPingVisual>();
+                    _currentPing = Instantiate(PingPrefab, pingPosition.point + new Vector3(0, ObjectPingHeight, 0), Quaternion.identity).GetComponent<PlayerPCPing>();
                     _currentPing.Interactable = interactable;
                     _currentPing.transform.SetParent(obj.transform);
                 }
@@ -142,14 +142,14 @@ public class PlayerPCInteraction : MonoBehaviour {
                 obj.layer = PingLayer;
                 Ray pingPosRay = new Ray(obj.transform.GetComponent<Renderer>().bounds.center + new Vector3(0, _objectPingRayHeight, 0), Vector3.down);
                 if (Physics.Raycast(pingPosRay, out RaycastHit pingPosition, Mathf.Infinity, PingLayerMask)) {
-                    _currentPing = Instantiate(PingPrefab, pingPosition.point + new Vector3(0, ObjectPingHeight, 0), Quaternion.identity).GetComponent<PlayerPCPingVisual>();
+                    _currentPing = Instantiate(PingPrefab, pingPosition.point + new Vector3(0, ObjectPingHeight, 0), Quaternion.identity).GetComponent<PlayerPCPing>();
                     _currentPing.Outline = outline;
                     _currentPing.transform.SetParent(obj.transform);
                 }
                 obj.layer = originalLayer;
             } else {
                 // create ping at location
-                _currentPing = Instantiate(PingPrefab, pingLocation.point, Quaternion.FromToRotation(Vector3.up, pingLocation.normal)).GetComponent<PlayerPCPingVisual>();
+                _currentPing = Instantiate(PingPrefab, pingLocation.point, Quaternion.FromToRotation(Vector3.up, pingLocation.normal)).GetComponent<PlayerPCPing>();
             }
         }
     }
