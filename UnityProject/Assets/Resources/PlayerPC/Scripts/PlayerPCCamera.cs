@@ -17,6 +17,7 @@ public class PlayerPCCamera : MonoBehaviour {
     [SerializeField] private Camera CameraObject;
     [SerializeField] private Transform CameraRaycastTarget;
     [SerializeField] private GameObject PlayerModel;
+    [SerializeField] private GameObject PlayerModelVRUI;
 
     private float _cameraYaw;
     private float _cameraPitch;
@@ -40,6 +41,7 @@ public class PlayerPCCamera : MonoBehaviour {
             _cameraYaw += cameraYawDelta;
             transform.rotation = Quaternion.Euler(0f, _cameraYaw, 0f);
             PlayerModel.transform.rotation *= Quaternion.Euler(0f, -cameraYawDelta, 0f);  // keep model rotation so they can look at it from angles
+            PlayerModelVRUI.transform.rotation *= Quaternion.Euler(0f, -cameraYawDelta, 0f);
         }
 
         // update vertical rotation (pitch)
@@ -78,6 +80,7 @@ public class PlayerPCCamera : MonoBehaviour {
         _cameraPitch = rotation.eulerAngles.x;
 
         PlayerModel.transform.rotation = Quaternion.Euler(0f, _cameraYaw, 0f);
+        PlayerModelVRUI.transform.rotation = Quaternion.Euler(0f, _cameraYaw, 0f);
         CameraHolder.localRotation = Quaternion.Euler(_cameraPitch, 0f, 0f);
     }
 

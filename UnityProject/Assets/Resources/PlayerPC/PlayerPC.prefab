@@ -1054,6 +1054,7 @@ MonoBehaviour:
   CameraObject: {fileID: 8475765442408279180}
   CameraRaycastTarget: {fileID: 6371045663918176743}
   PlayerModel: {fileID: 6041513730552632442}
+  PlayerModelVRUI: {fileID: 2689723747083452405}
 --- !u!114 &2312459487358748461
 MonoBehaviour:
   m_ObjectHideFlags: 0
