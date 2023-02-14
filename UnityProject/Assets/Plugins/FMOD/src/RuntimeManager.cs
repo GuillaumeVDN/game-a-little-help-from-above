@@ -50,7 +50,7 @@ namespace FMODUnity {
 
         protected bool isOverlayEnabled = false;
         private FMODRuntimeManagerOnGUIHelper overlayDrawer = null;
-        private Rect windowRect = new Rect(10, 10, 300, 100);
+        private Rect windowRect = new Rect(10, 10, 300, 300);
 
         private string lastDebugText;
         private float lastDebugUpdate = 0;
@@ -598,8 +598,8 @@ namespace FMODUnity {
         }
 
         internal void ExecuteOnGUI() {
-            if (studioSystemPC.isValid() && isOverlayEnabled) {
-                windowRect = GUI.Window(GetInstanceID(), windowRect, DrawDebugOverlay, "FMOD Studio Debug");
+            if (studioSystemPC.isValid() && studioSystemVR.isValid() && isOverlayEnabled) {
+                //windowRect = GUI.Window(GetInstanceID(), windowRect, DrawDebugOverlay, "FMOD Studio Debug");
             }
         }
 
@@ -662,8 +662,6 @@ namespace FMODUnity {
 
             GUI.Label(new Rect(10, 20 + offy, 290, 100), lastDebugText);
             GUI.DragWindow();
-            
-            Debug.Log("show debug at " + (20 + offy) + " : " + lastDebugText);
         }
 
         private void OnDestroy() {
