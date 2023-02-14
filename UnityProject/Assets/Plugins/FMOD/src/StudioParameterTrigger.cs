@@ -23,7 +23,7 @@ namespace FMODUnity
                 var emitterRef = Emitters[i];
                 if (emitterRef.Target != null && !emitterRef.Target.EventReference.IsNull)
                 {
-                    FMOD.Studio.EventDescription eventDesc = RuntimeManager.GetEventDescription(emitterRef.Target.EventReference);
+                    FMOD.Studio.EventDescription eventDesc = RuntimeManager.GetEventDescription(RuntimeManager.StudioSystemPC, emitterRef.Target.EventReference);
                     if (eventDesc.isValid())
                     {
                         for (int j = 0; j < Emitters[i].Params.Length; j++)

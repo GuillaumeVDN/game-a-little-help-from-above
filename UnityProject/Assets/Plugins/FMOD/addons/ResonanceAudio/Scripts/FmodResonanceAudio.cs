@@ -108,7 +108,7 @@ namespace FMODUnityResonance
         {
             // Compute the room position relative to the listener.
             FMOD.VECTOR unused;
-            RuntimeManager.CoreSystem.get3DListenerAttributes(0, out listenerPositionFmod, out unused,
+            RuntimeManager.CoreSystemPC.get3DListenerAttributes(0, out listenerPositionFmod, out unused,
                                                                   out unused, out unused);
             Vector3 listenerPosition = new Vector3(listenerPositionFmod.x, listenerPositionFmod.y,
                                                    listenerPositionFmod.z);
@@ -245,8 +245,8 @@ namespace FMODUnityResonance
             int numBanks = 0;
             FMOD.DSP dsp = new FMOD.DSP();
             FMOD.Studio.Bank[] banks = null;
-            RuntimeManager.StudioSystem.getBankCount(out numBanks);
-            RuntimeManager.StudioSystem.getBankList(out banks);
+            RuntimeManager.StudioSystemPC.getBankCount(out numBanks);
+            RuntimeManager.StudioSystemPC.getBankList(out banks);
             for (int currentBank = 0; currentBank < numBanks; ++currentBank)
             {
                 int numBusses = 0;
@@ -258,9 +258,9 @@ namespace FMODUnityResonance
                     // Make sure the channel group of the current bus is assigned properly.
                     string busPath = null;
                     busses[currentBus].getPath(out busPath);
-                    RuntimeManager.StudioSystem.getBus(busPath, out busses[currentBus]);
+                    RuntimeManager.StudioSystemPC.getBus(busPath, out busses[currentBus]);
                     busses[currentBus].lockChannelGroup();
-                    RuntimeManager.StudioSystem.flushCommands();
+                    RuntimeManager.StudioSystemPC.flushCommands();
                     FMOD.ChannelGroup channelGroup;
                     busses[currentBus].getChannelGroup(out channelGroup);
                     if (channelGroup.hasHandle())

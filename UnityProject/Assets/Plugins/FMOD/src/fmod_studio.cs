@@ -1137,8 +1137,9 @@ namespace FMOD.Studio
             return FMOD_Studio_EventDescription_HasSustainPoint(this.handle, out sustainPoint);
         }
 
-        public RESULT createInstance(out EventInstance instance)
+        public RESULT createInstance(FMOD.Studio.System studio, out EventInstance instance)
         {
+            instance.studio = studio;
             return FMOD_Studio_EventDescription_CreateInstance(this.handle, out instance.handle);
         }
 
@@ -1564,9 +1565,13 @@ namespace FMOD.Studio
 
         #region wrapperinternal
 
+        public FMOD.Studio.System studio;
         public IntPtr handle;
 
-        public EventInstance(IntPtr ptr) { this.handle = ptr; }
+        public EventInstance(FMOD.Studio.System studio, IntPtr ptr) {
+            this.studio = studio;
+            this.handle = ptr;
+        }
         public bool hasHandle()          { return this.handle != IntPtr.Zero; }
         public void clearHandle()        { this.handle = IntPtr.Zero; }
 

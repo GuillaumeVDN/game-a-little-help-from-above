@@ -4,8 +4,11 @@ using System.Collections.Generic;
 namespace FMODUnity
 {
     [AddComponentMenu("FMOD Studio/FMOD Studio Bank Loader")]
-    public class StudioBankLoader : MonoBehaviour
-    {
+    public class StudioBankLoader : MonoBehaviour {
+        
+        public FMOD.Studio.System System;  // ? truc de l'éditeur
+        public Dictionary<string, RuntimeManager.LoadedBank> LoadedBanks;  // ? truc de l'éditeur
+
         public LoaderGameEvent LoadEvent;
         public LoaderGameEvent UnloadEvent;
         [BankRef]
@@ -97,7 +100,7 @@ namespace FMODUnity
             {
                 try
                 {
-                    RuntimeManager.LoadBank(bankRef, PreloadSamples);
+                    RuntimeManager.LoadBank(System, LoadedBanks, bankRef, PreloadSamples);
                 }
                 catch (BankLoadException e)
                 {
@@ -111,7 +114,7 @@ namespace FMODUnity
         {
             foreach (var bankRef in Banks)
             {
-                RuntimeManager.UnloadBank(bankRef);
+                RuntimeManager.UnloadBank(LoadedBanks, bankRef);
             }
         }
     }

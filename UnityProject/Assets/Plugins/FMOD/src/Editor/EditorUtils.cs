@@ -375,8 +375,11 @@ namespace FMODUnity
         {
             if (RuntimeManager.IsInitialized && RuntimeManager.HaveMasterBanksLoaded)
             {
-                RuntimeManager.GetBus("bus:/").setPaused(EditorApplication.isPaused);
-                RuntimeManager.StudioSystem.update();
+                RuntimeManager.GetBus(RuntimeManager.StudioSystemPC, "bus:/").setPaused(EditorApplication.isPaused);
+                RuntimeManager.StudioSystemPC.update();
+
+                RuntimeManager.GetBus(RuntimeManager.StudioSystemVR, "bus:/").setPaused(EditorApplication.isPaused);
+                RuntimeManager.StudioSystemVR.update();
             }
         }
 
@@ -719,7 +722,7 @@ namespace FMODUnity
             FMOD.Studio.EventInstance eventInstance;
 
             CheckResult(System.getEventByID(eventRef.Guid, out eventDescription));
-            CheckResult(eventDescription.createInstance(out eventInstance));
+            CheckResult(eventDescription.createInstance(RuntimeManager.StudioSystemPC, out eventInstance));
 
             foreach (EditorParamRef param in eventRef.Parameters)
             {
