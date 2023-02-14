@@ -16,8 +16,34 @@ using UnityEditor;
 #endif
 
 namespace FMODUnity {
+
+    public enum OutputSystem {
+        PC, VR,
+    }
+    
+    public class OutputVars {
+        
+        public static OutputVars PC { get; set; }
+        public static OutputVars VR { get; set; }
+
+        public OutputSystem Output { get; }
+        public FMOD.Studio.System StudioSystem { get; }
+        public FMOD.System CoreSystem { get; }
+        public Dictionary<FMOD.GUID, FMOD.Studio.EventDescription> CachedDescriptions { get; }
+        public Dictionary<string, RuntimeManager.LoadedBank> LoadedBanks { get; } = new Dictionary<string, RuntimeManager.LoadedBank>();
+
+        public OutputVars(OutputSystem output, FMOD.Studio.System studioSystem, FMOD.System coreSystem, Dictionary<FMOD.GUID, FMOD.Studio.EventDescription> cachedDescriptions) {
+            Output = output;
+            StudioSystem = studioSystem;
+            CoreSystem = coreSystem;
+            CachedDescriptions = cachedDescriptions;
+        }
+
+    }
+
     [AddComponentMenu("")]
     public class RuntimeManager : MonoBehaviour {
+        
         public const string BankStubPrefix = "bank stub:";
 
         private static SystemNotInitializedException initException = null;
@@ -27,17 +53,11 @@ namespace FMODUnity {
         private FMOD.DEBUG_CALLBACK debugCallback;
         private FMOD.SYSTEM_CALLBACK errorCallback;
 
-        private FMOD.Studio.System studioSystemPC, studioSystemVR;
-        private FMOD.System coreSystemPC, coreSystemVR;
+        private Dictionary<OutputSystem, OutputVars> outputVars;
+
         private FMOD.DSP mixerHead;
-
         private bool isMuted = false;
-
-        private Dictionary<FMOD.GUID, FMOD.Studio.EventDescription> cachedDescriptionsPC = new Dictionary<FMOD.GUID, FMOD.Studio.EventDescription>(new GuidComparer());
-        private Dictionary<FMOD.GUID, FMOD.Studio.EventDescription> cachedDescriptionsVR = new Dictionary<FMOD.GUID, FMOD.Studio.EventDescription>(new GuidComparer());
-
-        private Dictionary<string, LoadedBank> loadedBanksPC = new Dictionary<string, LoadedBank>();
-        private Dictionary<string, LoadedBank> loadedBanksVR = new Dictionary<string, LoadedBank>();
+        
         private List<string> sampleLoadRequests = new List<string>();
 
         private List<AttachedInstance> attachedInstances = new List<AttachedInstance>(128);
@@ -50,7 +70,7 @@ namespace FMODUnity {
 
         protected bool isOverlayEnabled = false;
         private FMODRuntimeManagerOnGUIHelper overlayDrawer = null;
-        private Rect windowRect = new Rect(10, 10, 300, 100);
+        private Rect windowRect = new Rect(10, 10, 300, 300);
 
         private string lastDebugText;
         private float lastDebugUpdate = 0;
@@ -60,6 +80,12 @@ namespace FMODUnity {
         public static bool IsMuted {
             get {
                 return Instance.isMuted;
+            }
+        }
+
+        public static Dictionary<OutputSystem, OutputVars> OutputVars {
+            get {
+                return Instance.outputVars;
             }
         }
 
@@ -170,20 +196,6 @@ namespace FMODUnity {
             }
         }
 
-        public static FMOD.Studio.System StudioSystemPC {
-            get { return Instance.studioSystemPC; }
-        }
-        public static FMOD.Studio.System StudioSystemVR {
-            get { return Instance.studioSystemVR; }
-        }
-
-        public static FMOD.System CoreSystemPC {
-            get { return Instance.coreSystemPC; }
-        }
-        public static FMOD.System CoreSystemVR {
-            get { return Instance.coreSystemVR; }
-        }
-
         public struct LoadedBank {
             public FMOD.Studio.Bank Bank;
             public int RefCount;
@@ -208,13 +220,11 @@ namespace FMODUnity {
         }
 
         private void ReleaseStudioSystem() {
-            if (studioSystemPC.isValid()) {
-                studioSystemPC.release();
-                studioSystemPC.clearHandle();
-            }
-            if (studioSystemVR.isValid()) {
-                studioSystemVR.release();
-                studioSystemVR.clearHandle();
+            foreach ((OutputSystem key, OutputVars value) in outputVars) {
+                if (value.StudioSystem.isValid()) {
+                    value.StudioSystem.release();
+                    value.StudioSystem.clearHandle();
+                }
             }
         }
 
@@ -267,10 +277,10 @@ namespace FMODUnity {
             }
 
             retry:
-            result = FMOD.Studio.System.create(out studioSystemPC);
+            result = FMOD.Studio.System.create(out var studioSystemPC);
             CheckInitResult(result, "FMOD.Studio.System.create");
 
-            result = studioSystemPC.getCoreSystem(out coreSystemPC);
+            result = studioSystemPC.getCoreSystem(out var coreSystemPC);
             CheckInitResult(result, "FMOD.Studio.System.getCoreSystem");
 
             result = coreSystemPC.setOutput(outputType);
@@ -340,18 +350,15 @@ namespace FMODUnity {
                 }
             }
 
-            currentPlatform.LoadPlugins(coreSystemPC, CheckInitResult);
-            LoadBanks(studioSystemPC, loadedBanksPC, fmodSettings);
-
 #if (UNITY_IOS || UNITY_TVOS) && !UNITY_EDITOR
             RegisterSuspendCallback(HandleInterrupt);
 #endif
 
             // register and init VR system
             retryVR:
-            result = FMOD.Studio.System.create(out studioSystemVR);
+            result = FMOD.Studio.System.create(out var studioSystemVR);
             CheckInitResult(result, "Creating System Object (VR)");
-            studioSystemVR.getCoreSystem(out coreSystemVR);
+            studioSystemVR.getCoreSystem(out var coreSystemVR);
 
             result = coreSystemVR.setOutput(outputType);
             CheckInitResult(result, "FMOD.System.setOutput (VR)");
@@ -417,14 +424,19 @@ namespace FMODUnity {
                     goto retry;
                 }
             }
+            
+            // register vars and load plugins and banks
+            FMODUnity.OutputVars.PC = new(OutputSystem.PC, studioSystemPC, coreSystemPC, new(new GuidComparer()));
+            FMODUnity.OutputVars.VR = new(OutputSystem.VR, studioSystemVR, coreSystemVR, new(new GuidComparer()));
+            outputVars = new() {
+                { OutputSystem.PC, FMODUnity.OutputVars.PC },
+                { OutputSystem.VR, FMODUnity.OutputVars.VR },
+            };
 
-            // load plugins and banks for VR system
-            currentPlatform.LoadPlugins(coreSystemVR, CheckInitResult);
-            LoadBanks(studioSystemVR, loadedBanksVR, fmodSettings);
-
-            // bind VR system to correct output <= TODO find correct driver id
-            CoreSystemPC.setDriver(0);
-            CoreSystemVR.setDriver(1);
+            foreach ((OutputSystem output, OutputVars vars) in outputVars) {
+                currentPlatform.LoadPlugins(vars.CoreSystem, CheckInitResult);
+                LoadBanks(output, fmodSettings);
+            }
 
             return initResult;
         }
@@ -458,13 +470,14 @@ namespace FMODUnity {
         }
 
         private void Update() {
-            UpdateSystem(StudioSystemPC);
-            UpdateSystem(StudioSystemVR);
+            foreach ((_, OutputVars vars) in outputVars) {
+                UpdateSystem(vars);
+            }
         }
 
-        private void UpdateSystem(FMOD.Studio.System system) {
-            if (system.isValid()) {
-                if (StudioListener.ListenerCount <= 0 && !listenerWarningIssued) {
+        private void UpdateSystem(OutputVars output) {
+            if (output.StudioSystem.isValid()) {
+                if (StudioListener.CountListeners(output.Output) <= 0 && !listenerWarningIssued) {
                     listenerWarningIssued = true;
                     RuntimeUtils.DebugLogWarning("[FMOD] Please add an 'FMOD Studio Listener' component to your camera in the scene for correct 3D positioning of sounds.");
                 }
@@ -541,7 +554,7 @@ namespace FMODUnity {
                     }
                 }
 
-                system.update();
+                output.StudioSystem.update();
             }
         }
         public static void AttachInstanceToGameObject(FMOD.Studio.EventInstance instance, Transform transform) {
@@ -598,8 +611,8 @@ namespace FMODUnity {
         }
 
         internal void ExecuteOnGUI() {
-            if (studioSystemPC.isValid() && isOverlayEnabled) {
-                windowRect = GUI.Window(GetInstanceID(), windowRect, DrawDebugOverlay, "FMOD Studio Debug");
+            if (FMODUnity.OutputVars.PC.StudioSystem.isValid() && FMODUnity.OutputVars.VR.StudioSystem.isValid() && isOverlayEnabled) {
+                //windowRect = GUI.Window(GetInstanceID(), windowRect, DrawDebugOverlay, "FMOD Studio Debug");
             }
         }
 
@@ -611,11 +624,11 @@ namespace FMODUnity {
         #endif
 
         private void DrawDebugOverlay(int windowID) {
-            DrawDebugOverlay(windowID, CoreSystemPC, StudioSystemPC, 0);
-            DrawDebugOverlay(windowID, CoreSystemVR, StudioSystemVR, 120);
+            DrawDebugOverlay(windowID, FMODUnity.OutputVars.PC, 0);
+            DrawDebugOverlay(windowID, FMODUnity.OutputVars.VR, 100);
         }
 
-        private void DrawDebugOverlay(int windowID, FMOD.System coreSystem, FMOD.Studio.System studioSystem, int offy) {
+        private void DrawDebugOverlay(int windowID, OutputVars output, int offy) {
             if (lastDebugUpdate + 0.25f < Time.unscaledTime) {
                 if (initException != null) {
                     lastDebugText = initException.Message;
@@ -623,7 +636,7 @@ namespace FMODUnity {
                 else {
                     if (!mixerHead.hasHandle()) {
                         FMOD.ChannelGroup master;
-                        coreSystem.getMasterChannelGroup(out master);
+                        output.CoreSystem.getMasterChannelGroup(out master);
                         master.getDSP(0, out mixerHead);
                         mixerHead.setMeteringEnabled(false, true);
                     }
@@ -632,7 +645,7 @@ namespace FMODUnity {
 
                     FMOD.Studio.CPU_USAGE cpuUsage;
                     FMOD.CPU_USAGE cpuUsage_core;
-                    studioSystem.getCPUUsage(out cpuUsage, out cpuUsage_core);
+                    output.StudioSystem.getCPUUsage(out cpuUsage, out cpuUsage_core);
                     debug.AppendFormat("CPU: dsp = {0:F1}%, studio = {1:F1}%\n", cpuUsage_core.dsp, cpuUsage.update);
 
                     int currentAlloc, maxAlloc;
@@ -640,7 +653,7 @@ namespace FMODUnity {
                     debug.AppendFormat("MEMORY: cur = {0}MB, max = {1}MB\n", currentAlloc >> 20, maxAlloc >> 20);
 
                     int realchannels, channels;
-                    coreSystem.getChannelsPlaying(out channels, out realchannels);
+                    output.CoreSystem.getChannelsPlaying(out channels, out realchannels);
                     debug.AppendFormat("CHANNELS: real = {0}, total = {1}\n", realchannels, channels);
 
                     FMOD.DSP_METERING_INFO outputMetering;
@@ -662,13 +675,12 @@ namespace FMODUnity {
 
             GUI.Label(new Rect(10, 20 + offy, 290, 100), lastDebugText);
             GUI.DragWindow();
-            
-            Debug.Log("show debug at " + (20 + offy) + " : " + lastDebugText);
         }
 
         private void OnDestroy() {
-            coreSystemPC.setCallback(null, 0);
-            coreSystemVR.setCallback(null, 0);
+            foreach ((_, OutputVars vars) in OutputVars) {
+                vars.CoreSystem.setCallback(null, 0);
+            }
             ReleaseStudioSystem();
 
             initException = null;
@@ -724,16 +736,15 @@ namespace FMODUnity {
         }
         #else
         private void OnApplicationPause(bool pauseStatus) {
-            if (studioSystemPC.isValid()) {
-                PauseAllEvents(pauseStatus);
+            foreach ((_, OutputVars vars) in OutputVars) {
+                if (vars.StudioSystem.isValid()) {
+                    PauseAllEvents(pauseStatus);
 
-                if (pauseStatus) {
-                    coreSystemPC.mixerSuspend();
-                    coreSystemVR.mixerSuspend();
-                }
-                else {
-                    coreSystemPC.mixerResume();
-                    coreSystemVR.mixerResume();
+                    if (pauseStatus) {
+                        vars.CoreSystem.mixerSuspend();
+                    } else {
+                        vars.CoreSystem.mixerResume();
+                    }
                 }
             }
         }
@@ -813,13 +824,14 @@ namespace FMODUnity {
         }
 #endif // UNITY_ANDROID || UNITY_WEBGL
 
-        public static void LoadBank(FMOD.Studio.System system, Dictionary<string, LoadedBank> loadedBanks, string bankName, bool loadSamples = false) {
-            LoadBank(system, loadedBanks, bankName, loadSamples, bankName);
+        public static void LoadBank(OutputSystem output, string bankName, bool loadSamples = false) {
+            LoadBank(output, bankName, loadSamples, bankName);
         }
 
-        private static void LoadBank(FMOD.Studio.System system, Dictionary<string, LoadedBank> loadedBanks, string bankName, bool loadSamples, string bankId) {
-            if (loadedBanks.ContainsKey(bankId)) {
-                ReferenceLoadedBank(loadedBanks, bankId, loadSamples);
+        private static void LoadBank(OutputSystem output, string bankName, bool loadSamples, string bankId) {
+            var vars = OutputVars[output];
+            if (vars.LoadedBanks.ContainsKey(bankId)) {
+                ReferenceLoadedBank(vars.LoadedBanks, bankId, loadSamples);
             }
             else {
                 string bankFolder = Instance.currentPlatform.GetBankFolder();
@@ -857,34 +869,36 @@ namespace FMODUnity {
 #endif // (UNITY_ANDROID || UNITY_WEBGL) && !UNITY_EDITOR
                 {
                     LoadedBank loadedBank = new LoadedBank();
-                    FMOD.RESULT loadResult = system.loadBankFile(bankPath, FMOD.Studio.LOAD_BANK_FLAGS.NORMAL, out loadedBank.Bank);
-                    Instance.RegisterLoadedBank(loadedBanks, loadedBank, bankPath, bankId, loadSamples, loadResult);
+                    FMOD.RESULT loadResult = vars.StudioSystem.loadBankFile(bankPath, FMOD.Studio.LOAD_BANK_FLAGS.NORMAL, out loadedBank.Bank);
+                    Instance.RegisterLoadedBank(vars.LoadedBanks, loadedBank, bankPath, bankId, loadSamples, loadResult);
                     Instance.loadingBanksRef--;
                 }
             }
 
         }
 
-        public static void LoadBank(FMOD.Studio.System system, Dictionary<string, LoadedBank> loadedBanks, TextAsset asset, bool loadSamples = false) {
-            LoadBank(system, loadedBanks, asset, loadSamples, asset.name);
+        public static void LoadBank(OutputSystem output, TextAsset asset, bool loadSamples = false) {
+            LoadBank(output, asset, loadSamples, asset.name);
         }
 
-        private static void LoadBank(FMOD.Studio.System system, Dictionary<string, LoadedBank> loadedBanks, TextAsset asset, bool loadSamples, string bankId) {
-            if (loadedBanks.ContainsKey(bankId)) {
-                ReferenceLoadedBank(loadedBanks, bankId, loadSamples);
+        private static void LoadBank(OutputSystem output, TextAsset asset, bool loadSamples, string bankId) {
+            var vars = OutputVars[output];
+            
+            if (vars.LoadedBanks.ContainsKey(bankId)) {
+                ReferenceLoadedBank(vars.LoadedBanks, bankId, loadSamples);
             }
             else {
 #if UNITY_EDITOR
                 if (asset.text.StartsWith(BankStubPrefix)) {
                     string name = asset.text.Substring(BankStubPrefix.Length);
-                    LoadBank(system, loadedBanks, name, loadSamples, bankId);
+                    LoadBank(output, name, loadSamples, bankId);
                     return;
                 }
 #endif
 
                 LoadedBank loadedBank = new LoadedBank();
-                FMOD.RESULT loadResult = system.loadBankMemory(asset.bytes, FMOD.Studio.LOAD_BANK_FLAGS.NORMAL, out loadedBank.Bank);
-                Instance.RegisterLoadedBank(loadedBanks, loadedBank, bankId, bankId, loadSamples, loadResult);
+                FMOD.RESULT loadResult = vars.StudioSystem.loadBankMemory(asset.bytes, FMOD.Studio.LOAD_BANK_FLAGS.NORMAL, out loadedBank.Bank);
+                Instance.RegisterLoadedBank(vars.LoadedBanks, loadedBank, bankId, bankId, loadSamples, loadResult);
             }
         }
 
@@ -923,7 +937,7 @@ namespace FMODUnity {
         }
 #endif
 
-        private void LoadBanks(FMOD.Studio.System system, Dictionary<string, LoadedBank> loadedBanks, Settings fmodSettings) {
+        private void LoadBanks(OutputSystem output, Settings fmodSettings) {
             if (fmodSettings.ImportType == ImportType.StreamingAssets) {
                 if (fmodSettings.AutomaticSampleLoading) {
                     sampleLoadRequests.AddRange(BanksToLoad(fmodSettings));
@@ -931,7 +945,7 @@ namespace FMODUnity {
 
                 try {
                     foreach (string bankName in BanksToLoad(fmodSettings)) {
-                        LoadBank(system, loadedBanks, bankName);
+                        LoadBank(output, bankName);
                     }
 
                     WaitForAllSampleLoading();
@@ -968,22 +982,23 @@ namespace FMODUnity {
             }
         }
 
-        public static void UnloadBank(Dictionary<string, LoadedBank> loadedBanks, string bankName) {
+        public static void UnloadBank(OutputSystem output, string bankName) {
+            var vars = OutputVars[output];
             LoadedBank loadedBank;
-            if (loadedBanks.TryGetValue(bankName, out loadedBank)) {
+            if (vars.LoadedBanks.TryGetValue(bankName, out loadedBank)) {
                 loadedBank.RefCount--;
                 if (loadedBank.RefCount == 0) {
                     loadedBank.Bank.unload();
-                    loadedBanks.Remove(bankName);
+                    vars.LoadedBanks.Remove(bankName);
                     Instance.sampleLoadRequests.Remove(bankName);
                     return;
                 }
-                loadedBanks[bankName] = loadedBank;
+                vars.LoadedBanks[bankName] = loadedBank;
             }
         }
 
-        public static void UnloadBank(Dictionary<string, LoadedBank> loadedBanks, TextAsset asset) {
-            UnloadBank(loadedBanks, asset.name);
+        public static void UnloadBank(OutputSystem output, TextAsset asset) {
+            UnloadBank(output, asset.name);
         }
 
 #if UNITY_ADDRESSABLES_EXIST
@@ -1009,17 +1024,18 @@ namespace FMODUnity {
         }
 
         public static void WaitForAllSampleLoading() {
-            Instance.studioSystemPC.flushSampleLoading();
-            Instance.studioSystemVR.flushSampleLoading();
+            foreach ((_, OutputVars value) in Instance.outputVars) {
+                value.StudioSystem.flushSampleLoading();
+            }
         }
 
-        public static FMOD.GUID PathToGUID(FMOD.Studio.System studio, string path) {
+        public static FMOD.GUID PathToGUID(OutputSystem output, string path) {
             FMOD.GUID guid;
             if (path.StartsWith("{")) {
                 FMOD.Studio.Util.parseID(path, out guid);
             }
             else {
-                var result = studio.lookupID(path, out guid);
+                var result = OutputVars[output].StudioSystem.lookupID(path, out guid);
                 if (result == FMOD.RESULT.ERR_EVENT_NOTFOUND) {
                     throw new EventNotFoundException(path);
                 }
@@ -1027,11 +1043,11 @@ namespace FMODUnity {
             return guid;
         }
 
-        public static EventReference PathToEventReference(FMOD.Studio.System studio, string path) {
+        public static EventReference PathToEventReference(OutputSystem output, string path) {
             FMOD.GUID guid;
 
             try {
-                guid = PathToGUID(studio, path);
+                guid = PathToGUID(output, path);
             }
             catch (EventNotFoundException) {
                 guid = new FMOD.GUID();
@@ -1044,18 +1060,18 @@ namespace FMODUnity {
 #endif
         }
 
-        public static FMOD.Studio.EventInstance CreateInstance(FMOD.Studio.System studio, EventReference eventReference) {
+        public static FMOD.Studio.EventInstance CreateInstance(OutputSystem output, EventReference eventReference) {
             try {
-                return CreateInstance(studio, eventReference.Guid);
+                return CreateInstance(output, eventReference.Guid);
             }
             catch (EventNotFoundException) {
                 throw new EventNotFoundException(eventReference);
             }
         }
 
-        public static FMOD.Studio.EventInstance CreateInstance(FMOD.Studio.System studio, string path) {
+        public static FMOD.Studio.EventInstance CreateInstance(OutputSystem output, string path) {
             try {
-                return CreateInstance(studio, PathToGUID(studio, path));
+                return CreateInstance(output, PathToGUID(output, path));
             }
             catch (EventNotFoundException) {
                 // Switch from exception with GUID to exception with path
@@ -1063,10 +1079,10 @@ namespace FMODUnity {
             }
         }
 
-        public static FMOD.Studio.EventInstance CreateInstance(FMOD.Studio.System studio, FMOD.GUID guid) {
-            FMOD.Studio.EventDescription eventDesc = GetEventDescription(studio, guid);
+        public static FMOD.Studio.EventInstance CreateInstance(OutputSystem output, FMOD.GUID guid) {
+            FMOD.Studio.EventDescription eventDesc = GetEventDescription(output, guid);
             FMOD.Studio.EventInstance newInstance;
-            eventDesc.createInstance(studio, out newInstance);
+            eventDesc.createInstance(output, out newInstance);
 
             #if UNITY_EDITOR
             bool is3D = false;
@@ -1081,51 +1097,51 @@ namespace FMODUnity {
             return newInstance;
         }
 
-        public static void PlayOneShot(FMOD.Studio.System studio, EventReference eventReference, Vector3 position = new Vector3()) {
+        public static void PlayOneShot(OutputSystem output, EventReference eventReference, Vector3 position = new Vector3()) {
             try {
-                PlayOneShot(studio, eventReference.Guid, position);
+                PlayOneShot(output, eventReference.Guid, position);
             }
             catch (EventNotFoundException) {
                 RuntimeUtils.DebugLogWarning("[FMOD] Event not found: " + eventReference);
             }
         }
 
-        public static void PlayOneShot(FMOD.Studio.System studio, string path, Vector3 position = new Vector3()) {
+        public static void PlayOneShot(OutputSystem output, string path, Vector3 position = new Vector3()) {
             try {
-                PlayOneShot(studio, PathToGUID(studio, path), position);
+                PlayOneShot(output, PathToGUID(output, path), position);
             }
             catch (EventNotFoundException) {
                 RuntimeUtils.DebugLogWarning("[FMOD] Event not found: " + path);
             }
         }
 
-        public static void PlayOneShot(FMOD.Studio.System studio, FMOD.GUID guid, Vector3 position = new Vector3()) {
-            var instance = CreateInstance(studio, guid);
+        public static void PlayOneShot(OutputSystem output, FMOD.GUID guid, Vector3 position = new Vector3()) {
+            var instance = CreateInstance(output, guid);
             instance.set3DAttributes(RuntimeUtils.To3DAttributes(position));
             instance.start();
             instance.release();
         }
 
-        public static void PlayOneShotAttached(FMOD.Studio.System studio, EventReference eventReference, GameObject gameObject) {
+        public static void PlayOneShotAttached(OutputSystem output, EventReference eventReference, GameObject gameObject) {
             try {
-                PlayOneShotAttached(studio, eventReference.Guid, gameObject);
+                PlayOneShotAttached(output, eventReference.Guid, gameObject);
             }
             catch (EventNotFoundException) {
                 RuntimeUtils.DebugLogWarning("[FMOD] Event not found: " + eventReference);
             }
         }
 
-        public static void PlayOneShotAttached(FMOD.Studio.System studio, string path, GameObject gameObject) {
+        public static void PlayOneShotAttached(OutputSystem output, string path, GameObject gameObject) {
             try {
-                PlayOneShotAttached(studio, PathToGUID(studio, path), gameObject);
+                PlayOneShotAttached(output, PathToGUID(output, path), gameObject);
             }
             catch (EventNotFoundException) {
                 RuntimeUtils.DebugLogWarning("[FMOD] Event not found: " + path);
             }
         }
 
-        public static void PlayOneShotAttached(FMOD.Studio.System studio, FMOD.GUID guid, GameObject gameObject) {
-            var instance = CreateInstance(studio, guid);
+        public static void PlayOneShotAttached(OutputSystem output, FMOD.GUID guid, GameObject gameObject) {
+            var instance = CreateInstance(output, guid);
             #if UNITY_PHYSICS_EXIST
             AttachInstanceToGameObject(instance, gameObject.transform, gameObject.GetComponent<Rigidbody>());
             #elif UNITY_PHYSICS2D_EXIST
@@ -1137,104 +1153,98 @@ namespace FMODUnity {
             instance.release();
         }
 
-        public static FMOD.Studio.EventDescription GetEventDescription(FMOD.Studio.System studio, EventReference eventReference) {
+        public static FMOD.Studio.EventDescription GetEventDescription(OutputSystem output, EventReference eventReference) {
             try {
-                return GetEventDescription(studio, eventReference.Guid);
+                return GetEventDescription(output, eventReference.Guid);
             }
             catch (EventNotFoundException) {
                 throw new EventNotFoundException(eventReference);
             }
         }
 
-        public static FMOD.Studio.EventDescription GetEventDescription(FMOD.Studio.System studio, string path) {
+        public static FMOD.Studio.EventDescription GetEventDescription(OutputSystem output, string path) {
             try {
-                return GetEventDescription(studio, PathToGUID(studio, path));
+                return GetEventDescription(output, PathToGUID(output, path));
             }
             catch (EventNotFoundException) {
                 throw new EventNotFoundException(path);
             }
         }
 
-        public static FMOD.Studio.EventDescription GetEventDescription(FMOD.Studio.System studio, FMOD.GUID guid) {
+        public static FMOD.Studio.EventDescription GetEventDescription(OutputSystem output, FMOD.GUID guid) {
             FMOD.Studio.EventDescription eventDesc;
 
-            var cachedDescriptions = studio.Equals(RuntimeManager.StudioSystemVR) ? Instance.cachedDescriptionsVR : Instance.cachedDescriptionsPC;
-            
-            if (cachedDescriptions.ContainsKey(guid) && cachedDescriptions[guid].isValid()) {
-                eventDesc = cachedDescriptions[guid];
+            var vars = OutputVars[output];
+
+            if (vars.CachedDescriptions.ContainsKey(guid) && vars.CachedDescriptions[guid].isValid()) {
+                eventDesc = vars.CachedDescriptions[guid];
             }
             else {
-                var result = studio.getEventByID(guid, out eventDesc);
+                var result = vars.StudioSystem.getEventByID(guid, out eventDesc);
 
                 if (result != FMOD.RESULT.OK) {
                     throw new EventNotFoundException(guid);
                 }
 
                 if (eventDesc.isValid()) {
-                    cachedDescriptions[guid] = eventDesc;
+                    vars.CachedDescriptions[guid] = eventDesc;
                 }
             }
             return eventDesc;
         }
 
 #if UNITY_PHYSICS_EXIST
-        public static void SetListenerLocation(GameObject gameObject, Rigidbody rigidBody, GameObject attenuationObject = null) {
-            SetListenerLocation(0, gameObject, rigidBody, attenuationObject);
+        public static void SetListenerLocation(OutputSystem output, GameObject gameObject, Rigidbody rigidBody, GameObject attenuationObject = null) {
+            SetListenerLocation(output, 0, gameObject, rigidBody, attenuationObject);
         }
 
-        public static void SetListenerLocation(int listenerIndex, GameObject gameObject, Rigidbody rigidBody, GameObject attenuationObject = null) {
+        public static void SetListenerLocation(OutputSystem output, int listenerIndex, GameObject gameObject, Rigidbody rigidBody, GameObject attenuationObject = null) {
             if (attenuationObject) {
-                Instance.studioSystemPC.setListenerAttributes(listenerIndex, RuntimeUtils.To3DAttributes(gameObject.transform, rigidBody), RuntimeUtils.ToFMODVector(attenuationObject.transform.position));
-                Instance.studioSystemVR.setListenerAttributes(listenerIndex, RuntimeUtils.To3DAttributes(gameObject.transform, rigidBody), RuntimeUtils.ToFMODVector(attenuationObject.transform.position));
+                OutputVars[output].StudioSystem.setListenerAttributes(listenerIndex, RuntimeUtils.To3DAttributes(gameObject.transform, rigidBody), RuntimeUtils.ToFMODVector(attenuationObject.transform.position));
             }
             else {
-                Instance.studioSystemPC.setListenerAttributes(listenerIndex, RuntimeUtils.To3DAttributes(gameObject.transform, rigidBody));
-                Instance.studioSystemVR.setListenerAttributes(listenerIndex, RuntimeUtils.To3DAttributes(gameObject.transform, rigidBody));
+                OutputVars[output].StudioSystem.setListenerAttributes(listenerIndex, RuntimeUtils.To3DAttributes(gameObject.transform, rigidBody));
             }
         }
 #endif
 
 #if UNITY_PHYSICS2D_EXIST
-        public static void SetListenerLocation(GameObject gameObject, Rigidbody2D rigidBody2D, GameObject attenuationObject = null) {
-            SetListenerLocation(0, gameObject, rigidBody2D, attenuationObject);
+        public static void SetListenerLocation(OutputSystem output, GameObject gameObject, Rigidbody2D rigidBody2D, GameObject attenuationObject = null) {
+            SetListenerLocation(output, 0, gameObject, rigidBody2D, attenuationObject);
         }
 
-        public static void SetListenerLocation(int listenerIndex, GameObject gameObject, Rigidbody2D rigidBody2D, GameObject attenuationObject = null) {
+        public static void SetListenerLocation(OutputSystem output, int listenerIndex, GameObject gameObject, Rigidbody2D rigidBody2D, GameObject attenuationObject = null) {
             if (attenuationObject) {
-                Instance.studioSystemPC.setListenerAttributes(listenerIndex, RuntimeUtils.To3DAttributes(gameObject.transform, rigidBody2D), RuntimeUtils.ToFMODVector(attenuationObject.transform.position));
-                Instance.studioSystemVR.setListenerAttributes(listenerIndex, RuntimeUtils.To3DAttributes(gameObject.transform, rigidBody2D), RuntimeUtils.ToFMODVector(attenuationObject.transform.position));
+                OutputVars[output].StudioSystem.setListenerAttributes(listenerIndex, RuntimeUtils.To3DAttributes(gameObject.transform, rigidBody2D), RuntimeUtils.ToFMODVector(attenuationObject.transform.position));
             }
             else {
-                Instance.studioSystemPC.setListenerAttributes(listenerIndex, RuntimeUtils.To3DAttributes(gameObject.transform, rigidBody2D));
-                Instance.studioSystemVR.setListenerAttributes(listenerIndex, RuntimeUtils.To3DAttributes(gameObject.transform, rigidBody2D));
+                OutputVars[output].StudioSystem.setListenerAttributes(listenerIndex, RuntimeUtils.To3DAttributes(gameObject.transform, rigidBody2D));
             }
         }
 #endif
 
-        public static void SetListenerLocation(GameObject gameObject, GameObject attenuationObject = null) {
-            SetListenerLocation(0, gameObject, attenuationObject);
+        public static void SetListenerLocation(OutputSystem output, GameObject gameObject, GameObject attenuationObject = null) {
+            SetListenerLocation(output, 0, gameObject, attenuationObject);
         }
 
-        public static void SetListenerLocation(int listenerIndex, GameObject gameObject, GameObject attenuationObject = null) {
+        public static void SetListenerLocation(OutputSystem output, int listenerIndex, GameObject gameObject, GameObject attenuationObject = null) {
             if (attenuationObject) {
-                Instance.studioSystemPC.setListenerAttributes(listenerIndex, RuntimeUtils.To3DAttributes(gameObject.transform), RuntimeUtils.ToFMODVector(attenuationObject.transform.position));
-                Instance.studioSystemVR.setListenerAttributes(listenerIndex, RuntimeUtils.To3DAttributes(gameObject.transform), RuntimeUtils.ToFMODVector(attenuationObject.transform.position));
+                OutputVars[output].StudioSystem.setListenerAttributes(listenerIndex, RuntimeUtils.To3DAttributes(gameObject.transform), RuntimeUtils.ToFMODVector(attenuationObject.transform.position));
             }
             else {
-                Instance.studioSystemPC.setListenerAttributes(listenerIndex, RuntimeUtils.To3DAttributes(gameObject.transform));
-                Instance.studioSystemVR.setListenerAttributes(listenerIndex, RuntimeUtils.To3DAttributes(gameObject.transform));
+                OutputVars[output].StudioSystem.setListenerAttributes(listenerIndex, RuntimeUtils.To3DAttributes(gameObject.transform));
             }
         }
 
-        public static FMOD.Studio.Bus GetBus(FMOD.Studio.System system, string path) {
-            if (system.getBus(path, out var bus) != FMOD.RESULT.OK) {
+        public static FMOD.Studio.Bus GetBus(OutputSystem output, string path) {
+            if (OutputVars[output].StudioSystem.getBus(path, out var bus) != FMOD.RESULT.OK) {
                 throw new BusNotFoundException(path);
             }
             return bus;
         }
 
-        public static FMOD.Studio.VCA GetVCA(FMOD.Studio.System system, string path) {
-            if (system.getVCA(path, out var vca) != FMOD.RESULT.OK) {
+        public static FMOD.Studio.VCA GetVCA(OutputSystem output, string path) {
+            if (OutputVars[output].StudioSystem.getVCA(path, out var vca) != FMOD.RESULT.OK) {
                 throw new VCANotFoundException(path);
             }
             return vca;
@@ -1242,11 +1252,10 @@ namespace FMODUnity {
 
         public static void PauseAllEvents(bool paused) {
             if (HaveMasterBanksLoaded) {
-                if (StudioSystemPC.getBus("bus:/", out var masterBus) == FMOD.RESULT.OK) {
-                    masterBus.setPaused(paused);
-                }
-                if (StudioSystemVR.getBus("bus:/", out masterBus) == FMOD.RESULT.OK) {
-                    masterBus.setPaused(paused);
+                foreach ((_, OutputVars vars) in OutputVars) {
+                    if (vars.StudioSystem.getBus("bus:/", out var masterBus) == FMOD.RESULT.OK) {
+                        masterBus.setPaused(paused);
+                    }
                 }
             }
         }
@@ -1259,26 +1268,23 @@ namespace FMODUnity {
 
         private static void ApplyMuteState() {
             if (HaveMasterBanksLoaded) {
-                if (StudioSystemPC.getBus("bus:/", out var masterBus) == FMOD.RESULT.OK) {
+                foreach ((_, OutputVars vars) in OutputVars) {
+                    if (vars.StudioSystem.getBus("bus:/", out var masterBus) == FMOD.RESULT.OK) {
 #if UNITY_EDITOR
-                    masterBus.setMute(Instance.isMuted || EditorUtility.audioMasterMute);
+                        masterBus.setMute(Instance.isMuted || EditorUtility.audioMasterMute);
 #else
-                    masterBus.setMute(Instance.isMuted);
+                        masterBus.setMute(Instance.isMuted);
 #endif
-                }
-                if (StudioSystemVR.getBus("bus:/", out masterBus) == FMOD.RESULT.OK) {
-#if UNITY_EDITOR
-                    masterBus.setMute(Instance.isMuted || EditorUtility.audioMasterMute);
-#else
-                    masterBus.setMute(Instance.isMuted);
-#endif
+                    }
                 }
             }
         }
 
         public static bool IsInitialized {
             get {
-                return instance != null && instance.studioSystemPC.isValid() && instance.studioSystemVR.isValid();
+                return instance != null
+                    && FMODUnity.OutputVars.PC.StudioSystem.isValid()
+                    && FMODUnity.OutputVars.VR.StudioSystem.isValid();
             }
         }
 
@@ -1292,14 +1298,14 @@ namespace FMODUnity {
             get {
                 var banks = Settings.Instance.MasterBanks;
                 foreach (var bank in banks) {
-                    if (!HasBankLoaded(Instance.loadedBanksPC, bank)) return false;
+                    if (!HasBankLoaded(OutputSystem.PC, bank) && !HasBankLoaded(OutputSystem.VR, bank)) return false;
                 }
                 return true;
             }
         }
 
-        public static bool HasBankLoaded(Dictionary<string, LoadedBank> loadedBanks, string loadedBank) {
-            return (loadedBanks.ContainsKey(loadedBank));
+        public static bool HasBankLoaded(OutputSystem output, string loadedBank) {
+            return (OutputVars[output].LoadedBanks.ContainsKey(loadedBank));
         }
 
 #if (UNITY_IOS || UNITY_TVOS) && !UNITY_EDITOR

@@ -2,74 +2,36 @@ using System.Collections.Generic;
 using FMODUnity;
 using UnityEngine;
 
+public enum TargetOutput {
+    PC, VR, Both
+}
+
 public enum Sound {
     Ping,
 }
 
-public enum TargetSystem {
-    PC,
-    VR
-}
-
 public class SoundManager : MonoBehaviour {
 
-    private Dictionary<Sound, string> PATHS = new() {
-        { Sound.Ping, "event:/UI/Ping" }
-    };
-    private Dictionary<TargetSystem, FMOD.Studio.System> STUDIOS;
+    private Dictionary<Sound, string> _paths;
 
-    private void Awake() {
-        STUDIOS = new() {
-            { TargetSystem.PC, RuntimeManager.StudioSystemPC },
-            { TargetSystem.VR, RuntimeManager.StudioSystemVR},
+    void Start() {
+        _paths = new() {
+            { Sound.Ping, "event:/UI/Ping" },
         };
+        
+        // bind systems to correct output <= TODO find correct driver id
+        OutputVars.PC.CoreSystem.setDriver(0);
+        OutputVars.VR.CoreSystem.setDriver(1);
     }
 
-    public void PlaySoundAt(TargetSystem system, Sound sound, Vector3 position) {
-        //RuntimeManager.PlayOneShot(PATHS[sound], position);
-
-        // create event instance and set properties
-        RuntimeManager.StudioSystemVR.getEvent(PATHS[sound], out var eventDescription);
-
-        Debug.Log("found event in vr system " + PATHS[sound] + " = " + eventDescription);
-
-        eventDescription.createInstance(RuntimeManager.StudioSystemVR, out var instance);
-
-
-        instance.set3DAttributes(RuntimeUtils.To3DAttributes(position));
-        RuntimeManager.instance.eventPositionWarnings.Add(instance);
-
-        // start and release immediately
-        instance.start();
-        instance.release();
-
-        Debug.Log("played sound " + sound);
-        
-        
-        
-        //RuntimeManager.PlayOneShot(PATHS[sound], position);
-
-        // create event instance and set properties
-        RuntimeManager.StudioSystemPC.getEvent(PATHS[sound], out eventDescription);
-
-        Debug.Log("found event in pc system " + PATHS[sound] + " = " + eventDescription);
-
-        eventDescription.createInstance(RuntimeManager.StudioSystemPC, out instance);
-
-
-        instance.set3DAttributes(RuntimeUtils.To3DAttributes(position));
-        RuntimeManager.instance.eventPositionWarnings.Add(instance);
-
-        // start and release immediately
-        instance.start();
-        instance.release();
-
-        Debug.Log("played sound " + sound + " to other device");
-    }
-
-    public void PlaySoundAt(TargetSystem system, Sound sound, GameObject target) {
-        //RuntimeManager.PlayOneShotAttached(PATHS[sound], target);
-        PlaySoundAt(system, sound, target.transform.position);
+    public void Play(Sound sound, Vector3 position, TargetOutput output) {
+        var path = _paths[sound];
+        if (output is TargetOutput.Both or TargetOutput.PC) {
+            RuntimeManager.PlayOneShot(OutputSystem.PC, path, position);
+        }
+        if (output is TargetOutput.Both or TargetOutput.VR) {
+            RuntimeManager.PlayOneShot(OutputSystem.VR, path, position);
+        }
     }
 
 }

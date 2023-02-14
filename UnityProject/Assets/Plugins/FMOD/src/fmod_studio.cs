@@ -6,6 +6,7 @@
 /* https://fmod.com/docs/2.02/api/studio-api.html                                           */
 /* ======================================================================================== */
 
+using FMODUnity;
 using System;
 using System.Text;
 using System.Runtime.InteropServices;
@@ -1137,9 +1138,9 @@ namespace FMOD.Studio
             return FMOD_Studio_EventDescription_HasSustainPoint(this.handle, out sustainPoint);
         }
 
-        public RESULT createInstance(FMOD.Studio.System studio, out EventInstance instance)
+        public RESULT createInstance(OutputSystem output, out EventInstance instance)
         {
-            instance.studio = studio;
+            instance.output = output;
             return FMOD_Studio_EventDescription_CreateInstance(this.handle, out instance.handle);
         }
 
@@ -1565,11 +1566,11 @@ namespace FMOD.Studio
 
         #region wrapperinternal
 
-        public FMOD.Studio.System studio;
+        public OutputSystem output;
         public IntPtr handle;
 
-        public EventInstance(FMOD.Studio.System studio, IntPtr ptr) {
-            this.studio = studio;
+        public EventInstance(OutputSystem output, IntPtr ptr) {
+            this.output = output;
             this.handle = ptr;
         }
         public bool hasHandle()          { return this.handle != IntPtr.Zero; }
