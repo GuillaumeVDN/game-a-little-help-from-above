@@ -70,13 +70,15 @@ namespace FMODUnity
             }
 
             listeners.Add(listener);
-            RuntimeManager.StudioSystem.setNumListeners(Mathf.Clamp(listeners.Count, 1, FMOD.CONSTANTS.MAX_LISTENERS));
+            RuntimeManager.StudioSystemPC.setNumListeners(Mathf.Clamp(listeners.Count, 1, FMOD.CONSTANTS.MAX_LISTENERS));
+            RuntimeManager.StudioSystemVR.setNumListeners(Mathf.Clamp(listeners.Count, 1, FMOD.CONSTANTS.MAX_LISTENERS));
         }
 
         private static void RemoveListener(StudioListener listener)
         {
             listeners.Remove(listener);
-            RuntimeManager.StudioSystem.setNumListeners(Mathf.Clamp(listeners.Count, 1, FMOD.CONSTANTS.MAX_LISTENERS));
+            RuntimeManager.StudioSystemPC.setNumListeners(Mathf.Clamp(listeners.Count, 1, FMOD.CONSTANTS.MAX_LISTENERS));
+            RuntimeManager.StudioSystemVR.setNumListeners(Mathf.Clamp(listeners.Count, 1, FMOD.CONSTANTS.MAX_LISTENERS));
         }
 
         private void OnEnable()

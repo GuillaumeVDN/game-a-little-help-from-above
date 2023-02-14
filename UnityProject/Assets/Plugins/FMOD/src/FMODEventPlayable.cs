@@ -71,7 +71,7 @@ namespace FMODUnity
             if (!CachedParameters && !EventReference.IsNull)
 #endif
             {
-                FMOD.Studio.EventDescription eventDescription = RuntimeManager.GetEventDescription(EventReference);
+                FMOD.Studio.EventDescription eventDescription = RuntimeManager.GetEventDescription(RuntimeManager.StudioSystemPC, EventReference);
 
                 for (int i = 0; i < Parameters.Length; i++)
                 {
@@ -198,7 +198,7 @@ namespace FMODUnity
         {
             if (!EventReference.IsNull)
             {
-                eventInstance = RuntimeManager.CreateInstance(EventReference);
+                eventInstance = RuntimeManager.CreateInstance(RuntimeManager.StudioSystemPC, EventReference);
 
                 // Only attach to object if the game is actually playing, not auditioning.
                 if (Application.isPlaying && TrackTargetObject)
@@ -330,7 +330,7 @@ namespace FMODUnity
                 {
                     eventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
                     eventInstance.release();
-                    RuntimeManager.StudioSystem.update();
+                    eventInstance.studio.update();
                 }
             }
             else

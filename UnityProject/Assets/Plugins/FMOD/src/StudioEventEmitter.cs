@@ -157,7 +157,7 @@ namespace FMODUnity
 
         private void Lookup()
         {
-            eventDescription = RuntimeManager.GetEventDescription(EventReference);
+            eventDescription = RuntimeManager.GetEventDescription(RuntimeManager.StudioSystemPC, EventReference);
 
             if (eventDescription.isValid())
             {
@@ -232,7 +232,7 @@ namespace FMODUnity
 
             if (!instance.isValid())
             {
-                eventDescription.createInstance(out instance);
+                eventDescription.createInstance(RuntimeManager.StudioSystemPC, out instance);
 
                 // Only want to update if we need to set 3D attributes
                 if (is3D)
