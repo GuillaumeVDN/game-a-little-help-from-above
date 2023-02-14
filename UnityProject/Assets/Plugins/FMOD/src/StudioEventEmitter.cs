@@ -6,8 +6,9 @@ using UnityEngine;
 namespace FMODUnity
 {
     [AddComponentMenu("FMOD Studio/FMOD Studio Event Emitter")]
-    public class StudioEventEmitter : EventHandler
-    {
+    public class StudioEventEmitter : EventHandler {
+
+        public OutputSystem OutputSystem;
         public EventReference EventReference;
 
         [Obsolete("Use the EventReference field instead")]
@@ -86,7 +87,7 @@ namespace FMODUnity
         private void UpdatePlayingStatus(bool force = false)
         {
             // If at least one listener is within the max distance, ensure an event instance is playing
-            bool playInstance = StudioListener.DistanceSquaredToNearestListener(transform.position) <= (MaxDistance * MaxDistance);
+            bool playInstance = StudioListener.DistanceSquaredToNearestListener(OutputSystem, transform.position) <= (MaxDistance * MaxDistance);
 
             if (force || playInstance != IsPlaying())
             {
@@ -157,7 +158,7 @@ namespace FMODUnity
 
         private void Lookup()
         {
-            eventDescription = RuntimeManager.GetEventDescription(RuntimeManager.StudioSystemPC, EventReference);
+            eventDescription = RuntimeManager.GetEventDescription(OutputSystem, EventReference);
 
             if (eventDescription.isValid())
             {
@@ -232,7 +233,7 @@ namespace FMODUnity
 
             if (!instance.isValid())
             {
-                eventDescription.createInstance(RuntimeManager.StudioSystemPC, out instance);
+                eventDescription.createInstance(OutputSystem, out instance);
 
                 // Only want to update if we need to set 3D attributes
                 if (is3D)

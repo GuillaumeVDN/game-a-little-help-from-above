@@ -1,4 +1,3 @@
-using FMODUnity;
 using UnityEngine;
 using Valve.VR.InteractionSystem;
 
@@ -14,7 +13,7 @@ public class PlayerPCPing : MonoBehaviour {
     private float _currentTime = 0f;
 
     void Start() {
-        FindObjectOfType<SoundManager>().Play(Sound.Ping, transform.position, Output.Both);
+        FindObjectOfType<SoundManager>().Play(Sound.Ping, transform.position, TargetOutput.Both);
     }
 
     void Update() {

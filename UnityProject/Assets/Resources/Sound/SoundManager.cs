@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using FMODUnity;
 using UnityEngine;
 
-public enum Output {
+public enum TargetOutput {
     PC, VR, Both
 }
 
@@ -12,23 +12,25 @@ public enum Sound {
 
 public class SoundManager : MonoBehaviour {
 
-    private Dictionary<Output, FMOD.Studio.System[]> _studios;
     private Dictionary<Sound, string> _paths;
 
     void Start() {
-        _studios = new() {
-            { Output.PC, new [] { RuntimeManager.StudioSystemPC } },
-            { Output.VR, new [] { RuntimeManager.StudioSystemVR } },
-            { Output.Both, new [] { RuntimeManager.StudioSystemPC, RuntimeManager.StudioSystemVR } }
-        };
         _paths = new() {
             { Sound.Ping, "event:/UI/Ping" },
         };
+        
+        // bind systems to correct output <= TODO find correct driver id
+        OutputVars.PC.CoreSystem.setDriver(0);
+        OutputVars.VR.CoreSystem.setDriver(1);
     }
 
-    public void Play(Sound sound, Vector3 position, Output output) {
-        foreach (var studio in _studios[output]) {
-            RuntimeManager.PlayOneShot(studio, _paths[sound], position);
+    public void Play(Sound sound, Vector3 position, TargetOutput output) {
+        var path = _paths[sound];
+        if (output is TargetOutput.Both or TargetOutput.PC) {
+            RuntimeManager.PlayOneShot(OutputSystem.PC, path, position);
+        }
+        if (output is TargetOutput.Both or TargetOutput.VR) {
+            RuntimeManager.PlayOneShot(OutputSystem.VR, path, position);
         }
     }
 

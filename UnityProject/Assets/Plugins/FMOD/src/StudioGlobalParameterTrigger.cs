@@ -7,6 +7,8 @@ namespace FMODUnity
     [AddComponentMenu("FMOD Studio/FMOD Studio Global Parameter Trigger")]
     public class StudioGlobalParameterTrigger: EventHandler
     {
+        public OutputSystem OutputSystem;
+        
         [ParamRef]
         [FormerlySerializedAs("parameter")]
         public string Parameter;
@@ -21,7 +23,7 @@ namespace FMODUnity
 
         private FMOD.RESULT Lookup()
         {
-            FMOD.RESULT result = RuntimeManager.StudioSystemPC.getParameterDescriptionByName(Parameter, out parameterDescription);
+            FMOD.RESULT result = RuntimeManager.OutputVars[OutputSystem].StudioSystem.getParameterDescriptionByName(Parameter, out parameterDescription);
             return result;
         }
 
@@ -45,7 +47,7 @@ namespace FMODUnity
         {
             if (!string.IsNullOrEmpty(Parameter))
             {
-                FMOD.RESULT result = RuntimeManager.StudioSystemPC.setParameterByID(parameterDescription.id, Value);
+                FMOD.RESULT result = RuntimeManager.OutputVars[OutputSystem].StudioSystem.setParameterByID(parameterDescription.id, Value);
                 if (result != FMOD.RESULT.OK)
                 {
                     RuntimeUtils.DebugLogError(string.Format(("[FMOD] StudioGlobalParameterTrigger failed to set parameter {0} : result = {1}"), Parameter, result));
