@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 954567969298033472, guid: 68b1fc709528d9e43aa29574f58aaafd, type: 3}
+      propertyPath: onPickUp.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2698749179109965976, guid: 68b1fc709528d9e43aa29574f58aaafd, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -64,10 +68,33 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: bceb6c829c5e92b4fbeaa270c5c11041, type: 2}
-    m_RemovedComponents:
-    - {fileID: 954567969298033472, guid: 68b1fc709528d9e43aa29574f58aaafd, type: 3}
-    - {fileID: 8969718053056443400, guid: 68b1fc709528d9e43aa29574f58aaafd, type: 3}
+    - target: {fileID: 8969718053056443400, guid: 68b1fc709528d9e43aa29574f58aaafd, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3330467694390172194, guid: 68b1fc709528d9e43aa29574f58aaafd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7945962229908862053}
   m_SourcePrefab: {fileID: 100100000, guid: 68b1fc709528d9e43aa29574f58aaafd, type: 3}
+--- !u!1 &2750117058834708205 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3330467694390172194, guid: 68b1fc709528d9e43aa29574f58aaafd, type: 3}
+  m_PrefabInstance: {fileID: 581617857421372623}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7945962229908862053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2750117058834708205}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5a1be5da1c87864582d778e52de4e9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  onlyIgnoreHand: {fileID: 0}
