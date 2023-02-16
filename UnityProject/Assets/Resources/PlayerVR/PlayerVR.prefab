@@ -1134,6 +1134,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Hand: {fileID: 11450312}
+  LetGoLayerMask:
+    serializedVersion: 2
+    m_Bits: 768
 --- !u!1 &160596
 GameObject:
   m_ObjectHideFlags: 0
@@ -1334,6 +1337,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Hand: {fileID: 11401046}
+  LetGoLayerMask:
+    serializedVersion: 2
+    m_Bits: 768
 --- !u!1 &165334
 GameObject:
   m_ObjectHideFlags: 0
