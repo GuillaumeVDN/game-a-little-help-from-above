@@ -7,10 +7,13 @@ public class VRSpawner : MonoBehaviour {
     [SerializeField] private GameObject PlayerVRPrefab;
 
     void Start() {
-        
+
         // spawn playerVR if not there, else teleport him to spawn point
-        var playerVR = GameObject.Find("PlayerVR").transform;
-        var camera = GameObject.Find("VRCamera").transform;
+        var playerVR = GameObject.Find("PlayerVR")?.transform;
+        var camera = GameObject.Find("VRCamera")?.transform;
+
+        if (playerVR is null || camera is null)
+            return;
 
         // teleport player
         var cameraPos = camera.position;
