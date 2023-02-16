@@ -180,7 +180,14 @@ MonoBehaviour:
   EffectsOnExit:
     Effects: []
     Sequential: 0
+  CancelOnEnter: 1
   CancelOnExit: 1
+  SoundToPlayEnter:
+    Sound: 2
+    Output: 2
+  SoundToPlayExit:
+    Sound: 3
+    Output: 2
 --- !u!1 &6568784048362804894 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6582541446099607143, guid: 5355b4c18ae99014db11c8a8b0d70d65, type: 3}

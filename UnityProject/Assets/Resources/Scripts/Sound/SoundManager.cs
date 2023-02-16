@@ -3,11 +3,11 @@ using FMODUnity;
 using UnityEngine;
 
 public enum TargetOutput {
-    PC, VR, Both
+    PC, VR, Both,
 }
 
 public enum Sound {
-    Ping,
+    None, Ping, PressurePlateDown, PressurePlateUp,
 }
 
 public class SoundManager : MonoBehaviour {
@@ -17,6 +17,8 @@ public class SoundManager : MonoBehaviour {
     void Start() {
         _paths = new() {
             { Sound.Ping, "event:/UI/Ping" },
+            { Sound.PressurePlateDown, "event:/UI/PressurePlateDown" },
+            { Sound.PressurePlateUp, "event:/UI/PressurePlateUp" },
         };
         
         // bind systems to correct output <= TODO find correct driver id
@@ -25,13 +27,14 @@ public class SoundManager : MonoBehaviour {
     }
 
     public void Play(Sound sound, Vector3 position, TargetOutput output) {
+        if (sound == Sound.None)
+            return;
+        
         var path = _paths[sound];
-        if (output is TargetOutput.Both or TargetOutput.PC) {
+        if (output is TargetOutput.Both or TargetOutput.PC)
             RuntimeManager.PlayOneShot(OutputSystem.PC, path, position);
-        }
-        if (output is TargetOutput.Both or TargetOutput.VR) {
+        if (output is TargetOutput.Both or TargetOutput.VR)
             RuntimeManager.PlayOneShot(OutputSystem.VR, path, position);
-        }
     }
 
 }

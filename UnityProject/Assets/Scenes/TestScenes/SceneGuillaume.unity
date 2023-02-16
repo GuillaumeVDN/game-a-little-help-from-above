@@ -674,7 +674,10 @@ MonoBehaviour:
   TargetObject: {fileID: 546759520}
   PositionAdd: {x: 0, y: 0, z: 0}
   RotationAdd: {x: 0, y: 10, z: 0}
-  PingTime: 3
+  HighlightTime: 3
+  SoundToPlay:
+    Sound: 0
+    Output: 0
 --- !u!1 &227334822
 GameObject:
   m_ObjectHideFlags: 0
@@ -3258,7 +3261,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8466382414503706668, guid: 10965fde9cf8074428e59a8ea518aeb3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.74
+      value: -1.8000001
       objectReference: {fileID: 0}
     - target: {fileID: 8466382414503706668, guid: 10965fde9cf8074428e59a8ea518aeb3, type: 3}
       propertyPath: m_LocalPosition.y

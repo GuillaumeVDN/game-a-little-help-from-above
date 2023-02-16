@@ -13,7 +13,7 @@ public class TriggerPressurePlate : MonoBehaviour {
     
     [SerializeField] private bool CancelOnEnter = true;
     [SerializeField] private bool CancelOnExit = true;
-    
+
     [SerializeField] private SoundToPlay SoundToPlayEnter;
     [SerializeField] private SoundToPlay SoundToPlayExit;
 

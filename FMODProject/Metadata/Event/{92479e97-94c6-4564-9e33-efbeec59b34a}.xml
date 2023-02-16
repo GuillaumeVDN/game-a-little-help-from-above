@@ -78,7 +78,7 @@ Recordings by David at Track Time Audio.</value>
 	<object class="MarkerTrack" id="{fd57869f-42f6-44a1-b4e8-10ddaaf5d135}" />
 	<object class="GroupTrack" id="{54401f12-69d3-42aa-9ac6-68d6710a1849}">
 		<relationship name="modules">
-			<destination>{ba12f4d3-3c15-42ca-b2a9-af3a888f6060}</destination>
+			<destination>{2584da74-18b2-4674-b754-0a4c1f3b09f2}</destination>
 		</relationship>
 		<relationship name="mixerGroup">
 			<destination>{4fd1c63b-08aa-4cf5-bdaa-64bd803b7d12}</destination>
@@ -86,7 +86,7 @@ Recordings by David at Track Time Audio.</value>
 	</object>
 	<object class="Timeline" id="{23ec186f-0a2d-4de9-b271-99a2fb18e50d}">
 		<relationship name="modules">
-			<destination>{ba12f4d3-3c15-42ca-b2a9-af3a888f6060}</destination>
+			<destination>{2584da74-18b2-4674-b754-0a4c1f3b09f2}</destination>
 		</relationship>
 	</object>
 	<object class="ParameterProxy" id="{09cd3aed-e06a-4a22-895b-a307b62245d5}">
@@ -121,20 +121,17 @@ Recordings by David at Track Time Audio.</value>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{913bf796-cdbf-422b-95a3-09ffbc272dfe}" />
-	<object class="SingleSound" id="{ba12f4d3-3c15-42ca-b2a9-af3a888f6060}">
+	<object class="SingleSound" id="{2584da74-18b2-4674-b754-0a4c1f3b09f2}">
 		<property name="length">
-			<value>0.91754199999999997</value>
-		</property>
-		<property name="voiceStealing">
-			<value>3</value>
+			<value>0.60000000000000009</value>
 		</property>
 		<relationship name="audioFile">
-			<destination>{ebd26610-c9bf-4a6b-9bff-328512f54359}</destination>
+			<destination>{2f16ecdc-a04a-4f2b-8423-4a5886fae76d}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{4fd1c63b-08aa-4cf5-bdaa-64bd803b7d12}">
 		<property name="name">
-			<value>Okay</value>
+			<value>Ping</value>
 		</property>
 		<relationship name="effectChain">
 			<destination>{9ab20f29-6434-4fca-b99b-e519b2d70b30}</destination>
