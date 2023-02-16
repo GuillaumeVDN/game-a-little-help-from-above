@@ -25,6 +25,8 @@ public class VRHandHoldUpdate : MonoBehaviour {
             _heldObject.layer = _layerIntangible;
             if (LetGoLayerMask == (LetGoLayerMask | (1 << _objectLayer))) {
                 Hand.DetachObject(_heldObject);
+                _heldObject.layer = _objectLayer; 
+                _heldObject = null;
             }
         }
         if (Hand.IsGrabEnding(_heldObject)) {
