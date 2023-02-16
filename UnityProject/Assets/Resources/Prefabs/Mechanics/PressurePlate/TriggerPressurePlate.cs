@@ -11,6 +11,7 @@ public class TriggerPressurePlate : MonoBehaviour {
     [SerializeField] private EffectList EffectsOnStay;
     [SerializeField] private EffectList EffectsOnExit;
     
+    [SerializeField] private bool CancelOnEnter = true;
     [SerializeField] private bool CancelOnExit = true;
     
     [SerializeField] private SoundToPlay SoundToPlayEnter;
@@ -28,6 +29,10 @@ public class TriggerPressurePlate : MonoBehaviour {
     void OnTriggerEnter(Collider other) {
         _objects.Add(other.gameObject);
         if (_objects.Count == 1) {  // only when first object enters
+            if (CancelOnEnter) {
+                EffectsOnStay?.CancelActive();
+                EffectsOnExit?.CancelActive();
+            }
             EffectsOnEnter?.Apply();
             SoundToPlayEnter?.Play(_press);
             StopAllCoroutines();
