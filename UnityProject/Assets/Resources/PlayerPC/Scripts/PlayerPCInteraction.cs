@@ -5,7 +5,7 @@ using UnityEngine.UI;
 using UnityEngine.UIElements.Experimental;
 using Valve.VR.InteractionSystem;
 
-//deals with all PC interactions:
+// deals with all PC interactions:
 //  - pinging locations or objects
 //  - pressing buttons
 //  - picking up objects
@@ -33,21 +33,22 @@ public class PlayerPCInteraction : MonoBehaviour {
     [SerializeField] private LayerMask PickUpMasks;
     [SerializeField] private Transform PickUpPoint;
 
-    private Transform _pickedUpObject;
+    private GameObject _pickedUpObject;
     private Transform _originalParent;
     private Transform _originalPickUpPoint;
     private int _originalLayer;
+    private bool _originalIsIgnoreHovering;
     private int _layerIntangible;
 
     [Header("Button press")] 
     [SerializeField] private LayerMask ButtonMask;
     
     void Start() {
-        //pick up stuff
+        // pick up stuff
         _originalPickUpPoint = PickUpPoint;
         _layerIntangible = LayerMask.NameToLayer("Intangible");
         
-        //ping stuff
+        // ping stuff
         _camera = GetComponent<Camera>();
     }
 
@@ -100,7 +101,7 @@ public class PlayerPCInteraction : MonoBehaviour {
         }
     }
     
-    //ping methods
+    // ping methods
     private void Ping(RaycastHit pingLocation) {
         if (pingLocation.collider) {
             // remove existing ping and highlight if interactable
@@ -154,7 +155,7 @@ public class PlayerPCInteraction : MonoBehaviour {
         }
     }
 
-    //pick up methods
+    // pick up methods
     private void PickUp(RaycastHit pickUpLocation) {
         if (_pickedUpObject == null && pickUpLocation.collider && pickUpLocation.collider.gameObject.GetComponent<PCGrabbable>() && Vector3.Distance(pickUpLocation.transform.position, PlayerPC.transform.position) < InteractDistance) {
             PickupObject(pickUpLocation.collider.gameObject);
@@ -164,14 +165,29 @@ public class PlayerPCInteraction : MonoBehaviour {
     }
     
     private void PickupObject(GameObject obj) {
-        _pickedUpObject = obj.transform;
-        _originalParent = _pickedUpObject.parent;
-        _originalLayer = _pickedUpObject.gameObject.layer;
-
-        _pickedUpObject.gameObject.layer = _layerIntangible;
-        _pickedUpObject.SetParent(PickUpPoint);
-        _pickedUpObject.position = PickUpPoint.position;
-        _pickedUpObject.GetComponent<Rigidbody>().isKinematic = true;
+        var transform = obj.transform;
+        _pickedUpObject = obj;
+        
+        // position and velocity
+        transform.position = PickUpPoint.position;
+        if (obj.GetComponent<Rigidbody>() is { } rb) {
+            rb.isKinematic = true;
+            rb.velocity = new();
+        }
+        
+        // parent
+        _originalParent = transform.parent;
+        transform.SetParent(PickUpPoint);
+        
+        // layer
+        _originalLayer = obj.layer;
+        obj.layer = _layerIntangible;
+        
+        // ignore hovering to prevent VR from grabbing it
+        _originalIsIgnoreHovering = obj.GetComponent<IgnoreHovering>();
+        if (!_originalIsIgnoreHovering) {
+            obj.AddComponent<IgnoreHovering>();
+        }
     }
 
     public Transform ReleaseObject() {
@@ -180,19 +196,31 @@ public class PlayerPCInteraction : MonoBehaviour {
         }
 
         var obj = _pickedUpObject;
+        var transform = obj.transform;
         _pickedUpObject = null;
 
-        var rb = obj.GetComponent<Rigidbody>();
+        // layer
         obj.gameObject.layer = _originalLayer;
-        obj.SetParent(_originalParent);
-        rb.isKinematic = false;
-        rb.velocity = new();
-
+        
+        // parent
+        transform.SetParent(_originalParent);
+        
+        // position and velocity
         PickUpPoint.position = _originalPickUpPoint.position;
-        return obj;
+        if (obj.GetComponent<Rigidbody>() is { } rb) {
+            rb.isKinematic = false;
+            rb.velocity = new();
+        }
+        
+        // remove ignore hovering
+        if (!_originalIsIgnoreHovering) {
+            Destroy(obj.GetComponent<IgnoreHovering>());
+        }
+        
+        return transform;
     }
     
-    //press button methods
+    // press button methods
     private void PressButton(RaycastHit buttonLocation) {
         if (buttonLocation.collider && buttonLocation.collider.gameObject.GetComponent<ButtonPC>() && Vector3.Distance(buttonLocation.transform.position, PlayerPC.transform.position) < InteractDistance) {
             buttonLocation.collider.gameObject.GetComponent<ButtonPC>().PressButton();
