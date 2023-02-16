@@ -5,7 +5,9 @@ public class EffectSetObjectColorAndLayer : AbstractEffect {
     [SerializeField] private GameObject TargetObject;
     [SerializeField] private Material Material;
     [SerializeField] private string LayerName;
-    [SerializeField] private float PingTime = 3f;
+    
+    [SerializeField] private float HighlightTime = 3f;
+    [SerializeField] private SoundToPlay SoundToPlay;
 
     private int _layer;
 
@@ -15,21 +17,18 @@ public class EffectSetObjectColorAndLayer : AbstractEffect {
 
     public override void Apply(DoneCallback callback = null) {
         ApplyRec(TargetObject);
-        if (TargetObject.GetComponent<Outline>()) {
-            StartCoroutine(TargetObject.GetComponent<Outline>().Highlight(PingTime));
-        }
+
+        HighlightObject(TargetObject, HighlightTime);
+        SoundToPlay?.Play(TargetObject);
+
         callback?.Invoke(Result.Empty);
     }
 
     private void ApplyRec(GameObject obj) {
-        var renderer = obj.GetComponent<Renderer>();
-        if (renderer) {
-            renderer.material = Material;
-        }
-        if (_layer != -1) {
+        if (obj.GetComponent<Renderer>() is {} r)
+            r.material = Material;
+        if (_layer != -1)
             obj.layer = _layer;
-        }
-
         foreach (Transform child in obj.transform) {
             ApplyRec(child.gameObject);
         }

@@ -4,28 +4,24 @@ using Valve.VR.InteractionSystem;
 public class EffectTransformSetObject : AbstractEffect {
 
     [SerializeField] private Transform TargetObject;
-    [SerializeField] private float PingTime = 3;
 
-    [Header("Position")]
     [SerializeField] private bool SetPosition;
     [SerializeField] private Vector3 TargetPosition;
-
-    [Header("Rotation")]
     [SerializeField] private bool SetRotation;
     [SerializeField] private Vector3 TargetRotation;
+    
+    [SerializeField] private float HighlightTime = 3f;
+    [SerializeField] private SoundToPlay SoundToPlay;
 
     public override void Apply(DoneCallback callback = null) {
-        if (SetPosition) {
+        if (SetPosition)
             TargetObject.localPosition = TargetPosition;
-        }
-        if (SetRotation) {
+        if (SetRotation)
             TargetObject.localRotation = Quaternion.Euler(TargetRotation.x, TargetRotation.y, TargetRotation.z);
-        }
-        if (TargetObject.GetComponent<Interactable>()) {
-            StartCoroutine(TargetObject.GetComponent<Interactable>().Highlight(PingTime));
-        } else if (TargetObject.GetComponent<Outline>()) {
-            StartCoroutine(TargetObject.GetComponent<Outline>().Highlight(PingTime));
-        }
+        
+        HighlightObject(TargetObject, HighlightTime);
+        SoundToPlay?.Play(TargetObject);
+        
         callback?.Invoke(Result.Empty);
     }
 

@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using Valve.VR.InteractionSystem;
 
 public class EffectTransformFromToObject : AbstractEffect {
 
@@ -18,6 +19,10 @@ public class EffectTransformFromToObject : AbstractEffect {
     [SerializeField] private bool UseObjectStartRotation;
     [SerializeField] private Vector3 LocalRotationStart;
     [SerializeField] private Vector3 LocalRotationEnd;
+    
+    [Header("Visuals")]
+    [SerializeField] private SoundToPlay SoundToPlayStart;
+    [SerializeField] private SoundToPlay SoundToPlayEnd;
 
     private bool _running = false;
     private Collider[] _targetObjectColliders;
@@ -41,7 +46,7 @@ public class EffectTransformFromToObject : AbstractEffect {
 
         // calculate step
         float target = 0f;
-        var step = 0f;
+        float step = 0f;
         if (TransformPosition) {
             target = (endPos - startPos).magnitude;
             step = ((endPos - startPos).normalized * Speed).magnitude;
@@ -51,17 +56,19 @@ public class EffectTransformFromToObject : AbstractEffect {
         }
         step = Mathf.Clamp(step, 0f, target);
 
-        // highlight object
-        Outline objectOutline = TargetObject.GetComponent<Outline>();
-        if (objectOutline) objectOutline.enabled = true; 
+        // visuals
+        var outline = TargetObject.GetComponent<Outline>();
+        if (outline)
+            outline.enabled = true;
+        SoundToPlayStart?.Play(TargetObject);
         
         // move
-        for (var curr = 0f; curr < target;) {
+        for (float curr = 0f; curr < target;) {
             if (!IsColliding()) {
-                var stepTime = step * Time.deltaTime;
+                float stepTime = step * Time.deltaTime;
 
                 // move once to current step
-                var t = curr / target;
+                float t = curr / target;
                 if (TransformPosition) TargetObject.localPosition = Vector3.Lerp(startPos, endPos, t);
                 if (TransformRotation) TargetObject.localRotation = Quaternion.Lerp(startRot, endRot, t);
 
@@ -80,7 +87,9 @@ public class EffectTransformFromToObject : AbstractEffect {
         }
         
         // stop highlight
-        if (objectOutline) objectOutline.enabled = false;
+        if (outline)
+            outline.enabled = true;
+        SoundToPlayEnd?.Play(TargetObject);
 
         // force end position and rotation
         if (TransformPosition) TargetObject.localPosition = endPos;
@@ -94,10 +103,9 @@ public class EffectTransformFromToObject : AbstractEffect {
     public override void CancelActive() {
         if (!_running) return;
         _running = false;
-        
-        // stop highlight
-        Outline objectOutline = TargetObject.GetComponent<Outline>();
-        if (objectOutline) objectOutline.enabled = false;
+
+        if (TargetObject.GetComponent<Outline>() is {} o)
+            o.enabled = false;
 
         StopAllCoroutines();
     }
@@ -107,10 +115,9 @@ public class EffectTransformFromToObject : AbstractEffect {
             return false;
         }
         foreach (var collider in _targetObjectColliders) {
-            if (collider is BoxCollider) {
-                var box = collider as BoxCollider;
+            if (collider is BoxCollider box) {
                 var overlap = Physics.OverlapBox(box.transform.position, box.bounds.extents, box.transform.rotation, PauseIfCollideMask);
-                if (overlap.Length != 0 && overlap[0].gameObject != TargetObject) {
+                if (overlap.Length != 0 && overlap[0].gameObject != TargetObject.gameObject) {
                     return true;
                 }
             }
