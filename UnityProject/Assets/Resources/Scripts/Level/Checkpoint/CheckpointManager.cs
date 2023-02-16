@@ -17,9 +17,8 @@ public class CheckpointManager : MonoBehaviour {
         // set correct checkpoint
         if (checkpoint.Type == CheckpointType.PUZZLE) {
             CurrentCheckpointPuzzle = checkpoint;
-        } else if (checkpoint.Type == CheckpointType.PLATFORM) {
-            CurrentCheckpointPlatform = checkpoint;
         }
+        CurrentCheckpointPlatform = checkpoint;
 
         // remove objects if needed
         foreach (var obj in checkpoint.RemoveObjectsOnActivate) {
@@ -63,9 +62,9 @@ public class CheckpointManager : MonoBehaviour {
 
         // teleport objects back to their initial position
         if (restriction == CheckpointType.PUZZLE) {
-            var datas = FindObjectsOfType<ObjectCheckpointData>();
-            foreach (var data in datas) {
-                data.ResetPositionAndRotation();
+            var data = FindObjectsOfType<ObjectCheckpointData>();
+            foreach (var d in data) {
+                d.ResetPositionAndRotation();
             }
         }
     }
