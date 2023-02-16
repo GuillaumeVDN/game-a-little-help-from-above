@@ -1,14 +1,13 @@
 using System.Collections;
-using System.Linq;
 using UnityEngine;
 
 public class ButtonPC : MonoBehaviour {
 
     [SerializeField] private float ButtonXMax = 0f;
     [SerializeField] private float ButtonXMin = -0.01f;
-    
     [SerializeField] private EffectList PressEffects;
     [SerializeField] private bool AllowPressBeforeEffectsEnd = false;
+    [SerializeField] private SoundToPlay SoundToPlay;
 
     private Transform _button;
     private float _buttonAnimateStep;
@@ -23,6 +22,7 @@ public class ButtonPC : MonoBehaviour {
     public void PressButton() {
         if ((!_active || AllowPressBeforeEffectsEnd)) {
             PressEffects.CancelActive();
+            
             _active = true;
             _mustAnimateDownAtEffectsCallback = false;
             PressEffects.Apply(_ => {
@@ -35,6 +35,7 @@ public class ButtonPC : MonoBehaviour {
 
             StopAllCoroutines();
             StartCoroutine(AnimateButtonDown());
+            SoundToPlay?.Play(_button);
         }
     }
     

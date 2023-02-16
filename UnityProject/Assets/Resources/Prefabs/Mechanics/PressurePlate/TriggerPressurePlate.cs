@@ -4,15 +4,17 @@ using UnityEngine;
 
 public class TriggerPressurePlate : MonoBehaviour {
 
-    //[Header("Plate")]
     [SerializeField] private float PressYMin = 0f;
     [SerializeField] private float PressYMax = 0.0065f;
 
-    //[Header("Effects")]
     [SerializeField] private EffectList EffectsOnEnter;
     [SerializeField] private EffectList EffectsOnStay;
     [SerializeField] private EffectList EffectsOnExit;
+    
     [SerializeField] private bool CancelOnExit = true;
+    
+    [SerializeField] private SoundToPlay SoundToPlayEnter;
+    [SerializeField] private SoundToPlay SoundToPlayExit;
 
     private Transform _press;
     private List<GameObject> _objects = new();
@@ -27,6 +29,7 @@ public class TriggerPressurePlate : MonoBehaviour {
         _objects.Add(other.gameObject);
         if (_objects.Count == 1) {  // only when first object enters
             EffectsOnEnter?.Apply();
+            SoundToPlayEnter?.Play(_press);
             StopAllCoroutines();
             StartCoroutine(AnimatePressDown());
         }
@@ -46,6 +49,7 @@ public class TriggerPressurePlate : MonoBehaviour {
                 EffectsOnStay?.CancelActive();
             }
             EffectsOnExit?.Apply();
+            SoundToPlayExit?.Play(_press);
             StopAllCoroutines();
             StartCoroutine(AnimatePressUp());
         }
