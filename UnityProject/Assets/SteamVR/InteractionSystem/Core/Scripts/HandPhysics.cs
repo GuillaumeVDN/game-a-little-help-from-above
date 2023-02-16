@@ -91,6 +91,7 @@ namespace Valve.VR.InteractionSystem
         private void UpdatePositions()
         {
             // disable collisions when holding something
+            /*
             if (hand.currentAttachedObject != null)
             {
                 collisionsEnabled = false;
@@ -109,6 +110,7 @@ namespace Valve.VR.InteractionSystem
                     }
                 }
             }
+            */
 
             handCollider.SetCollisionDetectionEnabled(collisionsEnabled);
 
