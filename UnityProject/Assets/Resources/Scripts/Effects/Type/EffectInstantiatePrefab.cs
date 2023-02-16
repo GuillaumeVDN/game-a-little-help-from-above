@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EffectInstanciatePrefab : AbstractEffect {
+public class EffectInstantiatePrefab : AbstractEffect {
 
     [SerializeField] private GameObject Prefab;
     [SerializeField] private Vector3 Position;
