@@ -1,12 +1,18 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Valve.VR;
 using Valve.VR.InteractionSystem;
 
 public class Exiter : MonoBehaviour {
-
-    [SerializeField] private string NextSceneName;
+    
     [SerializeField] private SoundToPlay ExitSound;
+
+    private LevelManager _levelManager;
+
+    private void Start() {
+        _levelManager = GameObject.Find("GameScripts").GetComponent<LevelManager>();
+    }
 
     void OnCollisionEnter(Collision collision) {
         if (collision.collider.gameObject.name == "PlayerPC") {
@@ -20,12 +26,16 @@ public class Exiter : MonoBehaviour {
         foreach(Throwable throwable in throwables) {
             Destroy(throwable.gameObject);
         }
-
-        Debug.Log("Done! Loading scene: " + NextSceneName);
+        
         //SceneManager.LoadSceneAsync(NextSceneName);
-        SteamVR_LoadLevel.Begin(NextSceneName);
-
+        
+        // play win sound
         ExitSound?.Play(transform);
+        
+        // load next level
+        _levelManager.MoveToNextLevel();
+
+        
     }
 
 }
