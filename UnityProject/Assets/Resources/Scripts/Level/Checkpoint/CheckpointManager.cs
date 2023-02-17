@@ -19,13 +19,12 @@ public class CheckpointManager : MonoBehaviour {
 
     public void SetCurrentCheckpoint(CheckpointData checkpoint) => SetCurrentCheckpoint(checkpoint, false);
     public void SetCurrentCheckpoint(CheckpointData checkpoint, bool isInitial) {
-        // don't set checkpoint 
-        if (checkpoint.Type == CheckpointType.PUZZLE && !_calledPuzzleCheckpoints.Add(checkpoint))
-            return;
+        bool knownPuzzleCheckpoint = !_calledPuzzleCheckpoints.Add(checkpoint);
         
-        // set correct checkpoint
-        if (checkpoint.Type == CheckpointType.PUZZLE)
+        // mark as active checkpoint(s)
+        if (checkpoint.Type == CheckpointType.PUZZLE && !knownPuzzleCheckpoint) {
             CurrentCheckpointPuzzle = checkpoint;
+        }
         CurrentCheckpointPlatform = checkpoint;
 
         // remove objects if needed, enable/disable scripts, and apply effects
@@ -38,7 +37,7 @@ public class CheckpointManager : MonoBehaviour {
         checkpoint.EffectsOnActivate?.Apply();
         
         // sound
-        if (checkpoint.Type == CheckpointType.PUZZLE && !isInitial)
+        if (checkpoint.Type == CheckpointType.PUZZLE && !isInitial && !knownPuzzleCheckpoint)
             SoundOnPuzzleCheckpoint?.Play(checkpoint.Point);
     }
 
