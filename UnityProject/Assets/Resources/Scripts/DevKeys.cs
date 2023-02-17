@@ -1,13 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class DevKeys : MonoBehaviour {
 
+    [SerializeField] private KeyCode KeyLevelExit = KeyCode.Backspace;
     [SerializeField] private KeyCode KeyToggleCheats = KeyCode.Return;
 
     private Transform _cheats;
     private Dictionary<Transform, Vector3> _cheatLocalPositions = new();
+    private Exiter _exiter;
 
     void Start() {
         _cheats = GameObject.Find("Cheats")?.transform;
@@ -16,6 +17,7 @@ public class DevKeys : MonoBehaviour {
                 _cheatLocalPositions.Add(child, child.localPosition);
             }
         }
+        _exiter = FindObjectOfType<Exiter>();
     }
 
     void Update() {
@@ -30,6 +32,11 @@ public class DevKeys : MonoBehaviour {
 
                 child.localPosition = _cheatLocalPositions[child];
             }
+        }
+        
+        // exit
+        if (_exiter && Input.GetKeyDown(KeyLevelExit)) {
+            _exiter.Exit();
         }
     }
 

@@ -15,6 +15,7 @@ public enum Sound {
     UI_Checkpoint = 1001,
     UI_HandLockForbidden = 1002,
     UI_Ping = 1003,
+    UI_LevelEnd = 1004,
     
     // triggers
     Triggers_ButtonDown = 2001,
@@ -37,6 +38,7 @@ public class SoundManager : MonoBehaviour {
             { Sound.UI_Checkpoint, "event:/UI/Checkpoint" },
             { Sound.UI_HandLockForbidden, "event:/UI/HandLockForbidden" },
             { Sound.UI_Ping, "event:/UI/Ping" },
+            { Sound.UI_LevelEnd, "event:/UI/LevelEnd" },
             
             // triggers
             { Sound.Triggers_ButtonDown, "event:/Triggers/ButtonDown" },
