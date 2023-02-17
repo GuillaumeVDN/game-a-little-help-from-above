@@ -238,6 +238,7 @@ public class PlayerPCInteraction : MonoBehaviour {
     }
 
     private bool checkIfCanDrop(LayerMask cantDropMask, int layer) {
+        // Check if object in zone or other object
         if (_originalLayer == layer) {
             Collider[] surroundingColliders =
                 Physics.OverlapBox(_pickedUpObject.GetComponent<Renderer>().bounds.center,
@@ -249,6 +250,15 @@ public class PlayerPCInteraction : MonoBehaviour {
                 }
             }
         }
+        
+        // Check if wall/object between player and object (stop player from dropping object behind wall)
+        Ray ray = new Ray(PlayerPC.GetComponentInChildren<Renderer>().bounds.center,  _pickedUpObject.GetComponent<Renderer>().bounds.center - PlayerPC.GetComponentInChildren<Renderer>().bounds.center);
+        
+        // raycast
+        if (Physics.Raycast(ray, out RaycastHit hit, Vector3.Distance(_pickedUpObject.GetComponent<Renderer>().bounds.center, PlayerPC.GetComponentInChildren<Renderer>().bounds.center), cantDropMask, QueryTriggerInteraction.Ignore)) {
+            return false;
+        }
+        
         return true;
     }
     
