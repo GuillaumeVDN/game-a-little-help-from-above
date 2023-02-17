@@ -18,7 +18,7 @@ public class Jammer : MonoBehaviour
     
     private void Update() {
         if (_leftHand && _rightHand) {
-            if (Vector3.Distance(transform.position, _leftHand.position) < _radius ||
+            if (Vector3.Distance(transform.position, _leftHand.position) < _radius ||                                   
                 Vector3.Distance(transform.position, _rightHand.position) < _radius) {
                 _animator.SetBool("IsActive", true);
             } else {
@@ -34,10 +34,12 @@ public class Jammer : MonoBehaviour
     }
 
     private void OnDisable() {
-        GetComponent<SphereCollider>().enabled = false;
+        GetComponent<SphereCollider>().enabled = false; 
+        _animator.SetBool("IsOff", true);
     }
 
     private void OnEnable() {
         GetComponent<SphereCollider>().enabled = true;
+        _animator.SetBool("IsOff", false); 
     }
 }
