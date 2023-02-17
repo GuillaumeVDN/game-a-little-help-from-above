@@ -7,7 +7,8 @@ public class ButtonPC : MonoBehaviour {
     [SerializeField] private float ButtonXMin = -0.01f;
     [SerializeField] private EffectList PressEffects;
     [SerializeField] private bool AllowPressBeforeEffectsEnd = false;
-    [SerializeField] private SoundToPlay SoundToPlay;
+    [SerializeField] private SoundToPlay SoundToPlayDown;
+    [SerializeField] private SoundToPlay SoundToPlayUp;
 
     private Transform _button;
     private float _buttonAnimateStep;
@@ -35,11 +36,11 @@ public class ButtonPC : MonoBehaviour {
 
             StopAllCoroutines();
             StartCoroutine(AnimateButtonDown());
-            SoundToPlay?.Play(_button);
         }
     }
     
     private IEnumerator AnimateButtonDown() {
+        SoundToPlayDown?.Play(_button);
         for (float x = _button.localPosition.y; x > ButtonXMin; x -= _buttonAnimateStep) {
             _button.localPosition = new(x, 0f, 0f);
             yield return null;
@@ -52,6 +53,7 @@ public class ButtonPC : MonoBehaviour {
     }
 
     private IEnumerator AnimateButtonUp() {
+        SoundToPlayUp?.Play(_button);
         for (float x = _button.localPosition.x; x < ButtonXMax; x += _buttonAnimateStep) {
             _button.localPosition = new(x, 0f, 0f);
             yield return null;

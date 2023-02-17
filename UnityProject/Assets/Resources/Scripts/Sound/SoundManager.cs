@@ -7,7 +7,12 @@ public enum TargetOutput {
 }
 
 public enum Sound {
-    None, Ping, PressurePlateDown, PressurePlateUp,
+    None,
+    Ping,
+    PressurePlateDown,
+    PressurePlateUp,
+    ButtonDown,
+    ButtonUp,
 }
 
 public class SoundManager : MonoBehaviour {
@@ -19,6 +24,8 @@ public class SoundManager : MonoBehaviour {
             { Sound.Ping, "event:/UI/Ping" },
             { Sound.PressurePlateDown, "event:/UI/PressurePlateDown" },
             { Sound.PressurePlateUp, "event:/UI/PressurePlateUp" },
+            { Sound.ButtonDown, "event:/UI/ButtonDown" },
+            { Sound.ButtonUp, "event:/UI/ButtonUp" },
         };
         
         // bind systems to correct output <= TODO find correct driver id
