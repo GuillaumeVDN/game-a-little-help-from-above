@@ -88,7 +88,7 @@ public class EffectTransformFromToObject : AbstractEffect {
         
         // stop highlight
         if (outline)
-            outline.enabled = true;
+            outline.enabled = false;
         SoundToPlayEnd?.Play(TargetObject);
 
         // force end position and rotation
