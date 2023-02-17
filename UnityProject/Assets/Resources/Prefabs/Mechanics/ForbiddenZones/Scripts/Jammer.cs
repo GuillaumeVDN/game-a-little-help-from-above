@@ -34,12 +34,14 @@ public class Jammer : MonoBehaviour
     }
 
     private void OnDisable() {
-        GetComponent<SphereCollider>().enabled = false; 
-        _animator.SetBool("IsOff", true);
+        GetComponent<SphereCollider>().enabled = false;
+        if(_animator)
+            _animator.SetBool("IsOff", true);
     }
 
     private void OnEnable() {
         GetComponent<SphereCollider>().enabled = true;
-        _animator.SetBool("IsOff", false); 
+        if(_animator)
+            _animator.SetBool("IsOff", false); 
     }
 }
