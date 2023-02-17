@@ -336,6 +336,67 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6832445541312053969, guid: eb07631ec55da0943a2cab0ffb08462d, type: 3}
   m_PrefabInstance: {fileID: 6438740608958690474}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &148071961
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3885727065739593768, guid: 2ad172d7c96860842928a0721471115f, type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3885727065739593768, guid: 2ad172d7c96860842928a0721471115f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.6157694
+      objectReference: {fileID: 0}
+    - target: {fileID: 3885727065739593768, guid: 2ad172d7c96860842928a0721471115f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 6.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3885727065739593768, guid: 2ad172d7c96860842928a0721471115f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -15.65317
+      objectReference: {fileID: 0}
+    - target: {fileID: 3885727065739593768, guid: 2ad172d7c96860842928a0721471115f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3885727065739593768, guid: 2ad172d7c96860842928a0721471115f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3885727065739593768, guid: 2ad172d7c96860842928a0721471115f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3885727065739593768, guid: 2ad172d7c96860842928a0721471115f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3885727065739593768, guid: 2ad172d7c96860842928a0721471115f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3885727065739593768, guid: 2ad172d7c96860842928a0721471115f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3885727065739593768, guid: 2ad172d7c96860842928a0721471115f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4514630483635065490, guid: 2ad172d7c96860842928a0721471115f, type: 3}
+      propertyPath: m_Name
+      value: ForbiddenZoneBlue
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2ad172d7c96860842928a0721471115f, type: 3}
 --- !u!1001 &175825641
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -925,7 +986,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 447954, guid: dc06161b6d97feb419f45f03b62e14b9, type: 3}
       propertyPath: m_RootOrder
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 447954, guid: dc06161b6d97feb419f45f03b62e14b9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2943,7 +3004,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6158771663860003827, guid: f8bdd524a26d9104aa6c6c596aa61613, type: 3}
       propertyPath: m_RootOrder
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6158771663860003827, guid: f8bdd524a26d9104aa6c6c596aa61613, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3257,7 +3318,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8466382414503706668, guid: 10965fde9cf8074428e59a8ea518aeb3, type: 3}
       propertyPath: m_RootOrder
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8466382414503706668, guid: 10965fde9cf8074428e59a8ea518aeb3, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6732,7 +6793,7 @@ Transform:
   - {fileID: 209207153}
   - {fileID: 1965994955}
   m_Father: {fileID: 0}
-  m_RootOrder: 1
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2096969176
 GameObject:

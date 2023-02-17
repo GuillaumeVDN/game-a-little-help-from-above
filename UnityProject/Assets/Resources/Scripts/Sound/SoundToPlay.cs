@@ -22,21 +22,19 @@ public class SoundToPlay {
     public void Play(Transform position) => Play(position.position);
     public void Play(Vector3 position) {
         if (Sound != Sound.None)
-            SoundManager().Play(Sound, position, Output);
+            SoundManager().PlayOneShot(Sound, position, Output);
     }
 
     public void Start(GameObject position) => Start(position.transform.position);
     public void Start(Transform position)  => Start(position.position);
     public void Start(Vector3 position) {
         if (Sound != Sound.None && _active == null) {
-            Debug.Log("start sound");
             _active = SoundManager().Start(Sound, position, Output);
         }
     }
 
     public void Stop() {
         if (_active != null) {
-            Debug.Log("stop sound");
             _active.ForEach(ev => {
                 ev.stop(STOP_MODE.ALLOWFADEOUT);
                 ev.release();

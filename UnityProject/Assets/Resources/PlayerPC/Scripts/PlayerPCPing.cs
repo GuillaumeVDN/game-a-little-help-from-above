@@ -13,7 +13,7 @@ public class PlayerPCPing : MonoBehaviour {
     private float _currentTime = 0f;
 
     void Start() {
-        FindObjectOfType<SoundManager>().Play(Sound.Ping, transform.position, TargetOutput.Both);
+        FindObjectOfType<SoundManager>().PlayOneShot(Sound.Ping, transform.position, TargetOutput.Both);
     }
 
     void Update() {

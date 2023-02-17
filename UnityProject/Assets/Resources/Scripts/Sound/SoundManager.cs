@@ -11,12 +11,19 @@ public enum TargetOutput {
 
 public enum Sound {
     None,
+    
+    // UI
     Ping,
+    
+    // triggers
     PressurePlateDown,
     PressurePlateUp,
     ButtonDown,
     ButtonUp,
     CrankRotate,
+
+    // physics
+    Physics_ForbiddenZoneHit,
 }
 
 public class SoundManager : MonoBehaviour {
@@ -25,12 +32,18 @@ public class SoundManager : MonoBehaviour {
 
     void Start() {
         _paths = new() {
+            // UI
             { Sound.Ping, "event:/UI/Ping" },
-            { Sound.PressurePlateDown, "event:/UI/PressurePlateDown" },
-            { Sound.PressurePlateUp, "event:/UI/PressurePlateUp" },
-            { Sound.ButtonDown, "event:/UI/ButtonDown" },
-            { Sound.ButtonUp, "event:/UI/ButtonUp" },
-            { Sound.CrankRotate, "event:/UI/CrankRotate" },
+            
+            // triggers
+            { Sound.PressurePlateDown, "event:/Triggers/PressurePlateDown" },
+            { Sound.PressurePlateUp, "event:/Triggers/PressurePlateUp" },
+            { Sound.ButtonDown, "event:/Triggers/ButtonDown" },
+            { Sound.ButtonUp, "event:/Triggers/ButtonUp" },
+            { Sound.CrankRotate, "event:/Triggers/CrankRotate" },
+            
+            // physics
+            { Sound.Physics_ForbiddenZoneHit, "event:/Physics/ForbiddenZoneHit" },
         };
         
         // bind systems to correct output <= TODO find correct driver id
@@ -38,7 +51,7 @@ public class SoundManager : MonoBehaviour {
         OutputVars.VR.CoreSystem.setDriver(1);
     }
 
-    public void Play(Sound sound, Vector3 position, TargetOutput output) {
+    public void PlayOneShot(Sound sound, Vector3 position, TargetOutput output) {
         if (sound == Sound.None)
             return;
         
