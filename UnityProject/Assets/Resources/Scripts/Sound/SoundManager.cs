@@ -2,7 +2,6 @@ using FMOD;
 using System.Collections.Generic;
 using FMOD.Studio;
 using FMODUnity;
-using System.Linq;
 using UnityEngine;
 
 public enum TargetOutput {
@@ -13,14 +12,14 @@ public enum Sound {
     None,
     
     // UI
-    Ping,
+    UI_Ping,
     
     // triggers
-    PressurePlateDown,
-    PressurePlateUp,
-    ButtonDown,
-    ButtonUp,
-    CrankRotate,
+    Triggers_PressurePlateDown,
+    Triggers_PressurePlateUp,
+    Triggers_ButtonDown,
+    Triggers_ButtonUp,
+    Triggers_CrankRotate,
 
     // physics
     Physics_ForbiddenZoneHit,
@@ -33,14 +32,14 @@ public class SoundManager : MonoBehaviour {
     void Start() {
         _paths = new() {
             // UI
-            { Sound.Ping, "event:/UI/Ping" },
+            { Sound.UI_Ping, "event:/UI/Ping" },
             
             // triggers
-            { Sound.PressurePlateDown, "event:/Triggers/PressurePlateDown" },
-            { Sound.PressurePlateUp, "event:/Triggers/PressurePlateUp" },
-            { Sound.ButtonDown, "event:/Triggers/ButtonDown" },
-            { Sound.ButtonUp, "event:/Triggers/ButtonUp" },
-            { Sound.CrankRotate, "event:/Triggers/CrankRotate" },
+            { Sound.Triggers_PressurePlateDown, "event:/Triggers/PressurePlateDown" },
+            { Sound.Triggers_PressurePlateUp, "event:/Triggers/PressurePlateUp" },
+            { Sound.Triggers_ButtonDown, "event:/Triggers/ButtonDown" },
+            { Sound.Triggers_ButtonUp, "event:/Triggers/ButtonUp" },
+            { Sound.Triggers_CrankRotate, "event:/Triggers/CrankRotate" },
             
             // physics
             { Sound.Physics_ForbiddenZoneHit, "event:/Physics/ForbiddenZoneHit" },
