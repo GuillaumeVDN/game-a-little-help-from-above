@@ -32,6 +32,8 @@ public class PlayerPCInteraction : MonoBehaviour {
     [Header("Pick Up settings")]
     [SerializeField] private LayerMask PickUpMasks;
     [SerializeField] private Transform PickUpPoint;
+    [SerializeField] private LayerMask CantDropBlueMask;
+    [SerializeField] private LayerMask CantDropWhiteMask;
 
     private GameObject _pickedUpObject;
     private Transform _originalParent;
@@ -159,8 +161,23 @@ public class PlayerPCInteraction : MonoBehaviour {
     private void PickUp(RaycastHit pickUpLocation) {
         if (_pickedUpObject == null && pickUpLocation.collider && pickUpLocation.collider.gameObject.GetComponent<PCGrabbable>() && Vector3.Distance(pickUpLocation.transform.position, PlayerPC.transform.position) < InteractDistance) {
             PickupObject(pickUpLocation.collider.gameObject);
-        } else {
-            ReleaseObject();
+        } else if(_pickedUpObject) {
+            //check surroundings of object to see if in forbidden white zone if object color is white or blue
+            if (_originalLayer == LayerMask.NameToLayer("White")) {
+                if (checkIfCanDrop(CantDropWhiteMask, _originalLayer)) {
+                    ReleaseObject();
+                } else {
+                    return;
+                }
+            } else if (_originalLayer == LayerMask.NameToLayer("Blue")) {
+                if(checkIfCanDrop(CantDropBlueMask, _originalLayer)) {
+                    ReleaseObject();
+                } else {
+                    return;
+                }
+            } else {
+                ReleaseObject();
+            }
         }
     }
     
@@ -218,6 +235,21 @@ public class PlayerPCInteraction : MonoBehaviour {
         }
         
         return transform;
+    }
+
+    private bool checkIfCanDrop(LayerMask cantDropMask, int layer) {
+        if (_originalLayer == layer) {
+            Collider[] surroundingColliders =
+                Physics.OverlapBox(_pickedUpObject.GetComponent<Renderer>().bounds.center,
+                    _pickedUpObject.GetComponent<Renderer>().bounds.extents / 2, _pickedUpObject.transform.rotation,
+                    cantDropMask);
+            foreach(Collider c in surroundingColliders) {
+                if (cantDropMask == (cantDropMask | 1 << c.gameObject.layer)) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
     
     // press button methods
