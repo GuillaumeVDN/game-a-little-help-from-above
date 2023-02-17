@@ -1718,7 +1718,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6035440745169394489, guid: 6e5c8c3b25b4b2447bf0bee39d1a4daa, type: 3}
       propertyPath: Data.Type
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2124,6 +2124,12 @@ MonoBehaviour:
   UseObjectStartRotation: 0
   LocalRotationStart: {x: 0, y: 0, z: 0}
   LocalRotationEnd: {x: 0, y: 0, z: 0}
+  SoundToPlayStart:
+    Sound: 0
+    Output: 2
+  SoundToPlayEnd:
+    Sound: 0
+    Output: 2
 --- !u!114 &1072967622
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2149,6 +2155,12 @@ MonoBehaviour:
   UseObjectStartRotation: 0
   LocalRotationStart: {x: 0, y: 0, z: 0}
   LocalRotationEnd: {x: 0, y: 0, z: 0}
+  SoundToPlayStart:
+    Sound: 0
+    Output: 2
+  SoundToPlayEnd:
+    Sound: 0
+    Output: 2
 --- !u!1001 &1079425322
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4401,7 +4413,10 @@ MonoBehaviour:
   TargetObject: {fileID: 898843736}
   Material: {fileID: 2100000, guid: cf94a750ff8131146a3a1b363392c137, type: 2}
   LayerName: White
-  PingTime: 3
+  HighlightTime: 3
+  SoundToPlay:
+    Sound: 0
+    Output: 2
 --- !u!114 &2086688772
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4417,7 +4432,10 @@ MonoBehaviour:
   TargetObject: {fileID: 898843736}
   Material: {fileID: 2100000, guid: bceb6c829c5e92b4fbeaa270c5c11041, type: 2}
   LayerName: Blue
-  PingTime: 3
+  HighlightTime: 3
+  SoundToPlay:
+    Sound: 0
+    Output: 2
 --- !u!114 &2086688780
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4433,6 +4451,10 @@ MonoBehaviour:
   TargetObject: {fileID: 898843736}
   ComponentType: 0
   Add: 1
+  HighlightTime: 3
+  SoundToPlay:
+    Sound: 0
+    Output: 2
 --- !u!114 &2086688781
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4448,6 +4470,10 @@ MonoBehaviour:
   TargetObject: {fileID: 898843736}
   ComponentType: 0
   Add: 0
+  HighlightTime: 3
+  SoundToPlay:
+    Sound: 0
+    Output: 2
 --- !u!1001 &272802569511488814
 PrefabInstance:
   m_ObjectHideFlags: 0
