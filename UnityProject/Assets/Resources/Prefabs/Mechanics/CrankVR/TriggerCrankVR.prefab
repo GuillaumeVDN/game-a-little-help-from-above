@@ -592,3 +592,6 @@ MonoBehaviour:
   <Step>k__BackingField: 0
   LinearMapping: {fileID: 3371757663754458760}
   MaxStep: 0.6
+  SoundToPlayStep:
+    Sound: 6
+    Output: 2
