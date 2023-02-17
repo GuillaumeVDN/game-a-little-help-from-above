@@ -9,7 +9,7 @@
 			<value>0</value>
 		</property>
 		<relationship name="folder">
-			<destination>{660d8cf9-5917-44af-b2f8-ac4ec0c98f0d}</destination>
+			<destination>{77258f1a-791a-4a3a-8df8-000a3dd2e0f1}</destination>
 		</relationship>
 		<relationship name="tags">
 			<destination>{77641885-3e3e-4db6-9521-ac8e5dd0a761}</destination>

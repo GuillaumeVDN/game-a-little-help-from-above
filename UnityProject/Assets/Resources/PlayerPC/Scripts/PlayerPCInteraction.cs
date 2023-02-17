@@ -1,8 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.UIElements.Experimental;
 using Valve.VR.InteractionSystem;
 
 // deals with all PC interactions:
@@ -113,7 +109,6 @@ public class PlayerPCInteraction : MonoBehaviour {
             }
 
             // check if object is interactable
-            
             Outline outline = pingLocation.collider.gameObject.GetComponent<Outline>();
             if (interactable) {
                 // highlight object

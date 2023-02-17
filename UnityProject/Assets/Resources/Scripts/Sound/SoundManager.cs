@@ -2,7 +2,6 @@ using FMOD;
 using System.Collections.Generic;
 using FMOD.Studio;
 using FMODUnity;
-using System.Linq;
 using UnityEngine;
 
 public enum TargetOutput {
@@ -11,12 +10,19 @@ public enum TargetOutput {
 
 public enum Sound {
     None,
-    Ping,
-    PressurePlateDown,
-    PressurePlateUp,
-    ButtonDown,
-    ButtonUp,
-    CrankRotate,
+    
+    // UI
+    UI_Ping,
+    
+    // triggers
+    Triggers_PressurePlateDown,
+    Triggers_PressurePlateUp,
+    Triggers_ButtonDown,
+    Triggers_ButtonUp,
+    Triggers_CrankRotate,
+
+    // physics
+    Physics_ForbiddenZoneHit,
 }
 
 public class SoundManager : MonoBehaviour {
@@ -25,12 +31,18 @@ public class SoundManager : MonoBehaviour {
 
     void Start() {
         _paths = new() {
-            { Sound.Ping, "event:/UI/Ping" },
-            { Sound.PressurePlateDown, "event:/UI/PressurePlateDown" },
-            { Sound.PressurePlateUp, "event:/UI/PressurePlateUp" },
-            { Sound.ButtonDown, "event:/UI/ButtonDown" },
-            { Sound.ButtonUp, "event:/UI/ButtonUp" },
-            { Sound.CrankRotate, "event:/UI/CrankRotate" },
+            // UI
+            { Sound.UI_Ping, "event:/UI/Ping" },
+            
+            // triggers
+            { Sound.Triggers_PressurePlateDown, "event:/Triggers/PressurePlateDown" },
+            { Sound.Triggers_PressurePlateUp, "event:/Triggers/PressurePlateUp" },
+            { Sound.Triggers_ButtonDown, "event:/Triggers/ButtonDown" },
+            { Sound.Triggers_ButtonUp, "event:/Triggers/ButtonUp" },
+            { Sound.Triggers_CrankRotate, "event:/Triggers/CrankRotate" },
+            
+            // physics
+            { Sound.Physics_ForbiddenZoneHit, "event:/Physics/ForbiddenZoneHit" },
         };
         
         // bind systems to correct output <= TODO find correct driver id
@@ -38,7 +50,7 @@ public class SoundManager : MonoBehaviour {
         OutputVars.VR.CoreSystem.setDriver(1);
     }
 
-    public void Play(Sound sound, Vector3 position, TargetOutput output) {
+    public void PlayOneShot(Sound sound, Vector3 position, TargetOutput output) {
         if (sound == Sound.None)
             return;
         
