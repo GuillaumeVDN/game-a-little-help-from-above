@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{100ad4ae-0634-46aa-a894-c6343d03d23d}">
 		<property name="assetPath">
-			<value>UI/PressurePlateDown.ogg</value>
+			<value>Triggers/PressurePlateDown.ogg</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>96</value>

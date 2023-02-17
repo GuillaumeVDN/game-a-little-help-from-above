@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{008a3e93-f5d8-49ef-a465-648f627e9eb4}">
 		<property name="assetPath">
-			<value>UI/ClickUp.ogg</value>
+			<value>Triggers/ButtonUp.ogg</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>48</value>

@@ -183,10 +183,10 @@ MonoBehaviour:
   CancelOnEnter: 1
   CancelOnExit: 1
   SoundToPlayEnter:
-    Sound: 2
+    Sound: 2004
     Output: 2
   SoundToPlayExit:
-    Sound: 3
+    Sound: 2005
     Output: 2
 --- !u!1 &6568784048362804894 stripped
 GameObject:

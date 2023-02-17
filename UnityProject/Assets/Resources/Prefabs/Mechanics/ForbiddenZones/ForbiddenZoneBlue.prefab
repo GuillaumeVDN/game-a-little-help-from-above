@@ -1835,5 +1835,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SoundOnHit:
-    Sound: 7
+    Sound: 3001
     Output: 2

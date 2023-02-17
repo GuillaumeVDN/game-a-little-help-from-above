@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{ceef4bf2-05cc-47e6-8304-ca23b0ccc5e9}">
 		<property name="assetPath">
-			<value>UI/CrankRotate4.ogg</value>
+			<value>Triggers/CrankRotate4.ogg</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>44.0999985</value>

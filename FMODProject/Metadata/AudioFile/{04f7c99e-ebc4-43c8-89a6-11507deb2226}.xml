@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.02.00">
 	<object class="AudioFile" id="{04f7c99e-ebc4-43c8-89a6-11507deb2226}">
 		<property name="assetPath">
-			<value>UI/ForbiddenZoneHit.ogg</value>
+			<value>Physics/ForbiddenZoneHit.ogg</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>44.0999985</value>

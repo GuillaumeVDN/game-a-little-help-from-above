@@ -9,39 +9,41 @@ public enum TargetOutput {
 }
 
 public enum Sound {
-    None,
+    None = 0,
     
     // UI
-    UI_Ping,
-    UI_HandLockForbidden,
+    UI_Checkpoint = 1001,
+    UI_HandLockForbidden = 1002,
+    UI_Ping = 1003,
     
     // triggers
-    Triggers_PressurePlateDown,
-    Triggers_PressurePlateUp,
-    Triggers_ButtonDown,
-    Triggers_ButtonUp,
-    Triggers_CrankRotate,
+    Triggers_ButtonDown = 2001,
+    Triggers_ButtonUp = 2002,
+    Triggers_CrankRotate = 2003,
+    Triggers_PressurePlateDown = 2004,
+    Triggers_PressurePlateUp = 2005,
 
     // physics
-    Physics_ForbiddenZoneHit,
+    Physics_ForbiddenZoneHit = 3001,
 }
 
 public class SoundManager : MonoBehaviour {
 
     private Dictionary<Sound, string> _paths;
-
+    
     void Start() {
         _paths = new() {
             // UI
-            { Sound.UI_Ping, "event:/UI/Ping" },
+            { Sound.UI_Checkpoint, "event:/UI/Checkpoint" },
             { Sound.UI_HandLockForbidden, "event:/UI/HandLockForbidden" },
+            { Sound.UI_Ping, "event:/UI/Ping" },
             
             // triggers
-            { Sound.Triggers_PressurePlateDown, "event:/Triggers/PressurePlateDown" },
-            { Sound.Triggers_PressurePlateUp, "event:/Triggers/PressurePlateUp" },
             { Sound.Triggers_ButtonDown, "event:/Triggers/ButtonDown" },
             { Sound.Triggers_ButtonUp, "event:/Triggers/ButtonUp" },
             { Sound.Triggers_CrankRotate, "event:/Triggers/CrankRotate" },
+            { Sound.Triggers_PressurePlateDown, "event:/Triggers/PressurePlateDown" },
+            { Sound.Triggers_PressurePlateUp, "event:/Triggers/PressurePlateUp" },
             
             // physics
             { Sound.Physics_ForbiddenZoneHit, "event:/Physics/ForbiddenZoneHit" },

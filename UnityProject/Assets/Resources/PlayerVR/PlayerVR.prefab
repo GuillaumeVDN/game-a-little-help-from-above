@@ -1098,6 +1098,9 @@ MonoBehaviour:
   ColorChangeTime: 1
   HandRenderer: {fileID: 0}
   OriginalMaterial: {fileID: 2100000, guid: ac06521f7db329c4bb1356fc78b40242, type: 2}
+  LockFailSound:
+    Sound: 1002
+    Output: 1
   FresnelBiasWhenCanLock: 0.2
   LockInput:
     actionPath: /actions/ALittleHelpFromAbove/in/LockLeftHand
@@ -1301,6 +1304,9 @@ MonoBehaviour:
   ColorChangeTime: 1
   HandRenderer: {fileID: 0}
   OriginalMaterial: {fileID: 2100000, guid: ac06521f7db329c4bb1356fc78b40242, type: 2}
+  LockFailSound:
+    Sound: 1002
+    Output: 1
   FresnelBiasWhenCanLock: 0.2
   LockInput:
     actionPath: /actions/ALittleHelpFromAbove/in/LockRightHand

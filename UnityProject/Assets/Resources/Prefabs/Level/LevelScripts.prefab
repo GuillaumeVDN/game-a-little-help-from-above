@@ -48,6 +48,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3362145dffb78541872765092d4e393, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  SoundOnPuzzleCheckpoint:
+    Sound: 1001
+    Output: 2
 --- !u!114 &1208909457
 MonoBehaviour:
   m_ObjectHideFlags: 0
