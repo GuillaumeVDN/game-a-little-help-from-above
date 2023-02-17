@@ -248,6 +248,12 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1280
   PickUpPoint: {fileID: 5088388936010963074}
+  CantDropBlueMask:
+    serializedVersion: 2
+    m_Bits: 9984
+  CantDropWhiteMask:
+    serializedVersion: 2
+    m_Bits: 36608
   ButtonMask:
     serializedVersion: 2
     m_Bits: 256
@@ -263,6 +269,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OutputSystem: 0
   attenuationObject: {fileID: 0}
 --- !u!1 &2629342202634697065
 GameObject:
