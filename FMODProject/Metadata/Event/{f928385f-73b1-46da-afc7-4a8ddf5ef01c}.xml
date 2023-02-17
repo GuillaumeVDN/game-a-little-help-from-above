@@ -1,13 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="Event" id="{f928385f-73b1-46da-afc7-4a8ddf5ef01c}">
-		<property name="note">
-			<value>This is an example of a simple one-shot 2D event.
-
-https://www.fmod.com/docs/studio/working-with-instruments.html#single-instruments
-
-Recordings by David at Track Time Audio.</value>
-		</property>
+		<property name="note" />
 		<property name="name">
 			<value>PressurePlateDown</value>
 		</property>

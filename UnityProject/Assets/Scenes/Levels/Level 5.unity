@@ -3168,6 +3168,12 @@ MonoBehaviour:
   UseObjectStartRotation: 0
   LocalRotationStart: {x: 0, y: 0, z: 0}
   LocalRotationEnd: {x: 0, y: 0, z: 0}
+  SoundToPlayStart:
+    Sound: 0
+    Output: 2
+  SoundToPlayEnd:
+    Sound: 0
+    Output: 2
 --- !u!114 &509937683
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3193,6 +3199,12 @@ MonoBehaviour:
   UseObjectStartRotation: 0
   LocalRotationStart: {x: 0, y: 0, z: 0}
   LocalRotationEnd: {x: 0, y: 0, z: 0}
+  SoundToPlayStart:
+    Sound: 0
+    Output: 2
+  SoundToPlayEnd:
+    Sound: 0
+    Output: 2
 --- !u!4 &509937684 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6994866745319294692, guid: 132283732e40a6d43bccb77a6d9754cd, type: 3}
@@ -4621,7 +4633,10 @@ MonoBehaviour:
   TargetObject: {fileID: 397357202}
   Material: {fileID: 2100000, guid: a1d5c6a36efa9034ba6d05210f58e4b1, type: 2}
   LayerName: Pink
-  PingTime: 3
+  HighlightTime: 3
+  SoundToPlay:
+    Sound: 0
+    Output: 2
 --- !u!1001 &946361915
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5049,11 +5064,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   TargetObject: {fileID: 959634235}
-  PingTime: 3
   SetPosition: 1
   TargetPosition: {x: 9.1, y: 2.1, z: -2.2}
   SetRotation: 1
   TargetRotation: {x: 0, y: 70, z: 0}
+  HighlightTime: 3
+  SoundToPlay:
+    Sound: 0
+    Output: 2
 --- !u!114 &987138134
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5067,11 +5085,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   TargetObject: {fileID: 959634235}
-  PingTime: 3
   SetPosition: 1
   TargetPosition: {x: 9.1, y: -25, z: -2.2}
   SetRotation: 1
   TargetRotation: {x: 0, y: 70, z: 0}
+  HighlightTime: 3
+  SoundToPlay:
+    Sound: 0
+    Output: 2
 --- !u!1001 &1019464495
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6515,6 +6536,12 @@ MonoBehaviour:
   UseObjectStartRotation: 0
   LocalRotationStart: {x: 0, y: 0, z: 0}
   LocalRotationEnd: {x: 0, y: 0, z: 0}
+  SoundToPlayStart:
+    Sound: 0
+    Output: 2
+  SoundToPlayEnd:
+    Sound: 0
+    Output: 2
 --- !u!114 &1362528747
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6540,6 +6567,12 @@ MonoBehaviour:
   UseObjectStartRotation: 0
   LocalRotationStart: {x: 0, y: 0, z: 0}
   LocalRotationEnd: {x: 0, y: 0, z: 0}
+  SoundToPlayStart:
+    Sound: 0
+    Output: 2
+  SoundToPlayEnd:
+    Sound: 0
+    Output: 2
 --- !u!114 &1362528748
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6565,6 +6598,12 @@ MonoBehaviour:
   UseObjectStartRotation: 0
   LocalRotationStart: {x: 0, y: 0, z: 0}
   LocalRotationEnd: {x: 0, y: 0, z: 0}
+  SoundToPlayStart:
+    Sound: 0
+    Output: 2
+  SoundToPlayEnd:
+    Sound: 0
+    Output: 2
 --- !u!114 &1362528749
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6590,6 +6629,12 @@ MonoBehaviour:
   UseObjectStartRotation: 0
   LocalRotationStart: {x: 0, y: 0, z: 0}
   LocalRotationEnd: {x: 0, y: 0, z: 0}
+  SoundToPlayStart:
+    Sound: 0
+    Output: 2
+  SoundToPlayEnd:
+    Sound: 0
+    Output: 2
 --- !u!1 &1363312116
 GameObject:
   m_ObjectHideFlags: 0
@@ -7733,6 +7778,12 @@ MonoBehaviour:
   UseObjectStartRotation: 0
   LocalRotationStart: {x: 0, y: 0, z: 0}
   LocalRotationEnd: {x: 0, y: 0, z: 0}
+  SoundToPlayStart:
+    Sound: 0
+    Output: 2
+  SoundToPlayEnd:
+    Sound: 0
+    Output: 2
 --- !u!114 &1568985008
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7758,6 +7809,12 @@ MonoBehaviour:
   UseObjectStartRotation: 0
   LocalRotationStart: {x: 0, y: 0, z: 0}
   LocalRotationEnd: {x: 0, y: 0, z: 0}
+  SoundToPlayStart:
+    Sound: 0
+    Output: 2
+  SoundToPlayEnd:
+    Sound: 0
+    Output: 2
 --- !u!1001 &1575470410
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8122,7 +8179,10 @@ MonoBehaviour:
   TargetObject: {fileID: 112758206}
   Material: {fileID: 2100000, guid: bceb6c829c5e92b4fbeaa270c5c11041, type: 2}
   LayerName: Blue
-  PingTime: 3
+  HighlightTime: 3
+  SoundToPlay:
+    Sound: 0
+    Output: 2
 --- !u!114 &1591834503
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8138,7 +8198,10 @@ MonoBehaviour:
   TargetObject: {fileID: 112758206}
   Material: {fileID: 2100000, guid: a1d5c6a36efa9034ba6d05210f58e4b1, type: 2}
   LayerName: Pink
-  PingTime: 3
+  HighlightTime: 3
+  SoundToPlay:
+    Sound: 0
+    Output: 2
 --- !u!1001 &1594858042
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8501,11 +8564,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   TargetObject: {fileID: 1869165635}
-  PingTime: 3
   SetPosition: 1
   TargetPosition: {x: 18.800001, y: 2, z: -10.6}
   SetRotation: 1
   TargetRotation: {x: 0, y: -55, z: 0}
+  HighlightTime: 3
+  SoundToPlay:
+    Sound: 0
+    Output: 2
 --- !u!1001 &1639545629
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9404,6 +9470,12 @@ MonoBehaviour:
   UseObjectStartRotation: 0
   LocalRotationStart: {x: 0, y: 0, z: 0}
   LocalRotationEnd: {x: 0, y: 0, z: 0}
+  SoundToPlayStart:
+    Sound: 0
+    Output: 2
+  SoundToPlayEnd:
+    Sound: 0
+    Output: 2
 --- !u!114 &1732618928
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9429,6 +9501,12 @@ MonoBehaviour:
   UseObjectStartRotation: 0
   LocalRotationStart: {x: 0, y: 0, z: 0}
   LocalRotationEnd: {x: 0, y: 0, z: 0}
+  SoundToPlayStart:
+    Sound: 0
+    Output: 2
+  SoundToPlayEnd:
+    Sound: 0
+    Output: 2
 --- !u!1 &1761223996
 GameObject:
   m_ObjectHideFlags: 0

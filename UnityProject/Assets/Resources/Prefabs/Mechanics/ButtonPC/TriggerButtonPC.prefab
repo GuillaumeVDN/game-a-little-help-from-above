@@ -157,3 +157,9 @@ MonoBehaviour:
     Effects: []
     Sequential: 0
   AllowPressBeforeEffectsEnd: 0
+  SoundToPlayUp:
+    Sound: 5
+    Output: 2
+  SoundToPlayDown:
+    Sound: 4
+    Output: 2
