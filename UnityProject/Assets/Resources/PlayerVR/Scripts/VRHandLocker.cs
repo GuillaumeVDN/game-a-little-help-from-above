@@ -18,6 +18,7 @@ public class VRHandLocker : MonoBehaviour {
     [SerializeField] private float ColorChangeTime = 5f;
     [SerializeField] private Renderer HandRenderer;
     [SerializeField] private Material OriginalMaterial;
+    [SerializeField] private SoundToPlay LockFailSound;
 
     [Header("Locked Visual")]
     [SerializeField] private float FresnelBiasWhenCanLock = 1f;
@@ -25,7 +26,6 @@ public class VRHandLocker : MonoBehaviour {
     [Header("Input")]
     [SerializeField] private SteamVR_Action_Boolean LockInput;
 
-    //Paths
     private string PathWristRight = "RightRenderModel Slim(Clone)/vr_glove_right_model_slim(Clone)/slim_r/Root/wrist_r";
     private string PathWristLeft = "LeftRenderModel Slim(Clone)/vr_glove_left_model_slim(Clone)/slim_l/Root/wrist_r";
     private string PathRendererRight = "RightRenderModel Slim(Clone)/vr_glove_right_model_slim(Clone)/slim_r/vr_glove_right_slim";
@@ -51,7 +51,7 @@ public class VRHandLocker : MonoBehaviour {
     }
 
     void Update() {
-        //check if can lock in current area
+        // check if can lock in current area
         bool canLockInArea = WristCanLockInCurrentArea();
         
         // trying to lock hand
@@ -61,10 +61,10 @@ public class VRHandLocker : MonoBehaviour {
                     // create locked hand ; animation will start itself automatically
                     var wrist = GetWrist();
                     LockedHand = Instantiate(LockedHandPrefab, wrist.position, wrist.rotation);
-                    //deactivate colliders to avoid collisions when spawning
+                    // deactivate colliders to avoid collisions when spawning
                     StartCoroutine(HandSpawnAvoidCollisions(LockedHand));
                     
-                    //stop hints
+                    // stop hints
                     if (_hintCoroutine != null) {
                         HideLockHints();
                     }
@@ -81,7 +81,7 @@ public class VRHandLocker : MonoBehaviour {
         // trying to unlock
         else if (LockInput.stateUp) {
             if (LockedHand != null) {
-                //deactivate colliders to avoid collisions when destroying hand
+                // deactivate colliders to avoid collisions when destroying hand
                 foreach (BoxCollider box in LockedHand.GetComponents<BoxCollider>()) {
                     box.enabled = false;
                 }
@@ -91,9 +91,8 @@ public class VRHandLocker : MonoBehaviour {
             }
         }
         
-        //Update hand visual depending on if can lock or not in area
-        if (_renderer)
-        {
+        // update hand visual depending on if can lock or not in area
+        if (_renderer) {
             if (!canLockInArea) {
                 HandCantLockVisual();
             } else {
@@ -123,6 +122,8 @@ public class VRHandLocker : MonoBehaviour {
     }
 
     private IEnumerator HandLockFailColorChange() {
+        LockFailSound?.Play(transform);
+        
         _animatingFail = true;
         _renderer = transform.Find(IsRight ? PathRendererRight : PathRendererLeft).GetComponentInChildren<Renderer>();
         while (_currentChangeTime < ColorChangeTime) {

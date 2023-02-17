@@ -13,6 +13,7 @@ public enum Sound {
     
     // UI
     UI_Ping,
+    UI_HandLockForbidden,
     
     // triggers
     Triggers_PressurePlateDown,
@@ -33,6 +34,7 @@ public class SoundManager : MonoBehaviour {
         _paths = new() {
             // UI
             { Sound.UI_Ping, "event:/UI/Ping" },
+            { Sound.UI_HandLockForbidden, "event:/UI/HandLockForbidden" },
             
             // triggers
             { Sound.Triggers_PressurePlateDown, "event:/Triggers/PressurePlateDown" },
