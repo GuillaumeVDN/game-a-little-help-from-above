@@ -6,7 +6,7 @@ public class VRHandHoldUpdate : MonoBehaviour {
     [SerializeField] private Hand Hand;
     [SerializeField] private LayerMask LetGoLayerMask;
 
-    private GameObject _heldObject;
+    public GameObject HeldObject { get; private set; }
     private int _layerIntangible;
     private int _objectLayer;
 
@@ -14,24 +14,33 @@ public class VRHandHoldUpdate : MonoBehaviour {
         _layerIntangible = LayerMask.NameToLayer("Intangible");
     }
 
-    // Update is called once per frame
     void Update() {
-        if (Hand.currentAttachedObject != null && _heldObject == null) {
-            _heldObject = Hand.currentAttachedObject;
-            _objectLayer = _heldObject.layer;
-            _heldObject.layer = _layerIntangible;
-        } else if (_heldObject != null && _heldObject.layer != _layerIntangible) { //if object color/layer has changed during grab
-            _objectLayer = _heldObject.layer;
-            _heldObject.layer = _layerIntangible;
+        // make object intangible when it's grabbed
+        if (Hand.currentAttachedObject != null && HeldObject == null) {
+            HeldObject = Hand.currentAttachedObject;
+            _objectLayer = HeldObject.layer;
+            HeldObject.layer = _layerIntangible;
+        }
+        // force drop the object if it changed layer since grabbed
+        else if (HeldObject != null && HeldObject.layer != _layerIntangible) {  // if object color/layer has changed during grab
+            _objectLayer = HeldObject.layer;
+            HeldObject.layer = _layerIntangible;
             if (LetGoLayerMask == (LetGoLayerMask | (1 << _objectLayer))) {
-                Hand.DetachObject(_heldObject);
-                _heldObject.layer = _objectLayer; 
-                _heldObject = null;
+                DetachHeldObject();
             }
         }
-        if (Hand.IsGrabEnding(_heldObject)) {
-            _heldObject.layer = _objectLayer;
-            _heldObject = null;
+        
+        // reset original layer on natural drop
+        if (Hand.IsGrabEnding(HeldObject)) {
+            HeldObject.layer = _objectLayer;
+            HeldObject = null;
         }
     }
+
+    public void DetachHeldObject() {
+        Hand.DetachObject(HeldObject);
+        HeldObject.layer = _objectLayer; 
+        HeldObject = null;
+    }
+    
 }

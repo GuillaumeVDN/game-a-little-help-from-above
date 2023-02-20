@@ -36,7 +36,6 @@ public class EffectTransformFromToObject : AbstractEffect {
     }
 
     private IEnumerator Run(DoneCallback callback = null) {
-
         // figure out what to move
         var startPos = !UseObjectStartPosition ? LocalPositionStart : TargetObject.localPosition;
         var endPos = LocalPositionEnd;
@@ -83,7 +82,11 @@ public class EffectTransformFromToObject : AbstractEffect {
                     curr += stepTime;
                 }
                 
+                // re-save checkpoint data
                 TargetObject.GetComponent<ObjectCheckpointData>()?.SavePositionAndRotation();
+                
+                // stop grabbing object
+                DetachObjectFromPlayers(TargetObject.gameObject);
             }
             yield return null;
         }
@@ -96,7 +99,12 @@ public class EffectTransformFromToObject : AbstractEffect {
         // force end position and rotation
         if (TransformPosition) TargetObject.localPosition = endPos;
         if (TransformRotation) TargetObject.localRotation = endRot;
+        
+        // re-save checkpoint data
         TargetObject.GetComponent<ObjectCheckpointData>()?.SavePositionAndRotation();
+        
+        // stop grabbing object
+        DetachObjectFromPlayers(TargetObject.gameObject);
 
         // finish
         _running = false;

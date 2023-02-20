@@ -5,6 +5,14 @@ public delegate void DoneCallback(Result result);
 
 public abstract class AbstractEffect : MonoBehaviour {
 
+    private PlayerPCInteraction _pcInteraction;
+    private VRHandHoldUpdate[] _vrHandHoldUpdate;
+    
+    void Start() {
+        _pcInteraction = FindObjectOfType<PlayerPCInteraction>();
+        _vrHandHoldUpdate = FindObjectsOfType<VRHandHoldUpdate>();
+    }
+
     public abstract void Apply(DoneCallback callback = null);
     public virtual void CancelActive() {}
 
@@ -14,6 +22,15 @@ public abstract class AbstractEffect : MonoBehaviour {
         if (routine != null) {
             StartCoroutine(routine);
         }
+    }
+
+    protected void DetachObjectFromPlayers(GameObject obj) {
+        if (_pcInteraction.PickedUpObject == obj)
+            _pcInteraction.ReleaseObject();
+        else
+            foreach (var hand in _vrHandHoldUpdate)
+                if (hand.HeldObject == obj)
+                    hand.DetachHeldObject();
     }
 
 }

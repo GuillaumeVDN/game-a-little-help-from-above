@@ -14,6 +14,10 @@ public class EffectTransformSetObject : AbstractEffect {
     [SerializeField] private SoundToPlay SoundToPlay;
 
     public override void Apply(DoneCallback callback = null) {
+        // stop grabbing object
+        DetachObjectFromPlayers(TargetObject.gameObject);
+
+        // transform
         if (ResetVelocity) {
             var rb = TargetObject.GetComponent<Rigidbody>();
             if (rb)
@@ -24,11 +28,12 @@ public class EffectTransformSetObject : AbstractEffect {
         if (SetRotation)
             TargetObject.localRotation = Quaternion.Euler(TargetRotation.x, TargetRotation.y, TargetRotation.z);
 
+        // re-save checkpoint data
         TargetObject.GetComponent<ObjectCheckpointData>()?.SavePositionAndRotation();
         
+        // visuals and callback
         HighlightObject(TargetObject, HighlightTime);
         SoundToPlay?.Play(TargetObject);
-        
         callback?.Invoke(Result.Empty);
     }
 

@@ -31,7 +31,7 @@ public class PlayerPCInteraction : MonoBehaviour {
     [SerializeField] private LayerMask CantDropBlueMask;
     [SerializeField] private LayerMask CantDropWhiteMask;
 
-    private GameObject _pickedUpObject;
+    public GameObject PickedUpObject { get; private set; }
     private Transform _originalParent;
     private Transform _originalPickUpPoint;
     private int _originalLayer;
@@ -133,9 +133,9 @@ public class PlayerPCInteraction : MonoBehaviour {
 
     // pick up methods
     private void PickUp(RaycastHit pickUpLocation) {
-        if (_pickedUpObject == null && pickUpLocation.collider && pickUpLocation.collider.gameObject.GetComponent<PCGrabbable>() && Vector3.Distance(pickUpLocation.transform.position, PlayerPC.transform.position) < InteractDistance) {
+        if (PickedUpObject == null && pickUpLocation.collider && pickUpLocation.collider.gameObject.GetComponent<PCGrabbable>() && Vector3.Distance(pickUpLocation.transform.position, PlayerPC.transform.position) < InteractDistance) {
             PickupObject(pickUpLocation.collider.gameObject);
-        } else if(_pickedUpObject) {
+        } else if(PickedUpObject) {
             //check surroundings of object to see if in forbidden white zone if object color is white or blue
             if (_originalLayer == LayerMask.NameToLayer("White")) {
                 if (checkIfCanDrop(CantDropWhiteMask, _originalLayer)) {
@@ -157,7 +157,7 @@ public class PlayerPCInteraction : MonoBehaviour {
     
     private void PickupObject(GameObject obj) {
         var transform = obj.transform;
-        _pickedUpObject = obj;
+        PickedUpObject = obj;
         
         // position and velocity
         transform.position = PickUpPoint.position;
@@ -182,13 +182,13 @@ public class PlayerPCInteraction : MonoBehaviour {
     }
 
     public Transform ReleaseObject() {
-        if (_pickedUpObject == null) {
+        if (PickedUpObject == null) {
             return null;
         }
 
-        var obj = _pickedUpObject;
+        var obj = PickedUpObject;
         var transform = obj.transform;
-        _pickedUpObject = null;
+        PickedUpObject = null;
 
         // layer
         obj.gameObject.layer = _originalLayer;
@@ -215,8 +215,8 @@ public class PlayerPCInteraction : MonoBehaviour {
         // Check if object in zone or other object
         if (_originalLayer == layer) {
             Collider[] surroundingColliders =
-                Physics.OverlapBox(_pickedUpObject.GetComponent<Renderer>().bounds.center,
-                    _pickedUpObject.GetComponent<Renderer>().bounds.extents / 2, _pickedUpObject.transform.rotation,
+                Physics.OverlapBox(PickedUpObject.GetComponent<Renderer>().bounds.center,
+                    PickedUpObject.GetComponent<Renderer>().bounds.extents / 2, PickedUpObject.transform.rotation,
                     cantDropMask, QueryTriggerInteraction.Ignore);
             foreach(Collider c in surroundingColliders) {
                 if (cantDropMask == (cantDropMask | 1 << c.gameObject.layer)) {
@@ -226,10 +226,10 @@ public class PlayerPCInteraction : MonoBehaviour {
         }
         
         // Check if wall/object between player and object (stop player from dropping object behind wall)
-        Ray ray = new Ray(PlayerPC.GetComponentInChildren<Renderer>().bounds.center,  _pickedUpObject.GetComponent<Renderer>().bounds.center - PlayerPC.GetComponentInChildren<Renderer>().bounds.center);
+        Ray ray = new Ray(PlayerPC.GetComponentInChildren<Renderer>().bounds.center,  PickedUpObject.GetComponent<Renderer>().bounds.center - PlayerPC.GetComponentInChildren<Renderer>().bounds.center);
         
         // raycast
-        if (Physics.Raycast(ray, out RaycastHit hit, Vector3.Distance(_pickedUpObject.GetComponent<Renderer>().bounds.center, PlayerPC.GetComponentInChildren<Renderer>().bounds.center), cantDropMask, QueryTriggerInteraction.Ignore)) {
+        if (Physics.Raycast(ray, out RaycastHit hit, Vector3.Distance(PickedUpObject.GetComponent<Renderer>().bounds.center, PlayerPC.GetComponentInChildren<Renderer>().bounds.center), cantDropMask, QueryTriggerInteraction.Ignore)) {
             return false;
         }
         
