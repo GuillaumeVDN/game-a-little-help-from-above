@@ -6,6 +6,10 @@ public class ObjectCheckpointData : MonoBehaviour {
     public Quaternion InitialRotation { get; private set; }
     
     void Start() {
+        SavePositionAndRotation();
+    }
+
+    public void SavePositionAndRotation() {
         InitialPosition = transform.position;
         InitialRotation = transform.rotation;
     }

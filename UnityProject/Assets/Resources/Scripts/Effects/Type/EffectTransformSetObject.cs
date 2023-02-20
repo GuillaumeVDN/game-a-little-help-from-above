@@ -23,6 +23,8 @@ public class EffectTransformSetObject : AbstractEffect {
             TargetObject.localPosition = TargetPosition;
         if (SetRotation)
             TargetObject.localRotation = Quaternion.Euler(TargetRotation.x, TargetRotation.y, TargetRotation.z);
+
+        TargetObject.GetComponent<ObjectCheckpointData>()?.SavePositionAndRotation();
         
         HighlightObject(TargetObject, HighlightTime);
         SoundToPlay?.Play(TargetObject);

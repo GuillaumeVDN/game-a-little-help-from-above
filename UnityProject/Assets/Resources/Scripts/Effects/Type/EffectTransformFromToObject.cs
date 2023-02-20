@@ -82,6 +82,8 @@ public class EffectTransformFromToObject : AbstractEffect {
                 } else {
                     curr += stepTime;
                 }
+                
+                TargetObject.GetComponent<ObjectCheckpointData>()?.SavePositionAndRotation();
             }
             yield return null;
         }
@@ -94,6 +96,7 @@ public class EffectTransformFromToObject : AbstractEffect {
         // force end position and rotation
         if (TransformPosition) TargetObject.localPosition = endPos;
         if (TransformRotation) TargetObject.localRotation = endRot;
+        TargetObject.GetComponent<ObjectCheckpointData>()?.SavePositionAndRotation();
 
         // finish
         _running = false;

@@ -15,6 +15,8 @@ public class EffectTransformAddObject : AbstractEffect {
         if (RotationAdd != Vector3.zero)
             TargetObject.localRotation *= Quaternion.Euler(RotationAdd.x, RotationAdd.y, RotationAdd.z);
         
+        TargetObject.GetComponent<ObjectCheckpointData>()?.SavePositionAndRotation();
+        
         HighlightObject(TargetObject, HighlightTime);
         SoundToPlay?.Play(TargetObject);
 
