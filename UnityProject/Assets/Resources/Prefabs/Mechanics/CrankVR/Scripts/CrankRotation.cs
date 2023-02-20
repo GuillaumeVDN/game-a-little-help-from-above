@@ -1,6 +1,4 @@
-using FMOD.Studio;
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 using Valve.VR.InteractionSystem;
 
@@ -8,6 +6,7 @@ public class CrankRotation : MovementOutput {
 
     [SerializeField] private LinearMapping LinearMapping;
     [SerializeField] private float MaxStep = 0.6f;
+    [SerializeField] private float SoundStepTreshold = 0.05f;
     [SerializeField] private SoundToPlay SoundToPlayStep;
 
     private float _lastValue;
@@ -34,7 +33,7 @@ public class CrankRotation : MovementOutput {
         
         _lastValue = LinearMapping.value;
         
-        if (Step != 0f) {
+        if (Mathf.Abs(Step) >= SoundStepTreshold) {
             _lastStepAt = DateTime.Now;
             SoundToPlayStep?.Start(gameObject);
         } else {
