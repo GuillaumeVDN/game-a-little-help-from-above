@@ -1,23 +1,35 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class DevKeys : MonoBehaviour {
+public class DevUtils : MonoBehaviour {
 
     [SerializeField] private KeyCode KeyLevelExit = KeyCode.Backspace;
     [SerializeField] private KeyCode KeyToggleCheats = KeyCode.Return;
+    
+    [SerializeField] private GameObject GameScriptsPrefab;
 
+    private Exiter _exiter;
     private Transform _cheats;
     private Dictionary<Transform, Vector3> _cheatLocalPositions = new();
-    private Exiter _exiter;
 
     void Start() {
+        _exiter = FindObjectOfType<Exiter>();
+
+        // save cheats positions
         _cheats = GameObject.Find("Cheats")?.transform;
         if (_cheats) {
             foreach (Transform child in _cheats) {
                 _cheatLocalPositions.Add(child, child.localPosition);
             }
         }
-        _exiter = FindObjectOfType<Exiter>();
+        
+        // init game scripts if not present
+        if (GameObject.Find("GameScripts") is null) {
+            var obj = Instantiate(GameScriptsPrefab);
+            obj.name = "GameScripts";
+            DontDestroyOnLoad(obj);
+        }
     }
 
     void Update() {
@@ -34,7 +46,7 @@ public class DevKeys : MonoBehaviour {
             }
         }
         
-        // exit
+        // exit level manually
         if (_exiter && Input.GetKeyDown(KeyLevelExit)) {
             _exiter.Exit();
         }

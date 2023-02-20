@@ -1,7 +1,4 @@
-using System;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using Valve.VR;
 using Valve.VR.InteractionSystem;
 
 public class Exiter : MonoBehaviour {
@@ -15,14 +12,13 @@ public class Exiter : MonoBehaviour {
     }
 
     void OnCollisionEnter(Collision collision) {
-        if (collision.collider.gameObject.name == "PlayerPC") {
+        if (collision.collider.gameObject.name == "PlayerPC")
             Exit();
-        }
     }
 
     public void Exit() {
         // destroying interactable objects from current scene
-        Throwable[] throwables = (Throwable[]) GameObject.FindObjectsOfType<Throwable>();
+        Throwable[] throwables = FindObjectsOfType<Throwable>();
         foreach(Throwable throwable in throwables) {
             Destroy(throwable.gameObject);
         }

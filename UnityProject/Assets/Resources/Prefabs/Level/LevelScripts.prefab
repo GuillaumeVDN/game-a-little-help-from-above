@@ -9,10 +9,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6158771663860003827}
+  - component: {fileID: 4184109740179576435}
   - component: {fileID: 440990528150865285}
   - component: {fileID: 1208909457}
-  - component: {fileID: 4184109740179576435}
-  - component: {fileID: -8945867028365922004}
   m_Layer: 0
   m_Name: LevelScripts
   m_TagString: Untagged
@@ -34,8 +33,25 @@ Transform:
   m_Children:
   - {fileID: 7714523770257198178}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4184109740179576435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3653307878527152917}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a46515c6cb13ab49bc6520772af5362, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  KeyLevelExit: 8
+  KeyToggleCheats: 13
+  KeySwitchPCToVR: 42
+  GameScriptsPrefab: {fileID: 7390572841395782216, guid: bafa35adc70977049ba056ffd06d2f23, type: 3}
+  PlayerVRPrefab: {fileID: 107946, guid: dc06161b6d97feb419f45f03b62e14b9, type: 3}
 --- !u!114 &440990528150865285
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -51,8 +67,8 @@ MonoBehaviour:
   SoundOnPuzzleCheckpoint:
     Sound: 1001
     Output: 2
-  SoundOnPuzzleReset:
-    Sound: 1005
+  SoundOnPuzzleCheckpointReset:
+    Sound: 0
     Output: 2
 --- !u!114 &1208909457
 MonoBehaviour:
@@ -67,33 +83,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SpawnPoint: {fileID: 7714523770257198178}
-  PlayerVRPrefab: {fileID: 107946, guid: dc06161b6d97feb419f45f03b62e14b9, type: 3}
---- !u!114 &4184109740179576435
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3653307878527152917}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3a46515c6cb13ab49bc6520772af5362, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  KeyLevelExit: 8
-  KeyToggleCheats: 13
---- !u!114 &-8945867028365922004
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3653307878527152917}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b58047a920b2814694312e3fdac78c3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &3737962099892106793
 GameObject:
   m_ObjectHideFlags: 0
