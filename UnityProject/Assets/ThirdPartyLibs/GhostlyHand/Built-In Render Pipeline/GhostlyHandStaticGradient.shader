@@ -190,7 +190,7 @@ Shader "GhostlyHandStaticGradient"
 				float4 screenPos = i.ase_texcoord1;
 				float4 ase_screenPosNorm = screenPos / screenPos.w;
 				ase_screenPosNorm.z = ( UNITY_NEAR_CLIP_VALUE >= 0 ) ? ase_screenPosNorm.z : ase_screenPosNorm.z * 0.5 + 0.5;
-				float4 screenColor69 = UNITY_SAMPLE_SCREENSPACE_TEXTURE(_GrabTexture,ase_screenPosNorm.xy);
+				float4 screenColor69 = UNITY_SAMPLE_SCREENSPACE_TEXTURE(_GrabTexture,float2(ase_screenPosNorm.x, 1 - ase_screenPosNorm.y));
 				float3 ase_worldViewDir = UnityWorldSpaceViewDir(WorldPosition);
 				ase_worldViewDir = normalize(ase_worldViewDir);
 				float3 ase_worldNormal = i.ase_texcoord2.xyz;
