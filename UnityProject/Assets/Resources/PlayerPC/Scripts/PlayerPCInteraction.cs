@@ -184,7 +184,7 @@ public class PlayerPCInteraction : MonoBehaviour {
         transform.position = PickUpPoint.position;
         if (obj.GetComponent<Rigidbody>() is { } rb) {
             rb.isKinematic = true;
-            rb.velocity = new();
+            //rb.velocity = new();
         }
         
         // parent
@@ -238,7 +238,7 @@ public class PlayerPCInteraction : MonoBehaviour {
             Collider[] surroundingColliders =
                 Physics.OverlapBox(_pickedUpObject.GetComponent<Renderer>().bounds.center,
                     _pickedUpObject.GetComponent<Renderer>().bounds.extents / 2, _pickedUpObject.transform.rotation,
-                    cantDropMask);
+                    cantDropMask, QueryTriggerInteraction.Ignore);
             foreach(Collider c in surroundingColliders) {
                 if (cantDropMask == (cantDropMask | 1 << c.gameObject.layer)) {
                     return false;
