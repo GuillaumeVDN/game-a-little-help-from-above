@@ -13,9 +13,13 @@ public enum Sound {
     
     // UI
     UI_Checkpoint = 1001,
+    UI_CheckpointReset = 1005,
     UI_HandLockForbidden = 1002,
     UI_Ping = 1003,
     UI_LevelEnd = 1004,
+    
+    // objects
+    Objects_ObjectSpawn = 4001,
     
     // triggers
     Triggers_ButtonDown = 2001,
@@ -36,9 +40,13 @@ public class SoundManager : MonoBehaviour {
         _paths = new() {
             // UI
             { Sound.UI_Checkpoint, "event:/UI/Checkpoint" },
+            { Sound.UI_CheckpointReset, "event:/UI/CheckpointReset" },
             { Sound.UI_HandLockForbidden, "event:/UI/HandLockForbidden" },
             { Sound.UI_Ping, "event:/UI/Ping" },
             { Sound.UI_LevelEnd, "event:/UI/LevelEnd" },
+            
+            // objects
+            { Sound.Objects_ObjectSpawn, "event:/Objects/ObjectSpawn" },
             
             // triggers
             { Sound.Triggers_ButtonDown, "event:/Triggers/ButtonDown" },

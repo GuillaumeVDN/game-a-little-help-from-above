@@ -19,7 +19,7 @@ public class SoundToPlay {
     }
 
     public void Play(GameObject position) => Play(position.transform.position);
-    public void Play(Transform position) => Play(position.position);
+    public void Play(Transform position)  => Play(position.position);
     public void Play(Vector3 position) {
         if (Sound != Sound.None)
             SoundManager().PlayOneShot(Sound, position, Output);

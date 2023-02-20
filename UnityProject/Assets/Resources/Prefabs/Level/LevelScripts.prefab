@@ -51,6 +51,9 @@ MonoBehaviour:
   SoundOnPuzzleCheckpoint:
     Sound: 1001
     Output: 2
+  SoundOnPuzzleReset:
+    Sound: 1005
+    Output: 2
 --- !u!114 &1208909457
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -77,6 +80,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a46515c6cb13ab49bc6520772af5362, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  KeyLevelExit: 8
   KeyToggleCheats: 13
 --- !u!114 &-8945867028365922004
 MonoBehaviour:

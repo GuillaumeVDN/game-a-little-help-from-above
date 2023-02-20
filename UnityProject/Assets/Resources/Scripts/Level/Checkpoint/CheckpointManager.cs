@@ -6,6 +6,7 @@ using UnityEngine;
 public class CheckpointManager : MonoBehaviour {
 
     [SerializeField] private SoundToPlay SoundOnPuzzleCheckpoint;
+    [SerializeField] private SoundToPlay SoundOnPuzzleCheckpointReset;
 
     public CheckpointData CurrentCheckpointPuzzle { get; private set; } = null;
     public CheckpointData CurrentCheckpointPlatform { get; private set; } = null;
@@ -13,8 +14,10 @@ public class CheckpointManager : MonoBehaviour {
     private HashSet<CheckpointData> _calledPuzzleCheckpoints = new();
 
     void Update() {
-        if (Input.GetButtonDown("Reset"))
+        if (Input.GetButtonDown("Reset")) {
             ResetCheckpoint(CheckpointType.PUZZLE);
+            SoundOnPuzzleCheckpointReset?.Play(CurrentCheckpointPuzzle.Point);
+        }
     }
 
     public void SetCurrentCheckpoint(CheckpointData checkpoint) => SetCurrentCheckpoint(checkpoint, false);
@@ -45,7 +48,7 @@ public class CheckpointManager : MonoBehaviour {
         // find allowed checkpoint
         var checkpoint = restriction switch {
             CheckpointType.PUZZLE => CurrentCheckpointPuzzle,
-            _ => CurrentCheckpointPlatform ?? CurrentCheckpointPuzzle
+            _ => CurrentCheckpointPlatform ?? CurrentCheckpointPuzzle,
         };
         if (checkpoint == null)
             return;
