@@ -103,34 +103,13 @@ public class PlayerPCInteraction : MonoBehaviour {
     private void Ping(RaycastHit pingLocation) {
         if (pingLocation.collider) {
             // remove existing ping and highlight if interactable
-            Interactable interactable = pingLocation.collider.gameObject.GetComponent<Interactable>();
             if (_currentPing != null) {
                 _currentPing.Delete();
             }
 
             // check if object is interactable
             Outline outline = pingLocation.collider.gameObject.GetComponent<Outline>();
-            if (interactable) {
-                // highlight object
-                interactable.StartHighlight();
-
-                // ping position
-                GameObject obj = pingLocation.collider.gameObject;
-                int originalLayer = obj.layer;
-                obj.layer = PingLayer;
-                Ray pingPosRay = new Ray(obj.transform.GetComponent<Renderer>().bounds.center + new Vector3(0, _objectPingRayHeight, 0), Vector3.down);
-                if (Physics.Raycast(pingPosRay, out RaycastHit pingPosition, Mathf.Infinity, PingLayerMask)) {
-                    _currentPing = Instantiate(PingPrefab, pingPosition.point + new Vector3(0, ObjectPingHeight, 0), Quaternion.identity).GetComponent<PlayerPCPing>();
-                    _currentPing.Interactable = interactable;
-                    _currentPing.transform.SetParent(obj.transform);
-                }
-                else
-                {
-                    Debug.Log("bon c'était pas que de la faute de Guillaume, voir dans script PlayerPCPing.cs");
-                }
-                obj.layer = originalLayer;
-
-            } else if (outline) {
+            if (outline) {
                 // highlight object
                 outline.enabled = true;
 
