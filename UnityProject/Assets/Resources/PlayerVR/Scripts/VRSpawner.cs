@@ -4,7 +4,6 @@ using Valve.VR.InteractionSystem;
 public class VRSpawner : MonoBehaviour {
 
     [SerializeField] private Transform SpawnPoint;
-    [SerializeField] private GameObject PlayerVRPrefab;
 
     void Start() {
 
