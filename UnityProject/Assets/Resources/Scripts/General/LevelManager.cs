@@ -14,8 +14,8 @@ public class LevelManager : MonoBehaviour {
     }
 
     private Dictionary<LevelSeriesType, LevelSeries> _levelSeries = new();
-    private LevelSeriesType _currentSeries = LevelSeriesType.Grasslands;
-    private List<LevelSeriesType> _seriesDone = new();
+    private LevelSeriesType _currentSeries = LevelSeriesType.Menu; // current level series
+    private List<LevelSeriesType> _seriesDone = new(); // which series have been completed
 
     void Start() {
         DontDestroyOnLoad(gameObject);
