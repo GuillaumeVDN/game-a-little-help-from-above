@@ -60,7 +60,7 @@ public class PlayerPCCamera : MonoBehaviour {
 
         if (hit) {
             var dist = raycastHit.distance * Mathf.Sign(_initialDistance) * (1 / transform.localScale.z);
-            CameraObject.transform.localPosition = new Vector3(0f, 0f, dist);
+            CameraObject.transform.localPosition = new Vector3(0f, 0f, dist * 0.75f);
             UpdateModelVisibility(Mathf.Abs(dist) >= InvisibleBelowDistance);
         } else {
             CameraObject.transform.localPosition = new Vector3(0f, 0f, _initialDistance);
