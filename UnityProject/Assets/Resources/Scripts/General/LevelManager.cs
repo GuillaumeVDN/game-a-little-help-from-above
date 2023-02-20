@@ -44,7 +44,7 @@ public class LevelManager : MonoBehaviour {
         SteamVR_LoadLevel.Begin(_levelSeries[_currentSeries].GetCurrentLevel());
     }
 
-    public void BeginSeries(LevelSeriesType series, bool startOver) {
+    public void BeginSeries(LevelSeriesType series, bool startOver = true) {
         _currentSeries = series;
         
         // set level depending on startOver (player choice)

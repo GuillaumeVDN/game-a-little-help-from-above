@@ -10,10 +10,7 @@ public abstract class AbstractEffect : MonoBehaviour {
 
     protected void HighlightObject(GameObject obj, float time) => HighlightObject(obj.transform, time);
     protected void HighlightObject(Transform obj, float time) {
-        var routine =
-            obj.GetComponent<Interactable>()?.Highlight(time)
-            ?? obj.GetComponent<Outline>()?.Highlight(time);
-
+        var routine = obj.GetComponent<Outline>()?.Highlight(time);
         if (routine != null) {
             StartCoroutine(routine);
         }

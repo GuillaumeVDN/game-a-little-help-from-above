@@ -4,7 +4,7 @@ using JetBrains.Annotations;
 using UnityEditor.SearchService;
 using UnityEngine;
 
-public class LevelSeries : MonoBehaviour {
+public class LevelSeries {
 
     public string SeriesName { get; set; } = "";
     public List<string> Levels { get; } = new();
