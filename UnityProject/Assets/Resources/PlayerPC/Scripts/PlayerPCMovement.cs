@@ -30,8 +30,8 @@ public class PlayerPCMovement : MonoBehaviour {
     [SerializeField] private CapsuleCollider Collider;
     [SerializeField] private GameObject GroundCollider;
     [SerializeField] private GameObject JumpGroundToleranceCollider;
-    [SerializeField] private GameObject[] StepRayUpper;
-    [SerializeField] private GameObject[] StepRayLower;
+    //[SerializeField] private GameObject[] StepRayUpper;
+    //[SerializeField] private GameObject[] StepRayLower;
     [SerializeField] private GameObject PlayerModel;
     [SerializeField] private GameObject PlayerModelOutline;
     [SerializeField] private Animator Animator;
@@ -119,9 +119,10 @@ public class PlayerPCMovement : MonoBehaviour {
             // call various subfunctions for different scenarios (normal, slope, etc.)
             bool movedFromInputs = CalculateVelocityXZFromInputs();
             if (movedFromInputs) {
-                if (!HandleSlope()) {
+                HandleSlope();
+                /*if (!HandleSlope()) {
                     HandleSteps();
-                }
+                }*/
             }
 
             // apply velocity after inputs
@@ -151,10 +152,11 @@ public class PlayerPCMovement : MonoBehaviour {
     }
 
     private void DetectGroundedAndSlope() {
-        if (DelaySince(_lastJump, 50)) {  // small delay because of our colliding box
+        if (DelaySince(_lastJump, 10)) {  // small delay because of our colliding box
             // box overlaps : we're grounded
             int overlapping = Physics.OverlapBox(GroundCollider.transform.position, _groundColliderComp.bounds.extents, GroundCollider.transform.rotation, GroundMask).Where(x => !x.isTrigger).Count();
             if (overlapping > 0) {
+                Debug.Log("grounded");
                 if (State != PlayerMovementState.GROUNDED) {
                     SetAnimationBool("IsFalling", false);
                     SetAnimationBool("IsIdle", true);
@@ -207,6 +209,7 @@ public class PlayerPCMovement : MonoBehaviour {
         if (IsOnSlope) {
             _velocityXZSlope = Vector3.ProjectOnPlane(_velocityXZ, _slopeHit.normal);
             if (_slopeAngle <= SlopeAngleLimit || (transform.position + _velocityXZSlope).y < transform.position.y) {
+                Debug.Log("can go on slope, angle " + _slopeAngle + ", move " + _velocityXZ.magnitude + " and now is " + _velocityXZSlope.magnitude);
                 __move = _velocityXZSlope;
             } else {
                 __move = new();
@@ -216,7 +219,7 @@ public class PlayerPCMovement : MonoBehaviour {
         return false;
     }
 
-    private bool HandleSteps() {
+    /*private bool HandleSteps() {
         var raycastDirection = PlayerModel.transform.forward;
 
         if (StepRayLower.Any(r => Physics.Raycast(r.transform.position, raycastDirection, out RaycastHit hitLower, _stairsRaycastMaxDistance, GroundMask))) {
@@ -234,8 +237,8 @@ public class PlayerPCMovement : MonoBehaviour {
             }
         }*/
 
-        return false;
-    }
+        /*return false;
+    }*/
 
     private void DampenVelocityXZAndRotateModel() {
         // has input now and didn't have it at time of jump ? calculate XZ movement
