@@ -77,5 +77,10 @@ public class LevelManager : MonoBehaviour {
         grassLevels.AddLevel("LevelGrass4");
         grassLevels.AddLevel("LevelGrass5");
         _levelSeries.Add(LevelSeriesType.Grasslands, grassLevels);
+        
+        // sky levels
+        LevelSeries skyLevels = new();
+        skyLevels.AddLevel("LevelSky1");
+        _levelSeries.Add(LevelSeriesType.Sky, skyLevels);
     }
 }
