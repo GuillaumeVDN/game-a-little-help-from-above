@@ -35,63 +35,50 @@ public class PlayerPCMovement : MonoBehaviour {
     [SerializeField] private Transform GroundRaycastStart;
     [SerializeField] private Transform GroundRaycastStartRadius;
     [SerializeField] private Transform GroundRaycastLimit;
-    [SerializeField] private GameObject JumpGroundToleranceCollider;
     [SerializeField] private GameObject PlayerModel;
     [SerializeField] private GameObject PlayerModelOutline;
     [SerializeField] private Animator Animator;
     [SerializeField] private Animator OutlineAnimator;
 
-    public PlayerMovementState State { get; private set; }
-    private bool _isOnSlope;
+    private float GroundRaycastRadius;
+    private float GroundRaycastMaxDistance;
 
+    public PlayerMovementState State { get; private set; }
+    
+    private RaycastHit _groundHit;
+    private bool _isOnSlope;
+    private float _slopeAngle;
     private float _lastY;
     private float _lastGroundedY;
-    private RaycastHit _groundHit;
     private string _lastGroundName;
-    private float _slopeAngle;
-    private Vector3 _velocityXZ;
-    private Vector3 _velocityXZSlope;
-
+    
     private float _inAirTimer;
     private int _inAirTicks;
     private InAirReason _inAirReason;
     private bool _hadInputAtTimeOfJump;
     private Vector3 _jumpDampenVelocity = Vector3.zero;
 
-    private float _groundRaycastRadius;
-    private float _groundRaycastMaxDistance;
-    private BoxCollider _jumpToleranceGroundColliderComp;
-    
+    private Vector3 _velocityXZ;
+    private Vector3 _velocityXZSlope;
+
     private void Start() {
-        _jumpToleranceGroundColliderComp = JumpGroundToleranceCollider.GetComponent<BoxCollider>();
-        _groundRaycastRadius = Vector3.Distance(GroundRaycastStart.position, GroundRaycastStartRadius.position);
-        _groundRaycastMaxDistance = GroundRaycastStart.position.y - GroundRaycastLimit.position.y;
+        GroundRaycastRadius = Vector3.Distance(GroundRaycastStart.position, GroundRaycastStartRadius.position);
+        GroundRaycastMaxDistance = GroundRaycastStart.position.y - GroundRaycastLimit.position.y;
         
         Rigidbody.freezeRotation = true;
     }
 
     private void Update() {
         // jump here since FixedUpdate is not called every frame
-        if (Input.GetButtonDown("Jump")) {
-            if (State == PlayerMovementState.GROUNDED) {  // jump because is on the ground
-                Jump();
-            }
-            // jump because tolerance of small falling (such as when going down stairs or down a slope)
-            /*else {
-                if (!DelaySince(_lastFallStart, 500)) {  // make sure we just only started falling (to avoid falling for a while and then jumping on an object that's not supposed to be ground)
-                    int overlapping = Physics.OverlapBox(JumpGroundToleranceCollider.transform.position, _jumpToleranceGroundColliderComp.bounds.extents, JumpGroundToleranceCollider.transform.rotation, GroundMask).Count(x => !x.isTrigger);
-                    if (overlapping > 0) {  // make sure there's something below our feet (to avoid jumping mid-air)
-                        Jump();
-                    }
-                }
-            }*/
-        }
+        if (Input.GetButtonDown("Jump") && State == PlayerMovementState.GROUNDED && (!_isOnSlope || _slopeAngle <= SlopeAngleLimit))
+            Jump();
     }
 
     private void Jump() {
         State = PlayerMovementState.IN_AIR_JUMPING;
         _inAirReason = InAirReason.JUMPING;
         _hadInputAtTimeOfJump = Input.GetAxis("Vertical") != 0f || Input.GetAxis("Horizontal") != 0f;
+        _lastY = transform.position.y;
 
         var vel = Rigidbody.velocity;
         vel.y = Mathf.Sqrt(-2f * GravityIntensity * JumpHeight);
@@ -141,9 +128,6 @@ public class PlayerPCMovement : MonoBehaviour {
             // set falling animation if above treshold
             if (Mathf.Abs(_lastGroundedY - transform.position.y) > FallingAnimationYTreshold) {
                 SetAnimationBools(false, false, true);
-                /*SetAnimationBool("IsFalling", true);
-                SetAnimationBool("IsIdle", false);
-                SetAnimationBool("IsJumping", false);*/
             }
         }
         
@@ -155,7 +139,7 @@ public class PlayerPCMovement : MonoBehaviour {
             return;  // state will be changed to IN_AIR eventually when the y will start going down ; it's useless to check for ground when y is increasing after jump
         
         // raycast down to detect ground
-        bool didHit = Physics.SphereCast(GroundRaycastStart.transform.position, _groundRaycastRadius, Vector3.down, out _groundHit, _groundRaycastMaxDistance - _groundRaycastRadius /* so that the sphere edge will hit the floor, not its center */, GroundMask, QueryTriggerInteraction.Ignore);
+        bool didHit = Physics.SphereCast(GroundRaycastStart.transform.position, GroundRaycastRadius, Vector3.down, out _groundHit, GroundRaycastMaxDistance - GroundRaycastRadius /* so that the sphere edge will hit the floor, not its center */, GroundMask, QueryTriggerInteraction.Ignore);
         if (didHit) {
             var pos = transform.position;
             _lastGroundedY = pos.y;
@@ -165,7 +149,8 @@ public class PlayerPCMovement : MonoBehaviour {
             _slopeAngle = !_isOnSlope ? 0f : Vector3.Angle(Vector3.up, _groundHit.normal);
             
             // newly grounded : set state and animation
-            if (State != PlayerMovementState.GROUNDED) {
+            var wasGrounded = State == PlayerMovementState.GROUNDED;
+            if (!wasGrounded) {
                 State = PlayerMovementState.GROUNDED;
                 _inAirTimer = 0f;
                 _inAirTicks = 0;
@@ -173,13 +158,10 @@ public class PlayerPCMovement : MonoBehaviour {
                 _jumpDampenVelocity = Vector3.zero;  // reset dampening
                 
                 SetAnimationBools(true, false, false);
-                /*SetAnimationBool("IsFalling", false);
-                SetAnimationBool("IsIdle", true);
-                SetAnimationBool("IsJumping", false);*/
             }
             
-            // set player Y to match new ground if hit new ground (raycast could detect something a bit below the feet)
-            if (_groundHit.collider.name != _lastGroundName) {
+            // set player Y to match new ground if hit (new) ground (raycast could detect something a bit below the feet)
+            if (!wasGrounded || _groundHit.collider.name != _lastGroundName) {
                 pos.y = _groundHit.point.y;
                 transform.position = pos;
             }
@@ -211,7 +193,7 @@ public class PlayerPCMovement : MonoBehaviour {
         if (_isOnSlope) {
             _velocityXZSlope = Vector3.ProjectOnPlane(_velocityXZ, _groundHit.normal);
             __move = _slopeAngle <= SlopeAngleLimit  // angle is low enough
-                     || transform.position.y + _velocityXZSlope.y < transform.position.y  // angle is too high but we're going down
+                     || _velocityXZSlope.y < 0f  // angle is too high but we're going down
                 ? _velocityXZSlope
                 : new();
         }
