@@ -23,7 +23,7 @@ public class TriggerPressurePlate : MonoBehaviour {
 
     void Start() {
         _press = transform.Find("Press");
-        _pressAnimateStep = (PressYMax - PressYMin) / 10f;
+        _pressAnimateStep = (PressYMax - PressYMin) / 100f;
     }
 
     void OnTriggerEnter(Collider other) {

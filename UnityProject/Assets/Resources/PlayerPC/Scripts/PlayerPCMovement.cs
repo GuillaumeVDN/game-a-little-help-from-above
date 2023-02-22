@@ -1,23 +1,28 @@
-using System;
-using System.Linq;
 using UnityEngine;
 
 public enum PlayerMovementState {
-    GROUNDED, FALLING, JUMPING
+    GROUNDED,
+    IN_AIR,
+    IN_AIR_JUMPING,  // when in air but just pressed the jump button and falling did not begin yet
+}
+
+public enum InAirReason {
+    JUMPING,  // when pressing the jump button
+    HOVERING,  // when walking up and losing contact with ground
+    FALLING,  // when walking off an edge, for instance
 }
 
 public class PlayerPCMovement : MonoBehaviour {
 
-    [Header("Velocity")]
+    [Header("Speed")]
     [SerializeField] private float MovingVelocity = 0.9f;
     [SerializeField] private float FallingVelocity = 4f;
     [SerializeField] private float LeapingVelocity = 0.9f;
-
-    [Header("Gravity/jump")]
-    [SerializeField] private LayerMask GroundMask;
-    [SerializeField] private float StepSmooth = 2f;
-    [SerializeField] private float SlopeAngleLimit = 30f;
     [SerializeField] private float JumpHeight = 0.05f;
+
+    [Header("On ground")]
+    [SerializeField] private LayerMask GroundMask;
+    [SerializeField] private float SlopeAngleLimit = 30f;
 
     [Header("In-air")]
     [SerializeField] private float GravityIntensity = -20f;
@@ -27,71 +32,65 @@ public class PlayerPCMovement : MonoBehaviour {
 
     [Header("References")]
     [SerializeField] private Rigidbody Rigidbody;
-    [SerializeField] private CapsuleCollider Collider;
-    [SerializeField] private GameObject GroundCollider;
+    [SerializeField] private Transform GroundRaycastStart;
+    [SerializeField] private Transform GroundRaycastStartRadius;
+    [SerializeField] private Transform GroundRaycastLimit;
     [SerializeField] private GameObject JumpGroundToleranceCollider;
-    //[SerializeField] private GameObject[] StepRayUpper;
-    //[SerializeField] private GameObject[] StepRayLower;
     [SerializeField] private GameObject PlayerModel;
     [SerializeField] private GameObject PlayerModelOutline;
     [SerializeField] private Animator Animator;
     [SerializeField] private Animator OutlineAnimator;
 
     public PlayerMovementState State { get; private set; }
-    public bool IsOnSlope { get; private set; }
+    private bool _isOnSlope;
 
-    //private DateTime _lastGrounded = DateTime.Now;
-    //private DateTime _lastStepped = DateTime.Now;
+    private float _lastY;
     private float _lastGroundedY;
-    private RaycastHit _slopeHit;
+    private RaycastHit _groundHit;
+    private string _lastGroundName;
     private float _slopeAngle;
-    private float _playerHeight;
-    private float _stairsRaycastMaxDistance;
-    private Vector3 _velocityXZ = new();
-    private Vector3 _velocityXZSlope = new();
+    private Vector3 _velocityXZ;
+    private Vector3 _velocityXZSlope;
 
-    private DateTime _lastJump = DateTime.MinValue;
-    private DateTime _lastFallStart = DateTime.MinValue;
-    public DateTime LastLanding { get; private set; } = DateTime.MinValue;
-    public float VelocityYBeforeLastLanding { get; private set; } = 0f;
-    private float _inAirTimer = 0;
-    private bool _inAirBecauseJump = false;
-    private bool _hadInputAtTimeOfJump = false;
+    private float _inAirTimer;
+    private int _inAirTicks;
+    private InAirReason _inAirReason;
+    private bool _hadInputAtTimeOfJump;
     private Vector3 _jumpDampenVelocity = Vector3.zero;
-    private BoxCollider _groundColliderComp;
+
+    private float _groundRaycastRadius;
+    private float _groundRaycastMaxDistance;
     private BoxCollider _jumpToleranceGroundColliderComp;
     
-    void Start() {
-        Rigidbody.freezeRotation = true;
-        _groundColliderComp = GroundCollider.GetComponent<BoxCollider>();
+    private void Start() {
         _jumpToleranceGroundColliderComp = JumpGroundToleranceCollider.GetComponent<BoxCollider>();
-        _playerHeight = transform.TransformVector(0f, Collider.height, 0f).y;
-        _stairsRaycastMaxDistance = _playerHeight * 0.1f;
+        _groundRaycastRadius = Vector3.Distance(GroundRaycastStart.position, GroundRaycastStartRadius.position);
+        _groundRaycastMaxDistance = GroundRaycastStart.position.y - GroundRaycastLimit.position.y;
+        
+        Rigidbody.freezeRotation = true;
     }
 
-    void Update() {
+    private void Update() {
         // jump here since FixedUpdate is not called every frame
         if (Input.GetButtonDown("Jump")) {
-            // jump because is on the ground
-            if (State == PlayerMovementState.GROUNDED) {
+            if (State == PlayerMovementState.GROUNDED) {  // jump because is on the ground
                 Jump();
             }
             // jump because tolerance of small falling (such as when going down stairs or down a slope)
-            else {
+            /*else {
                 if (!DelaySince(_lastFallStart, 500)) {  // make sure we just only started falling (to avoid falling for a while and then jumping on an object that's not supposed to be ground)
-                    int overlapping = Physics.OverlapBox(JumpGroundToleranceCollider.transform.position, _jumpToleranceGroundColliderComp.bounds.extents, JumpGroundToleranceCollider.transform.rotation, GroundMask).Where(x => !x.isTrigger).Count();
+                    int overlapping = Physics.OverlapBox(JumpGroundToleranceCollider.transform.position, _jumpToleranceGroundColliderComp.bounds.extents, JumpGroundToleranceCollider.transform.rotation, GroundMask).Count(x => !x.isTrigger);
                     if (overlapping > 0) {  // make sure there's something below our feet (to avoid jumping mid-air)
                         Jump();
                     }
                 }
-            }
+            }*/
         }
     }
 
     private void Jump() {
-        State = PlayerMovementState.JUMPING;
-        _lastJump = DateTime.Now;
-        _inAirBecauseJump = true;
+        State = PlayerMovementState.IN_AIR_JUMPING;
+        _inAirReason = InAirReason.JUMPING;
         _hadInputAtTimeOfJump = Input.GetAxis("Vertical") != 0f || Input.GetAxis("Horizontal") != 0f;
 
         var vel = Rigidbody.velocity;
@@ -103,35 +102,29 @@ public class PlayerPCMovement : MonoBehaviour {
     private float __inputAxisZ;
     private float __inputAxisX;
     private bool __hasInputXZ;
+    private bool __goingUpY;
     private Vector3 __move;
 
     void FixedUpdate() {
         __inputAxisZ = Input.GetAxis("Vertical");  // get values for movement on axes
         __inputAxisX = Input.GetAxis("Horizontal");
         __hasInputXZ = __inputAxisZ != 0f || __inputAxisX != 0f;
+        __goingUpY = transform.position.y >= _lastY;
         __move = new();
 
         DetectGroundedAndSlope();
 
         // handle grounded movements
         if (State == PlayerMovementState.GROUNDED) {
-
-            // call various subfunctions for different scenarios (normal, slope, etc.)
-            bool movedFromInputs = CalculateVelocityXZFromInputs();
-            if (movedFromInputs) {
+            var movedFromInputs = CalculateVelocityXZFromInputs();
+            if (movedFromInputs)
                 HandleSlope();
-                /*if (!HandleSlope()) {
-                    HandleSteps();
-                }*/
-            }
 
             // apply velocity after inputs
             Rigidbody.velocity = __move;
 
-            // set idle animation if moved
+            // set correct animation and rotate model according to inputs
             SetAnimationBool("IsIdle", !movedFromInputs);
-
-            // rotate model according to inputs
             if (__hasInputXZ) {
                 PlayerModel.transform.rotation = Quaternion.LookRotation(_velocityXZ, Vector3.up);
                 PlayerModelOutline.transform.rotation = Quaternion.LookRotation(_velocityXZ, Vector3.up);
@@ -139,51 +132,64 @@ public class PlayerPCMovement : MonoBehaviour {
         }
         // handle in-air movements
         else {
-            DampenVelocityXZAndRotateModel();
+            UpdateAirStatus();
+            
+            HandleHovering();
             HandleFall();
+            DampenVelocityXZAndRotateModel();
 
-            //if (DelaySince(_lastGrounded, 50) && DelaySince(_lastStepped, 250)) { // TODO: rework steps
+            // set falling animation if above treshold
             if (Mathf.Abs(_lastGroundedY - transform.position.y) > FallingAnimationYTreshold) {
-                SetAnimationBool("IsFalling", true);
+                SetAnimationBools(false, false, true);
+                /*SetAnimationBool("IsFalling", true);
                 SetAnimationBool("IsIdle", false);
-                SetAnimationBool("IsJumping", false);
+                SetAnimationBool("IsJumping", false);*/
             }
         }
+        
+        _lastY = transform.position.y;
     }
 
     private void DetectGroundedAndSlope() {
-        if (DelaySince(_lastJump, 10)) {  // small delay because of our colliding box
-            // box overlaps : we're grounded
-            int overlapping = Physics.OverlapBox(GroundCollider.transform.position, _groundColliderComp.bounds.extents, GroundCollider.transform.rotation, GroundMask).Where(x => !x.isTrigger).Count();
-            if (overlapping > 0) {
-                Debug.Log("grounded");
-                if (State != PlayerMovementState.GROUNDED) {
-                    SetAnimationBool("IsFalling", false);
-                    SetAnimationBool("IsIdle", true);
-                    SetAnimationBool("IsJumping", false);
-
-                    State = PlayerMovementState.GROUNDED;
-                    _inAirTimer = 0f;
-                    _inAirBecauseJump = false;
-                    _hadInputAtTimeOfJump = false;
-                    _jumpDampenVelocity = Vector3.zero;  // reset dampening
-
-                    LastLanding = DateTime.Now;
-                    VelocityYBeforeLastLanding = Rigidbody.velocity.y;
-                }
-
-                _lastGroundedY = transform.position.y;
-                //_lastGrounded = DateTime.Now;
-
-                IsOnSlope = Physics.Raycast(transform.position, Vector3.down, out _slopeHit, _playerHeight / 2f) && _slopeHit.normal != Vector3.up;
-                _slopeAngle = IsOnSlope ? Vector3.Angle(_slopeHit.normal, Vector3.up) : 0f;
+        if (State == PlayerMovementState.IN_AIR_JUMPING)
+            return;  // state will be changed to IN_AIR eventually when the y will start going down ; it's useless to check for ground when y is increasing after jump
+        
+        // raycast down to detect ground
+        bool didHit = Physics.SphereCast(GroundRaycastStart.transform.position, _groundRaycastRadius, Vector3.down, out _groundHit, _groundRaycastMaxDistance - _groundRaycastRadius /* so that the sphere edge will hit the floor, not its center */, GroundMask, QueryTriggerInteraction.Ignore);
+        if (didHit) {
+            var pos = transform.position;
+            _lastGroundedY = pos.y;
+            
+            // detect slope
+            _isOnSlope = _groundHit.normal != Vector3.up;
+            _slopeAngle = !_isOnSlope ? 0f : Vector3.Angle(Vector3.up, _groundHit.normal);
+            
+            // newly grounded : set state and animation
+            if (State != PlayerMovementState.GROUNDED) {
+                State = PlayerMovementState.GROUNDED;
+                _inAirTimer = 0f;
+                _inAirTicks = 0;
+                _hadInputAtTimeOfJump = false;
+                _jumpDampenVelocity = Vector3.zero;  // reset dampening
+                
+                SetAnimationBools(true, false, false);
+                /*SetAnimationBool("IsFalling", false);
+                SetAnimationBool("IsIdle", true);
+                SetAnimationBool("IsJumping", false);*/
             }
-            // not overlap : start falling
-            else {
-                if (State == PlayerMovementState.GROUNDED) {
-                    State = PlayerMovementState.FALLING;
-                    _lastFallStart = DateTime.Now;
-                }
+            
+            // set player Y to match new ground if hit new ground (raycast could detect something a bit below the feet)
+            if (_groundHit.collider.name != _lastGroundName) {
+                pos.y = _groundHit.point.y;
+                transform.position = pos;
+            }
+            _lastGroundName = _groundHit.collider.name;
+        }
+        // no raycast hit : we're in-air
+        else {
+            if (State == PlayerMovementState.GROUNDED) {
+                State = PlayerMovementState.IN_AIR;
+                _inAirReason = __goingUpY ? InAirReason.HOVERING : InAirReason.FALLING;
             }
         }
     }
@@ -201,48 +207,20 @@ public class PlayerPCMovement : MonoBehaviour {
         return false;
     }
 
-    private bool HandleSlope() {
-        /* if is on slope ensure he can only move up if either
-             (a) the angle is low enough
-             (b) the angle is too high but we're trying to go down */
-
-        if (IsOnSlope) {
-            _velocityXZSlope = Vector3.ProjectOnPlane(_velocityXZ, _slopeHit.normal);
-            if (_slopeAngle <= SlopeAngleLimit || (transform.position + _velocityXZSlope).y < transform.position.y) {
-                Debug.Log("can go on slope, angle " + _slopeAngle + ", move " + _velocityXZ.magnitude + " and now is " + _velocityXZSlope.magnitude);
-                __move = _velocityXZSlope;
-            } else {
-                __move = new();
-            }
-            return true;
+    private void HandleSlope() {
+        if (_isOnSlope) {
+            _velocityXZSlope = Vector3.ProjectOnPlane(_velocityXZ, _groundHit.normal);
+            __move = _slopeAngle <= SlopeAngleLimit  // angle is low enough
+                     || transform.position.y + _velocityXZSlope.y < transform.position.y  // angle is too high but we're going down
+                ? _velocityXZSlope
+                : new();
         }
-        return false;
     }
 
-    /*private bool HandleSteps() {
-        var raycastDirection = PlayerModel.transform.forward;
-
-        if (StepRayLower.Any(r => Physics.Raycast(r.transform.position, raycastDirection, out RaycastHit hitLower, _stairsRaycastMaxDistance, GroundMask))) {
-            if (StepRayUpper.All(r => !Physics.Raycast(r.transform.position, raycastDirection, out RaycastHit hitUpper, _stairsRaycastMaxDistance, GroundMask))) {
-                Rigidbody.position -= new Vector3(0f, -StepSmooth * Time.deltaTime, 0f);
-                //_lastStepped = DateTime.Now;
-                return true;
-            }
-        }
-
-        /*if (Physics.Raycast(StepRayLower.transform.position, raycastDirection, out RaycastHit hitLower, _stairsRaycastMaxDistance, GroundMask)) {
-            if (!Physics.Raycast(StepRayUpper.transform.position, raycastDirection, out RaycastHit hitUpper, _stairsRaycastMaxDistance, GroundMask)) {
-                Rigidbody.position -= new Vector3(0f, -StepSmooth * Time.deltaTime, 0f);
-                return true;
-            }
-        }*/
-
-        /*return false;
-    }*/
-
     private void DampenVelocityXZAndRotateModel() {
+        
         // has input now and didn't have it at time of jump ? calculate XZ movement
-        if (_inAirBecauseJump && !_hadInputAtTimeOfJump && __hasInputXZ) {
+        if (_inAirReason == InAirReason.JUMPING && !_hadInputAtTimeOfJump && __hasInputXZ) {
             _hadInputAtTimeOfJump = true;
             CalculateVelocityXZFromInputs();
         }
@@ -266,26 +244,38 @@ public class PlayerPCMovement : MonoBehaviour {
         Rigidbody.velocity = new(_velocityXZ.x, Rigidbody.velocity.y, _velocityXZ.z);
     }
 
-    private void HandleFall() {
+    private void UpdateAirStatus() {
         _inAirTimer += Time.deltaTime;
-        Rigidbody.AddForce(Vector3.down * (_inAirTimer * FallingVelocity));
+        ++_inAirTicks;
+        
+        if (State == PlayerMovementState.IN_AIR_JUMPING && !__goingUpY)  // switch status from JUMPING to FALLING when starting to lose Y coordinate
+            State = PlayerMovementState.IN_AIR;
+    }
 
-        if (!_inAirBecauseJump) {
-            Rigidbody.AddForce(transform.forward * LeapingVelocity);  // when running from edge, keep going a bit toward that direction
+    private void HandleHovering() {
+        // completely reset y velocity if we're hovering
+        if (_inAirReason == InAirReason.HOVERING) {
+            var velocity = Rigidbody.velocity;
+            velocity.y = 0f;
+            Rigidbody.velocity = velocity;
         }
     }
 
-    private void SetAnimationBool(string name, bool value) {
-        Animator.SetBool(name, value);
-        OutlineAnimator.SetBool(name, value);
+    private void HandleFall() {
+        Rigidbody.AddForce(Vector3.down * (_inAirTimer * FallingVelocity));
+        if (_inAirReason == InAirReason.FALLING && _inAirTicks <= 1)
+            Rigidbody.AddForce(transform.forward * LeapingVelocity);  // when running from edge, keep going a bit toward that direction
     }
 
-    public void AddForceY(float y) {
-        Rigidbody.AddForce(Vector3.up * y);
+    private void SetAnimationBools(bool isIdle, bool isJumping, bool isFalling) {
+        SetAnimationBool("IsIdle", isIdle);
+        SetAnimationBool("IsJumping", isJumping);
+        SetAnimationBool("IsFalling", isFalling);
     }
 
-    private static bool DelaySince(DateTime date, double delayMillis) {
-        return (DateTime.Now - date).TotalMilliseconds >= delayMillis;
+    private void SetAnimationBool(string animationName, bool value) {
+        Animator.SetBool(animationName, value);
+        OutlineAnimator.SetBool(animationName, value);
     }
-
+    
 }
