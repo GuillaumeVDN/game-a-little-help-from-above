@@ -271,10 +271,10 @@ namespace FMODUnity {
             #endif
 
             FMOD.Studio.INITFLAGS studioInitFlags = FMOD.Studio.INITFLAGS.NORMAL | FMOD.Studio.INITFLAGS.DEFERRED_CALLBACKS;
-            if (currentPlatform.IsLiveUpdateEnabled) {
+            /*if (currentPlatform.IsLiveUpdateEnabled) {
                 studioInitFlags |= FMOD.Studio.INITFLAGS.LIVEUPDATE;
                 advancedSettings.profilePort = (ushort)currentPlatform.LiveUpdatePort;
-            }
+            }*/
 
             retry:
             result = FMOD.Studio.System.create(out var studioSystemPC);
