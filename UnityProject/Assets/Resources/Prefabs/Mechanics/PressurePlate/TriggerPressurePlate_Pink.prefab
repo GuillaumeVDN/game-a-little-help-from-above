@@ -72,8 +72,16 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 11
       objectReference: {fileID: 0}
+    - target: {fileID: 8376663674249147522, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 98957856735177324, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
+    - {fileID: 581619678444725826, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
+    - {fileID: 7322097794125075594, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
+    - {fileID: 1809837309106568205, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7834485b7eb162d49b8221d021d708de, type: 3}

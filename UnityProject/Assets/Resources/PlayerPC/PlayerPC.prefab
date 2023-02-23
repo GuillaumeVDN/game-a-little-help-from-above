@@ -775,6 +775,7 @@ MonoBehaviour:
   PlayerModelOutline: {fileID: 2689723747083452405}
   Animator: {fileID: 1043771622083892410}
   OutlineAnimator: {fileID: 8716766588325003061}
+  Log: 0
 --- !u!114 &5617809211882401312
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -30,7 +30,7 @@ public class PlayerPCMovement : MonoBehaviour {
     [SerializeField] private float DampenXZSmoothTime = 2f;
     [SerializeField] private float DampenXZSmoothTimeNoInput = 0.4f;
 
-    [Header("References")]
+    [Header("References/misc")]
     [SerializeField] private Rigidbody Rigidbody;
     [SerializeField] private Transform GroundRaycastStart;
     [SerializeField] private Transform GroundRaycastStartRadius;
@@ -39,6 +39,7 @@ public class PlayerPCMovement : MonoBehaviour {
     [SerializeField] private GameObject PlayerModelOutline;
     [SerializeField] private Animator Animator;
     [SerializeField] private Animator OutlineAnimator;
+    [SerializeField] private bool Log;
 
     private float GroundRaycastRadius;
     private float GroundRaycastMaxDistance;
@@ -48,6 +49,7 @@ public class PlayerPCMovement : MonoBehaviour {
     private RaycastHit _groundHit;
     private bool _isOnSlope;
     private float _slopeAngle;
+    private bool _slopeIgnoreLimit;
     private float _lastY;
     private float _lastGroundedY;
     private string _lastGroundName;
@@ -132,6 +134,21 @@ public class PlayerPCMovement : MonoBehaviour {
         }
         
         _lastY = transform.position.y;
+        
+        // debug
+        if (Log) {
+            Debug.LogWarning("------ MOVEMENT LOG");
+            Debug.Log("State : " + State);
+            if (_groundHit.collider) {
+                Debug.Log("Ground/slope : " + _groundHit.collider.name + " and normal is " + _groundHit.normal + ", " + _isOnSlope + " " + _slopeAngle + "°");
+                Debug.DrawRay(_groundHit.point, Vector3.up, Color.blue);
+                Debug.DrawRay(_groundHit.point, _groundHit.normal, Color.red);
+            }
+            if (State != PlayerMovementState.GROUNDED) {
+                Debug.Log("In air : " + _inAirReason + " for " + _inAirTicks + " ticks");
+            }
+            Debug.Log("Going up " + __goingUpY);
+        }
     }
 
     private void DetectGroundedAndSlope() {
@@ -147,6 +164,7 @@ public class PlayerPCMovement : MonoBehaviour {
             // detect slope
             _isOnSlope = _groundHit.normal != Vector3.up;
             _slopeAngle = !_isOnSlope ? 0f : Vector3.Angle(Vector3.up, _groundHit.normal);
+            _slopeIgnoreLimit = _groundHit.collider.GetComponent<IgnorePCSlopeLimit>();
             
             // newly grounded : set state and animation
             var wasGrounded = State == PlayerMovementState.GROUNDED;
@@ -193,6 +211,7 @@ public class PlayerPCMovement : MonoBehaviour {
         if (_isOnSlope) {
             _velocityXZSlope = Vector3.ProjectOnPlane(_velocityXZ, _groundHit.normal);
             __move = _slopeAngle <= SlopeAngleLimit  // angle is low enough
+                     || _slopeIgnoreLimit  // angle is too high but hit ground is allowed to ignore slope limit
                      || _velocityXZSlope.y < 0f  // angle is too high but we're going down
                 ? _velocityXZSlope
                 : new();

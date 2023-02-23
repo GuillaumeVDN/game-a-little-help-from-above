@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 98957856735177324, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 574870475035520786, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -52,6 +56,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 581619678444725826, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 733064168739099505, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 914662875961390504, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
       propertyPath: m_Name
       value: TriggerPressurePlate_White
@@ -60,15 +72,71 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 1424178437775630111, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 1707274900936709245, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: cf94a750ff8131146a3a1b363392c137, type: 2}
+    - target: {fileID: 1809837309106568205, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3449999495639576473, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4076695397106108563, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4142630547161705188, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 4720647198822580924, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: cf94a750ff8131146a3a1b363392c137, type: 2}
+    - target: {fileID: 5838792583027949405, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 6568784048362804894, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7322097794125075594, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7382100108907348514, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7432305053852357549, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7683563069040936334, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7757723749487193857, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7772251117881958201, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8376663674249147522, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8914805876597115953, guid: 7834485b7eb162d49b8221d021d708de, type: 3}
       propertyPath: m_Layer
       value: 10
       objectReference: {fileID: 0}
