@@ -5,6 +5,7 @@ public class EffectTransformAddObject : AbstractEffect {
     [SerializeField] private Transform TargetObject;
     [SerializeField] private Vector3 PositionAdd;
     [SerializeField] private Vector3 RotationAdd;
+    [SerializeField] private bool FixPlayerPCToGroundY;
     
     [SerializeField] private float HighlightTime = 3f;
     [SerializeField] private SoundToPlay SoundToPlay;
@@ -23,6 +24,8 @@ public class EffectTransformAddObject : AbstractEffect {
         TargetObject.GetComponent<ObjectCheckpointData>()?.SavePositionAndRotation();
 
         // visuals and callback
+        if (FixPlayerPCToGroundY)
+            FixPCToGroundFor(TargetObject);
         HighlightObject(TargetObject, HighlightTime);
         SoundToPlay?.Play(TargetObject);
         callback?.Invoke(Result.Empty);

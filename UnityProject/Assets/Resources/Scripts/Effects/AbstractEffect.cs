@@ -6,10 +6,12 @@ public delegate void DoneCallback(Result result);
 public abstract class AbstractEffect : MonoBehaviour {
 
     private PlayerPCInteraction _pcInteraction;
+    private PlayerPCMovement _pcMovement;
     private VRHandHoldUpdate[] _vrHandHoldUpdate;
     
     void Start() {
         _pcInteraction = FindObjectOfType<PlayerPCInteraction>();
+        _pcMovement = FindObjectOfType<PlayerPCMovement>();
         _vrHandHoldUpdate = FindObjectsOfType<VRHandHoldUpdate>();
     }
 
@@ -32,5 +34,8 @@ public abstract class AbstractEffect : MonoBehaviour {
                 if (hand.HeldObject == obj)
                     hand.DetachHeldObject();
     }
+
+    protected void FixPCToGroundFor(Transform obj) =>
+        _pcMovement.RedetecteGroundedHitAndFixToGroundHitYIfNeeded(obj.name);
 
 }

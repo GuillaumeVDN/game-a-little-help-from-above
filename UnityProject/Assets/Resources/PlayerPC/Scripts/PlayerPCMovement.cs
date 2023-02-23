@@ -46,7 +46,7 @@ public class PlayerPCMovement : MonoBehaviour {
     private float GroundRaycastMaxDistance;
     
     public PlayerMovementState State { get; private set; }
-    public List<string> MustFixToGroundHitYForGround { get; } = new(5);
+    //public List<string> MustFixToGroundHitYForGround { get; } = new(5);
     
     private RaycastHit _groundHit;
     private bool _isOnSlope;
@@ -157,8 +157,7 @@ public class PlayerPCMovement : MonoBehaviour {
             return;  // state will be changed to IN_AIR eventually when the y will start going down ; it's useless to check for ground when y is increasing after jump
         
         // raycast down to detect ground
-        bool didHit = Physics.SphereCast(GroundRaycastStart.transform.position, GroundRaycastRadius, Vector3.down, out _groundHit, GroundRaycastMaxDistance - GroundRaycastRadius /* so that the sphere edge will hit the floor, not its center */, GroundMask, QueryTriggerInteraction.Ignore);
-        if (didHit) {
+        if (SphereCastGround()) {
             var pos = transform.position;
             _lastGroundedY = pos.y;
             
@@ -181,10 +180,9 @@ public class PlayerPCMovement : MonoBehaviour {
             
             // set player Y to match new ground if hit (new) ground (raycast could detect something a bit below the feet) OR if forced by external script
             var groundName = _groundHit.collider.name;
-            if (!wasGrounded || groundName != _lastGroundName || MustFixToGroundHitYForGround.Contains(groundName)) {
+            if (!wasGrounded || groundName != _lastGroundName) {
                 pos.y = _groundHit.point.y;
                 transform.position = pos;
-                MustFixToGroundHitYForGround.Clear();
             }
             _lastGroundName = groundName;
         }
@@ -196,6 +194,21 @@ public class PlayerPCMovement : MonoBehaviour {
             }
         }
     }
+
+    public void RedetecteGroundedHitAndFixToGroundHitYIfNeeded(string forGround) {
+        if (SphereCastGround() && forGround == _groundHit.collider.name) {
+            var pos = transform.position;
+            pos.y = _groundHit.point.y;
+            transform.position = pos;
+            
+            _lastY = pos.y;
+            _lastGroundedY = _lastY;
+        }
+    }
+    
+    private bool SphereCastGround() => 
+        Physics.SphereCast(GroundRaycastStart.transform.position, GroundRaycastRadius, Vector3.down, out _groundHit,
+            GroundRaycastMaxDistance - GroundRaycastRadius /* so that the sphere edge will hit the floor, not its center */,GroundMask, QueryTriggerInteraction.Ignore);
 
     private bool CalculateVelocityXZFromInputs() {
         // calculate velocity from inputs

@@ -1,12 +1,14 @@
+using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
-using Valve.VR.InteractionSystem;
 
 public class EffectTransformFromToObject : AbstractEffect {
 
     [SerializeField] private Transform TargetObject;
     [SerializeField] private float Speed = 0.5f;
     [SerializeField] private LayerMask PauseIfCollideMask;
+    [SerializeField] private bool FixPlayerPCToGroundY;
 
     [Header("Position")]
     [SerializeField] private bool TransformPosition;
@@ -67,9 +69,12 @@ public class EffectTransformFromToObject : AbstractEffect {
                 float stepTime = step * Time.deltaTime;
 
                 // move once to current step
+                var prevPos = TargetObject.position;
                 float t = curr / target;
                 if (TransformPosition) TargetObject.localPosition = Vector3.Lerp(startPos, endPos, t);
                 if (TransformRotation) TargetObject.localRotation = Quaternion.Lerp(startRot, endRot, t);
+
+                var offy = prevPos.y - TargetObject.position.y;
 
                 // if colliding now, rollback and don't increment step (this avoids being stuck in collider)
                 if (IsColliding()) {
@@ -87,11 +92,17 @@ public class EffectTransformFromToObject : AbstractEffect {
                 
                 // stop grabbing object
                 DetachObjectFromPlayers(TargetObject.gameObject);
+        
+                // visuals
+                if (FixPlayerPCToGroundY)
+                    FixPCToGroundFor(TargetObject);
             }
             yield return null;
         }
         
-        // stop highlight
+        // visuals
+        if (FixPlayerPCToGroundY)
+            FixPCToGroundFor(TargetObject);
         if (outline)
             outline.enabled = false;
         SoundToPlayEnd?.Play(TargetObject);

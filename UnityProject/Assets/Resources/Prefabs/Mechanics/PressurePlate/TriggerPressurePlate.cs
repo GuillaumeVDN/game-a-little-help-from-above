@@ -66,7 +66,7 @@ public class TriggerPressurePlate : MonoBehaviour {
     private IEnumerator AnimatePressDown() {
         for (float y = _press.localPosition.y; y > PressYMin; y -= _pressAnimateStep) {
             _press.localPosition = new(0f, y, 0f);
-            _pcMovement.MustFixToGroundHitYForGround.Add(_press.name);
+            _pcMovement.RedetecteGroundedHitAndFixToGroundHitYIfNeeded(_press.name);
             yield return null;
         }
     }
@@ -74,7 +74,7 @@ public class TriggerPressurePlate : MonoBehaviour {
     private IEnumerator AnimatePressUp() {
         for (float y = _press.localPosition.y; y < PressYMax; y += _pressAnimateStep) {
             _press.localPosition = new(0f, y, 0f);
-            _pcMovement.MustFixToGroundHitYForGround.Add(_press.name);
+            _pcMovement.RedetecteGroundedHitAndFixToGroundHitYIfNeeded(_press.name);
             yield return null;
         }
     }
