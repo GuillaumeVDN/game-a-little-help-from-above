@@ -20,6 +20,7 @@ public class TriggerPressurePlate : MonoBehaviour {
     private Transform _press;
     private List<GameObject> _objects = new();
     private float _pressAnimateStep;
+    private PlayerPCMovement _pcMovement;
 
     void Start() {
         _press = transform.Find("Press");
@@ -27,6 +28,8 @@ public class TriggerPressurePlate : MonoBehaviour {
     }
 
     void OnTriggerEnter(Collider other) {
+        if (!_pcMovement) _pcMovement = FindObjectOfType<PlayerPCMovement>();
+        
         _objects.Add(other.gameObject);
         if (_objects.Count == 1) {  // only when first object enters
             if (CancelOnEnter) {
@@ -63,6 +66,7 @@ public class TriggerPressurePlate : MonoBehaviour {
     private IEnumerator AnimatePressDown() {
         for (float y = _press.localPosition.y; y > PressYMin; y -= _pressAnimateStep) {
             _press.localPosition = new(0f, y, 0f);
+            _pcMovement.MustFixToGroundHitYForGround.Add(_press.name);
             yield return null;
         }
     }
@@ -70,6 +74,7 @@ public class TriggerPressurePlate : MonoBehaviour {
     private IEnumerator AnimatePressUp() {
         for (float y = _press.localPosition.y; y < PressYMax; y += _pressAnimateStep) {
             _press.localPosition = new(0f, y, 0f);
+            _pcMovement.MustFixToGroundHitYForGround.Add(_press.name);
             yield return null;
         }
     }

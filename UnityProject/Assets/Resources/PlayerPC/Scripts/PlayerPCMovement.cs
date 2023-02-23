@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public enum PlayerMovementState {
     GROUNDED,
@@ -43,8 +44,9 @@ public class PlayerPCMovement : MonoBehaviour {
 
     private float GroundRaycastRadius;
     private float GroundRaycastMaxDistance;
-
+    
     public PlayerMovementState State { get; private set; }
+    public List<string> MustFixToGroundHitYForGround { get; } = new(5);
     
     private RaycastHit _groundHit;
     private bool _isOnSlope;
@@ -178,12 +180,14 @@ public class PlayerPCMovement : MonoBehaviour {
                 SetAnimationBools(true, false, false);
             }
             
-            // set player Y to match new ground if hit (new) ground (raycast could detect something a bit below the feet)
-            if (!wasGrounded || _groundHit.collider.name != _lastGroundName) {
+            // set player Y to match new ground if hit (new) ground (raycast could detect something a bit below the feet) OR if forced by external script
+            var groundName = _groundHit.collider.name;
+            if (!wasGrounded || groundName != _lastGroundName || MustFixToGroundHitYForGround.Contains(groundName)) {
                 pos.y = _groundHit.point.y;
                 transform.position = pos;
+                MustFixToGroundHitYForGround.Clear();
             }
-            _lastGroundName = _groundHit.collider.name;
+            _lastGroundName = groundName;
         }
         // no raycast hit : we're in-air
         else {
