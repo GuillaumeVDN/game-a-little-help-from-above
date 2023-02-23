@@ -145,7 +145,7 @@ PrefabInstance:
     - target: {fileID: 4298842080514606844, guid: 62a516a9d31260f45838ac7262b0a5ad, type: 3}
       propertyPath: ObjectToTranslate
       value: 
-      objectReference: {fileID: 3258834360487002448}
+      objectReference: {fileID: 2770386917502098410}
     - target: {fileID: 4298842080514606845, guid: 62a516a9d31260f45838ac7262b0a5ad, type: 3}
       propertyPath: m_Name
       value: Moving_PlatformThin_0.8x0.8_Blue
@@ -155,7 +155,7 @@ PrefabInstance:
     - {fileID: 2434056273894405818, guid: 62a516a9d31260f45838ac7262b0a5ad, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 4298842080514606787, guid: 62a516a9d31260f45838ac7262b0a5ad, type: 3}
-      insertIndex: 0
+      insertIndex: -1
       addedObject: {fileID: 2770386917502098410}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 62a516a9d31260f45838ac7262b0a5ad, type: 3}
