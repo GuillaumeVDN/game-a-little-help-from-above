@@ -249,7 +249,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6996177292979326256}
-  - component: {fileID: 3166108053143525099}
+  - component: {fileID: 8222072010297410816}
   m_Layer: 18
   m_Name: FrictionlessCollider
   m_TagString: Untagged
@@ -272,8 +272,8 @@ Transform:
   m_Father: {fileID: 8466382414503706668}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &3166108053143525099
-CapsuleCollider:
+--- !u!65 &8222072010297410816
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -290,11 +290,9 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.37307018
-  m_Height: 1.6097282
-  m_Direction: 1
-  m_Center: {x: 0.009924518, y: 1.0415685, z: 0.039500743}
+  serializedVersion: 3
+  m_Size: {x: 0.44780925, y: 1.8703939, z: 0.32502747}
+  m_Center: {x: -0.00054148526, y: 0.9728301, z: -0.019429624}
 --- !u!1 &3093730581873554311
 GameObject:
   m_ObjectHideFlags: 0
@@ -775,7 +773,7 @@ MonoBehaviour:
   PlayerModelOutline: {fileID: 2689723747083452405}
   Animator: {fileID: 1043771622083892410}
   OutlineAnimator: {fileID: 8716766588325003061}
-  Log: 0
+  Log: 1
 --- !u!114 &5617809211882401312
 MonoBehaviour:
   m_ObjectHideFlags: 0

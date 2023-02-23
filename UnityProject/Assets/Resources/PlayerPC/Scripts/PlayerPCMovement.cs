@@ -93,14 +93,14 @@ public class PlayerPCMovement : MonoBehaviour {
     private float __inputAxisZ;
     private float __inputAxisX;
     private bool __hasInputXZ;
-    private bool __goingUpY;
+    private float __diffY;
     private Vector3 __move;
 
     void FixedUpdate() {
         __inputAxisZ = Input.GetAxis("Vertical");  // get values for movement on axes
         __inputAxisX = Input.GetAxis("Horizontal");
         __hasInputXZ = __inputAxisZ != 0f || __inputAxisX != 0f;
-        __goingUpY = transform.position.y >= _lastY;
+        __diffY = transform.position.y - _lastY;
         __move = new();
 
         DetectGroundedAndSlope();
@@ -149,7 +149,6 @@ public class PlayerPCMovement : MonoBehaviour {
             if (State != PlayerMovementState.GROUNDED) {
                 Debug.Log("In air : " + _inAirReason + " for " + _inAirTicks + " ticks");
             }
-            Debug.Log("Going up " + __goingUpY);
         }
     }
 
@@ -193,7 +192,7 @@ public class PlayerPCMovement : MonoBehaviour {
         else {
             if (State == PlayerMovementState.GROUNDED) {
                 State = PlayerMovementState.IN_AIR;
-                _inAirReason = __goingUpY ? InAirReason.HOVERING : InAirReason.FALLING;
+                _inAirReason = __diffY > 0f ? InAirReason.HOVERING : InAirReason.FALLING;
             }
         }
     }
@@ -253,7 +252,7 @@ public class PlayerPCMovement : MonoBehaviour {
         _inAirTimer += Time.deltaTime;
         ++_inAirTicks;
         
-        if (State == PlayerMovementState.IN_AIR_JUMPING && !__goingUpY)  // switch status from JUMPING to FALLING when starting to lose Y coordinate
+        if (State == PlayerMovementState.IN_AIR_JUMPING && __diffY < 0f)  // switch status from JUMPING to FALLING when no longer gaining Y
             State = PlayerMovementState.IN_AIR;
     }
 
