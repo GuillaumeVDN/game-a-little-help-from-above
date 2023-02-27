@@ -81,6 +81,7 @@ public class LevelManager : MonoBehaviour {
         // sky levels
         LevelSeries skyLevels = new();
         skyLevels.AddLevel("LevelSky1");
+        skyLevels.AddLevel("LevelSky2");
         _levelSeries.Add(LevelSeriesType.Sky, skyLevels);
     }
 }
