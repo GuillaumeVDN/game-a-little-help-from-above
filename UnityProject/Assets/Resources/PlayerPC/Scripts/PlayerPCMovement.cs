@@ -270,11 +270,15 @@ public class PlayerPCMovement : MonoBehaviour {
     }
 
     private void HandleHovering() {
-        // completely reset y velocity if we're hovering
+        // completely reset y velocity if we're hovering, or change status to falling if it's been too long
         if (_inAirReason == InAirReason.HOVERING) {
-            var velocity = Rigidbody.velocity;
-            velocity.y = 0f;
-            Rigidbody.velocity = velocity;
+            if (_inAirTicks >= 30)
+                _inAirReason = InAirReason.FALLING;
+            else {
+                var velocity = Rigidbody.velocity;
+                velocity.y = 0f;
+                Rigidbody.velocity = velocity;
+            }
         }
     }
 
