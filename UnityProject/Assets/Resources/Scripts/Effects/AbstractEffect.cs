@@ -10,7 +10,6 @@ public abstract class AbstractEffect : MonoBehaviour {
     private VRHandHoldUpdate[] _vrHandHoldUpdate;
     
     void Start() {
-        _pcInteraction = FindObjectOfType<PlayerPCInteraction>();
         _pcMovement = FindObjectOfType<PlayerPCMovement>();
         _vrHandHoldUpdate = FindObjectsOfType<VRHandHoldUpdate>();
     }
@@ -27,6 +26,9 @@ public abstract class AbstractEffect : MonoBehaviour {
     }
 
     protected void DetachObjectFromPlayers(GameObject obj) {
+        if (!_pcInteraction)
+            _pcInteraction = FindObjectOfType<PlayerPCInteraction>();
+        
         if (_pcInteraction.PickedUpObject == obj)
             _pcInteraction.ReleaseObject();
         else
