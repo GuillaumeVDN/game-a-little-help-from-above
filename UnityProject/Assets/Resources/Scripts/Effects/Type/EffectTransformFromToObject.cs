@@ -126,7 +126,7 @@ public class EffectTransformFromToObject : AbstractEffect {
         if (!_running) return;
         _running = false;
 
-        if (TargetObject.GetComponent<Outline>() is {} o)
+        if (TargetObject.GetComponent<Outline>() is {} o && o)
             o.enabled = false;
 
         StopAllCoroutines();

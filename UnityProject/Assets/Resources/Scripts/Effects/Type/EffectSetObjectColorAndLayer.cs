@@ -25,7 +25,7 @@ public class EffectSetObjectColorAndLayer : AbstractEffect {
     }
 
     private void ApplyRec(GameObject obj) {
-        if (obj.GetComponent<Renderer>() is {} r)
+        if (obj.GetComponent<Renderer>() is var r && r)
             r.material = Material;
         if (_layer != -1)
             obj.layer = _layer;
