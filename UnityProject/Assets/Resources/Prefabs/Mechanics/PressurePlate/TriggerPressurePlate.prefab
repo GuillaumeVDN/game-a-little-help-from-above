@@ -76,6 +76,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5355b4c18ae99014db11c8a8b0d70d65, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7573606049930491165}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5355b4c18ae99014db11c8a8b0d70d65, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -3959459981268949190}
     - targetCorrespondingSourceObject: {fileID: -842450339512796037, guid: 5355b4c18ae99014db11c8a8b0d70d65, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4578813226500149346}
@@ -173,6 +176,18 @@ MonoBehaviour:
   SoundToPlayExit:
     Sound: 2005
     Output: 2
+--- !u!114 &-3959459981268949190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 914662875961390504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10b229c34ac64e841b0ff03918ecb901, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6568784048362804894 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6582541446099607143, guid: 5355b4c18ae99014db11c8a8b0d70d65, type: 3}

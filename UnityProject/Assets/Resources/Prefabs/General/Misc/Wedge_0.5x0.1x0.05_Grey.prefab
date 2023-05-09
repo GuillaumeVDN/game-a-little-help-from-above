@@ -58,7 +58,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: b34c6f52070a43546a6bf2e3c662e2d3, type: 2}
     - target: {fileID: 919132149155446097, guid: fbb9a12b035577c43b68892fbc5840be, type: 3}
       propertyPath: m_Name
-      value: Wedge_0.5x0.1x0.05
+      value: Wedge_0.5x0.1x0.05_Grey
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: fbb9a12b035577c43b68892fbc5840be, type: 3}
       propertyPath: m_Layer
@@ -71,6 +71,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fbb9a12b035577c43b68892fbc5840be, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5058210055980484082}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fbb9a12b035577c43b68892fbc5840be, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -2460858183868859160}
   m_SourcePrefab: {fileID: 100100000, guid: fbb9a12b035577c43b68892fbc5840be, type: 3}
 --- !u!1 &1739246605202972749 stripped
 GameObject:
@@ -99,3 +102,15 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -5495902117074765545, guid: fbb9a12b035577c43b68892fbc5840be, type: 3}
+--- !u!114 &-2460858183868859160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1739246605202972749}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10b229c34ac64e841b0ff03918ecb901, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

@@ -89,6 +89,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 721709babdff5d846a8e6ff90839b45f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1694780729636529259}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 721709babdff5d846a8e6ff90839b45f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -3530745126323333036}
   m_SourcePrefab: {fileID: 100100000, guid: 721709babdff5d846a8e6ff90839b45f, type: 3}
 --- !u!1 &1017855790056142859 stripped
 GameObject:
@@ -212,3 +215,15 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.5999999, y: 0.08648058, z: 1.0500041}
   m_Center: {x: 0, y: -0.00015215574, z: -0.2686379}
+--- !u!114 &-3530745126323333036
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1017855790056142859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10b229c34ac64e841b0ff03918ecb901, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

@@ -54,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 292d51c2b53e8f14a9c80239ec0a2375, type: 3}
       propertyPath: m_Name
-      value: PlatformGrass_3.0x0.7x0.2
+      value: PlatformGrass_3.0x0.8
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 292d51c2b53e8f14a9c80239ec0a2375, type: 3}
       propertyPath: m_Layer
@@ -70,6 +70,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 292d51c2b53e8f14a9c80239ec0a2375, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2212612766388034526}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 292d51c2b53e8f14a9c80239ec0a2375, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 565321678902013608}
   m_SourcePrefab: {fileID: 100100000, guid: 292d51c2b53e8f14a9c80239ec0a2375, type: 3}
 --- !u!1 &7377163427538145401 stripped
 GameObject:
@@ -108,5 +111,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c69a2a621bf992540aac43169dd6d5aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &565321678902013608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7377163427538145401}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10b229c34ac64e841b0ff03918ecb901, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 

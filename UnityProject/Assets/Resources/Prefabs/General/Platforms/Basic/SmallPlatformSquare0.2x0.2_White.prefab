@@ -58,7 +58,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: cf94a750ff8131146a3a1b363392c137, type: 2}
     - target: {fileID: 919132149155446097, guid: d5dec92e974e88841bebc04814bad17d, type: 3}
       propertyPath: m_Name
-      value: SmallPlatformSquare0.2x0.2 Variant
+      value: SmallPlatformSquare0.2x0.2_White
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d5dec92e974e88841bebc04814bad17d, type: 3}
       propertyPath: m_Layer
@@ -71,6 +71,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d5dec92e974e88841bebc04814bad17d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 159012926435787964}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d5dec92e974e88841bebc04814bad17d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7896457880570424446}
   m_SourcePrefab: {fileID: 100100000, guid: d5dec92e974e88841bebc04814bad17d, type: 3}
 --- !u!1 &1083214307754307354 stripped
 GameObject:
@@ -98,3 +101,15 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.19999999, y: 0.08077932, z: 0.19999999}
   m_Center: {x: -0.099999994, y: -0.041107547, z: -0.0999967}
+--- !u!114 &7896457880570424446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1083214307754307354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10b229c34ac64e841b0ff03918ecb901, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

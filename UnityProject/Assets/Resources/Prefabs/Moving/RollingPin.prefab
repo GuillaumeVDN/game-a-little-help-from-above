@@ -456,12 +456,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 784b4cf2d1dbcf3428eb83bd3ad11227, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ObjectToTranslate: {fileID: 6995903567447085329}
-  StartPoint: {fileID: 5850794965216296195}
-  EndPoint: {fileID: 1276777844484748740}
-  MovementOutput: {fileID: 0}
+  ObjectToTranslate: {fileID: 6995903567447085330}
+  MovementInput: {fileID: 0}
+  LocalPositions:
+  - {x: 0, y: 0, z: 0}
+  Type: 0
+  InitialPointIndex: 0
+  InitialSense: 1
   Gain: 1
-  TranslationAxis: 2
 --- !u!114 &5710673683552437537
 MonoBehaviour:
   m_ObjectHideFlags: 0

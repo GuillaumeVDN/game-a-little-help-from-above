@@ -54,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 27b9178ac63314e439fa283d5679b9d4, type: 3}
       propertyPath: m_Name
-      value: PlatformThin_0.8x0.8x0.1
+      value: PlatformThin_0.8x0.8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -69,6 +69,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 27b9178ac63314e439fa283d5679b9d4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7741632266308969884}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 27b9178ac63314e439fa283d5679b9d4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6520219350667643811}
   m_SourcePrefab: {fileID: 100100000, guid: 27b9178ac63314e439fa283d5679b9d4, type: 3}
 --- !u!1 &6168358816483842155 stripped
 GameObject:
@@ -127,3 +130,15 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!114 &6520219350667643811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6168358816483842155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10b229c34ac64e841b0ff03918ecb901, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
